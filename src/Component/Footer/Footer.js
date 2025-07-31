@@ -29,6 +29,9 @@ function Footer() {
             <li><Link to="/testimonials">Testimonials</Link></li>
             <li><Link to="/pricing">Pricing</Link></li>
             <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/blog">BlogPage</Link></li>
+            <li><Link to="/faq">FAQ</Link></li>
+
           </ul>
         </div>
 

@@ -36,7 +36,23 @@ const MoreDropdown = () => {
         <Link to="/features" style={{ color: "white" }}>
           <i className="fas fa-star"></i> Features
         </Link>
+        
       </Menu.Item>
+
+      <Menu.Item key="6">
+        <Link to="/blog" style={{ color: "white" }}>
+          <i className="fas fa-newspaper"></i> Blog
+        </Link>
+        
+      </Menu.Item>
+
+      <Menu.Item key="7">
+        <Link to="/faq" style={{ color: "white" }}>
+          <i className="fas fa-question-circle"></i> FAQ
+        </Link>
+        
+      </Menu.Item>
+
     </Menu>
   );
 

@@ -1,0 +1,78 @@
+/* src/components/Blog/Blog.css */
+
+.blog-section {
+  padding: 4rem 2rem;
+  background-color: #f2f7ff;
+  text-align: center;
+}
+
+.blog-heading {
+  font-size: 2.8rem;
+  margin-bottom: 3rem;
+  color: #0a0f2c;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.blog-heading::after {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 4px;
+  background: #0a0f2c;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  border-radius: 2px;
+}
+
+.blog-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+.blog-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  text-align: left;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+}
+
+.blog-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 1.5rem;
+}
+
+.blog-content h3 {
+  font-size: 1.4rem;
+  color: #0a0f2c;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.blog-meta {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 1rem;
+}
+
+.blog-content p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+}

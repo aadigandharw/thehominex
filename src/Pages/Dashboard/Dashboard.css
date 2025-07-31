@@ -1,90 +1,198 @@
 /* src/components/Dashboard/Dashboard.css */
+
 .dashboard-page {
-  min-height: 100vh;
   background-color: #f2f7ff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 .dashboard-container {
-  background: white;
+  max-width: 1100px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 40px;
   border-radius: 20px;
-  padding: 2.5rem;
-  width: 100%;
-  max-width: 700px;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease-in-out;
+  box-shadow: 0 10px 30px rgba(10, 15, 44, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
-.dashboard-welcome {
-  font-size: 2rem;
-  margin-bottom: 1rem;
+/* Profile Section */
+.dashboard-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #e6eeff;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 10px rgba(10, 15, 44, 0.05);
+}
+
+.profile-icon {
+  font-size: 70px;
   color: #0a0f2c;
-  font-weight: 600;
+}
+
+.dashboard-profile h2 {
+  font-size: 24px;
+  margin: 0;
+  color: #0a0f2c;
+}
+
+.dashboard-profile p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #4d4d4d;
+}
+
+/* Welcome Text */
+.dashboard-welcome {
+  font-size: 32px;
+  color: #0a0f2c;
 }
 
 .dashboard-subtext {
-  font-size: 1rem;
-  margin-bottom: 2rem;
+  font-size: 16px;
   color: #333;
 }
 
+/* Action Buttons */
 .dashboard-actions {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .dashboard-btn {
-  padding: 0.8rem 1.5rem;
   background-color: #0a0f2c;
-  color: #f2f7ff;
+  color: white;
   border: none;
+  padding: 12px 24px;
   border-radius: 10px;
-  font-weight: bold;
   cursor: pointer;
-  transition: 0.3s ease;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.3s;
 }
 
 .dashboard-btn:hover {
-  background-color: #1f2a58;
-  transform: scale(1.02);
+  background-color: #1e2455;
 }
 
 .logout-btn {
   background-color: #ff4d4d;
-  color: white;
 }
 
 .logout-btn:hover {
   background-color: #e60000;
 }
 
-.dashboard-static {
-  background-color: #f0f4ff;
-  padding: 1.5rem;
-  border-radius: 12px;
-  text-align: left;
-  border: 1px solid #d8e2f1;
+/* Stats */
+.dashboard-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.dashboard-static h3 {
-  margin-bottom: 1rem;
-  font-size: 1.3rem;
+.stat-card {
+  background-color: #eaf1ff;
+  padding: 20px;
+  border-radius: 12px;
+  flex: 1;
+  min-width: 220px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(10, 15, 44, 0.05);
+}
+
+.stat-card h4 {
+  margin-bottom: 10px;
   color: #0a0f2c;
 }
 
-.dashboard-static ul {
-  list-style: none;
-  padding-left: 0;
+.stat-card p {
+  font-size: 16px;
+  color: #444;
 }
 
-.dashboard-static li {
-  margin: 0.5rem 0;
-  color: #444;
+/* Recent Activity */
+.dashboard-activity {
+  background-color: #f5f9ff;
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(10, 15, 44, 0.05);
+}
+
+.dashboard-activity h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0a0f2c;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.dashboard-activity ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #333;
+}
+
+/* Extras Section */
+.dashboard-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.plan-box,
+.support-box {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 16px;
+  border-left: 6px solid #0a0f2c;
+  box-shadow: 0 3px 10px rgba(10, 15, 44, 0.05);
+}
+
+.plan-box h4,
+.support-box h4 {
+  font-size: 18px;
+  color: #0a0f2c;
+  margin-bottom: 8px;
+}
+
+.plan-box p,
+.support-box p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.upgrade-btn,
+.support-btn {
+  padding: 10px 18px;
+  background-color: #0a0f2c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.upgrade-btn:hover,
+.support-btn:hover {
+  background-color: #1e2455;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-stats {
+    flex-direction: column;
+  }
+
+  .dashboard-actions {
+    flex-direction: column;
+  }
 }

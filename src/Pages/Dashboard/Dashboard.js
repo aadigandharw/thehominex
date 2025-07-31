@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import './Dashboard.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { FaUserCircle, FaHistory, FaCogs, FaPhone } from 'react-icons/fa';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -24,32 +25,81 @@ const Dashboard = () => {
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
-        <motion.h1 
+
+        {/* Profile */}
+        <div className="dashboard-profile">
+          <FaUserCircle className="profile-icon" />
+          
+
+          <div>
+            <h2>{user?.name}</h2>
+            <p>{user?.email || "user@hominex.in"}</p>
+          </div>
+        </div>
+
+        {/* Welcome Message */}
+        <motion.h1
           className="dashboard-welcome"
-          initial={{ opacity: 0, y: -30 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          transition={{ duration: 0.6 }}>
-          Welcome, {user?.name} 👋
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Welcome back, {user?.name} 👋
         </motion.h1>
 
         <p className="dashboard-subtext">
-          You're now on your personal dashboard. Start generating layouts or explore your projects.
+          Manage your layouts, track activity, and explore new designs.
         </p>
 
+        {/* Actions */}
         <div className="dashboard-actions">
-          <button className="dashboard-btn"> 🛠 <Link to='/layout'style={{color:"white",textDecoration:"none"}} > Generate New Layout</Link> </button>
-          <button className="dashboard-btn">📁 My Projects</button>
+          <Link to='/layout' className="dashboard-btn">🛠 Generate New Layout</Link>
+          <Link to='/my-projects' className="dashboard-btn">📁 My Projects</Link>
+          <Link to='/profile' className="dashboard-btn">👤 View Profile</Link>
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>🚪 Logout</button>
         </div>
 
-        <div className="dashboard-static">
-          <h3>🔍 Quick Overview</h3>
+        {/* Stats */}
+        <div className="dashboard-stats">
+          <div className="stat-card">
+            <h4>📊 Layouts Generated</h4>
+            <p>3 this week</p>
+          </div>
+          <div className="stat-card">
+            <h4>📐 Avg. Area</h4>
+            <p>1000 sq. ft</p>
+          </div>
+          <div className="stat-card">
+            <h4>🏠 Top Layout</h4>
+            <p>2BHK Modern</p>
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="dashboard-activity">
+          <h3><FaHistory /> Recent Activity</h3>
           <ul>
-            <li>✅ 3 Projects generated this week</li>
-            <li>📐 1000 sq. ft average size</li>
-            <li>🎯 Most used layout: 2BHK Modern</li>
+            <li>✅ Generated 3BHK Layout - 29 July</li>
+            <li>🔄 Modified 2BHK Layout - 28 July</li>
+            <li>🆕 Signed up - 25 July</li>
           </ul>
         </div>
+
+        {/* Plans / Support */}
+        <div className="dashboard-extras">
+          <div className="plan-box">
+            <h4>🔥 Current Plan: Free Tier</h4>
+            <p>Upgrade to access premium layouts & AI smart tools.</p>
+            <button className="upgrade-btn">Upgrade Now</button>
+          </div>
+
+          <div className="support-box">
+            <h4><FaPhone /> Need Help?</h4>
+            <p>Contact our team for support or feedback.</p>
+            <button className="support-btn">Contact Support</button>
+          </div>
+        </div>
+
       </div>
     </div>
   );

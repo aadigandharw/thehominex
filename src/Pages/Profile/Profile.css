@@ -1,0 +1,164 @@
+.profile-page {
+  background-color: #f2f7ff;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  display: flex;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.profile-container {
+  background-color: #fff;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 950px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar {
+  font-size: 5rem;
+  color: #0a0f2c;
+  margin-right: 1rem;
+}
+
+.profile-name {
+  font-size: 2.2rem;
+  color: #0a0f2c;
+  margin-bottom: 0.2rem;
+}
+
+.profile-role {
+  font-size: 1rem;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.edit-profile-btn {
+  background-color: #0a0f2c;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.edit-profile-btn:hover {
+  background-color: #141b44;
+  transform: scale(1.03);
+}
+
+.profile-info-section,
+.profile-plan-section,
+.profile-feature-section {
+  margin-bottom: 2.5rem;
+}
+
+.profile-info-section h3,
+.profile-plan-section h3,
+.profile-feature-section h3 {
+  font-size: 1.5rem;
+  color: #0a0f2c;
+  margin-bottom: 1rem;
+  border-left: 4px solid #0a0f2c;
+  padding-left: 0.6rem;
+}
+
+.profile-details p {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.plan-card {
+  background-color: #f2f7ff;
+  border: 1px solid #cdd8e6;
+  padding: 1.5rem;
+  border-radius: 15px;
+}
+
+.plan-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #0a0f2c;
+}
+
+.plan-card p {
+  color: #555;
+  margin-bottom: 0.4rem;
+}
+
+.manage-plan-btn {
+  background-color: #0a0f2c;
+  color: white;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 10px;
+  margin-top: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.manage-plan-btn:hover {
+  background-color: #141b44;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background-color: #f9fbff;
+  border: 1px solid #d4dbe5;
+  padding: 1.2rem;
+  border-radius: 14px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+  color: #0a0f2c;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card h4 {
+  font-size: 1.2rem;
+  color: #0a0f2c;
+  margin-bottom: 0.3rem;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -15,6 +15,10 @@ import Layout from './Pages/Layout/Layout'
 import Login from "./Pages/Login/Login";
 import Signup from "./Pages/Signup/Signup";
 import Dashboard from "./Pages/Dashboard/Dashboard";
+import Profile from './Pages/Profile/Profile'
+import BlogPage from "./Pages/BlogPages/BlogPage";
+import FAQ from "./Component/FAQ/FAQ";
+
 
 
 // Wrapper component to handle location
@@ -40,6 +44,9 @@ function MainApp() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/faq" element={<FAQ />} />
         {/* Add more routes as needed */}
       </Routes>
 
