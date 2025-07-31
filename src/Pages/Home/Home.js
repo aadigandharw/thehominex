@@ -1,0 +1,22 @@
+import React from 'react';
+import './Home.css';
+import videoBg from './../../assets/home-bg.mp4'; // Make sure this is the correct path
+
+const Home = () => {
+  return (
+    <div className="home">
+      <video className="video-bg" src={videoBg} autoPlay loop muted playsInline />
+      <div className="overlay" />
+      <div className="home-content">
+        <h1>Welcome to Hominex</h1>
+        <p>
+          Transform your dream home into reality with Hominex – an AI-powered home layout generator.
+          Just input your requirements, and let us create stunning, optimized, and smart layouts in seconds.
+        </p>
+        <button className="home-btn">Explore Layouts</button>
+      </div>
+    </div>
+  );
+};
+
+export default Home;

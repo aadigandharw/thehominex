@@ -1,0 +1,67 @@
+.founder-section {
+  background-color: #f2f7ff; /* light Hominex background */
+  color: #0a0f2c; /* primary dark text */
+  padding: 100px 20px;
+}
+
+.founder-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1300px;
+  margin: auto;
+  gap: 50px;
+}
+
+@media (min-width: 992px) {
+  .founder-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.founder-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.founder-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 5px solid #0a0f2c; /* dark border to contrast with light bg */
+  object-fit: cover;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.founder-content {
+  flex: 2;
+  padding: 0 20px;
+}
+
+.founder-heading {
+  font-size: 1.5rem;
+  color: #00bcd4; /* accent blue */
+  margin-bottom: 10px;
+}
+
+.founder-name {
+  font-size: 2.8rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #0a0f2c; /* primary dark */
+}
+
+.founder-desc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #1e293b; /* dark blue-gray for better readability */
+}
+
+.founder-signature {
+  margin-top: 30px;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #475569; /* subtle dark gray-blue */
+}

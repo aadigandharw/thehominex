@@ -1,0 +1,137 @@
+/* Header wrapper */
+.header {
+  background-color: #0a0f2c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  font-family: 'Poppins', sans-serif;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+.logo {
+  color: #00d9ff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+/* Nav items wrapper */
+.nav-item {
+  margin: 0 12px;
+  display: flex;
+  align-items: center;
+}
+
+/* Anchor tag styling */
+.nav-item a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+/* Icons default */
+.nav-item i {
+  color: white;
+  margin-right: 6px;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect for nav links */
+.nav-item a:hover {
+  color: #00d9ff;
+  transform: translateX(4px);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* Hover effect for icons inside nav links */
+.nav-item a:hover i {
+  color: #00d9ff;
+}
+
+/* More dropdown menu styling (Ant Design) */
+.ant-dropdown-menu {
+  background-color: #0a0f2c !important;
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 180px;
+}
+
+/* Each item inside dropdown */
+.ant-dropdown-menu-item a {
+  color: white;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.ant-dropdown-menu-item a i {
+  margin-right: 8px;
+  transition: color 0.3s ease;
+}
+
+/* Dropdown hover effect */
+.ant-dropdown-menu-item a:hover {
+  color: #00d9ff !important;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.ant-dropdown-menu-item a:hover i {
+  color: #00d9ff !important;
+}
+
+/* ✅ Login button (Updated) */
+.login-btn {
+  background-color: transparent;
+  color: white;
+  padding: 8px 12px;
+  border: 2px solid #00d9ff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+/* Hover effect for login button */
+.login-btn:hover {
+  background-color: #00d9ff;
+  color: #0a0f2c;
+  transform: scale(1.05);
+}
+
+/* Dashboard icon styling */
+.login-btn .dashboard-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #0a0f2c;
+  display: flex;
+  align-items: center;
+}
+
+/* User icon beside dashboard icon */
+.user-icon {
+  color: white;
+  font-size: 22px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.user-icon:hover {
+  color: #00d9ff;
+}

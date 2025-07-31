@@ -1,24 +1,59 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Header from "./Component/Header/Header";
+import Footer from "./Component/Footer/Footer";
+import Home from "./Pages/Home/Home";
+import Pricing from "./Pages/Pricing/Pricing";
+import About from "./Pages/About/About";
+import Contact from "./Pages/Contact/Contact";
+import HowItWorks from "./Pages/HowItWorks/HowItWorks";
+import Testimonials from './Pages/Testimonials/Testimonials'
+import Features from './Pages/Features/Features'
+import Team from './Pages/Team/Team'
+import Founder from "./Pages/Founder/Founder";
+import Layout from './Pages/Layout/Layout'
+import Login from "./Pages/Login/Login";
+import Signup from "./Pages/Signup/Signup";
+import Dashboard from "./Pages/Dashboard/Dashboard";
+
+
+// Wrapper component to handle location
+function MainApp() {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
+  return (
+    <>
+      <Header />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/howitworks" element={<HowItWorks />} />
+        <Route path="/testimonials" element={<Testimonials />} />
+        <Route path="/features" element={<Features />} />
+        <Route path="/team" element={<Team />} />
+        <Route path="/founder" element={<Founder />} />
+        <Route path="/layout" element={<Layout />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        {/* Add more routes as needed */}
+      </Routes>
+
+      {/* Footer will be hidden only on Home page */}
+      {!isHomePage && <Footer />}
+    </>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <MainApp />
+    </BrowserRouter>
   );
 }
 

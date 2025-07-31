@@ -1,0 +1,45 @@
+.how-it-works-section {
+  background-color: #f2f7ff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hiw-title {
+  font-size: 36px;
+  font-weight: bold;
+  color: #0a0f2c;
+  margin-bottom: 10px;
+}
+
+.hiw-subtitle {
+  font-size: 18px;
+  color: #4f4f4f;
+  margin-bottom: 50px;
+}
+
+.hiw-steps-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.hiw-step-card {
+  background-color: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  width: 280px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hiw-step-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hiw-icon {
+  font-size: 40px;
+  color: #0a0f2c;
+  margin-bottom: 20px;
+}

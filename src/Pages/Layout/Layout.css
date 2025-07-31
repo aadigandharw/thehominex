@@ -1,0 +1,110 @@
+.layout-container {
+  padding: 4rem 2rem;
+  background-color: #f2f7ff; /* light background for body */
+  color: #0a0f2c; /* dark text for light background */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.layout-container h1 {
+  font-size: 2.5rem;
+  color: #0a0f2c;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* InPut Design Krh Deh */
+.budget-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.budget-row label {
+  flex: 1 1 48%;
+}
+
+.layout-subtext {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  max-width: 600px;
+  color: #333;
+}
+
+.language-toggle {
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.language-toggle button {
+  background-color: #0a0f2c;
+  color: #f2f7ff;
+  border: 1px solid #0a0f2c;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-weight: bold;
+}
+
+.language-toggle button:hover {
+  background-color: #00d9ff;
+  color: #0a0f2c;
+}
+
+.layout-form {
+  display: grid;
+  gap: 1.5rem;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.layout-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #0a0f2c;
+}
+
+.layout-form input,
+.layout-form select {
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  background-color: #f2f7ff;
+  color: #0a0f2c;
+}
+
+.layout-form button {
+  padding: 1rem;
+  background-color: #0a0f2c;
+  color: #f2f7ff;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.layout-form button:hover {
+  background-color: #00d9ff;
+  color: #0a0f2c;
+}
+
+.layout-output {
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  color: #333;
+  text-align: center;
+}
