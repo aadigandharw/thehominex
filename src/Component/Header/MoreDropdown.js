@@ -73,6 +73,12 @@ const MoreDropdown = () => {
           <i className="fas fa-robot"></i> Hominex Bot
         </Link>
       </Menu.Item>
+
+      <Menu.Item key="12">
+        <Link to="/plans" style={{ color: "white" }}>
+          <i className="fas fa-tags"></i> Plans
+        </Link>
+      </Menu.Item>
     </Menu>
   );
 

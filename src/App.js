@@ -22,8 +22,11 @@ import PrivacyPolicy from "./Component/PrivacyPolicy/PrivacyPolicy";
 import TermsAndConditions from './Component/TermsAndConditions/TermsAndConditions';
 import Support from './Component/Support/Support'
 import ChatBot from "./Component/ChatBot/ChatBot";
+import Plans from "./Component/Plans/Plans";
+import MyProjects from './Pages/MyProject/MyProject';
 
 import WhatsAppSupport from "./Component/WhatsAppChatButton/WhatsAppChatButton"; // ✅ correct path
+
 
 function MainApp() {
   const location = useLocation();
@@ -54,6 +57,8 @@ function MainApp() {
         <Route path="/terms" element={<TermsAndConditions />} />
         <Route path ="/support" element={<Support/>} />
         <Route path="/chatbot" element={<ChatBot />} />
+        <Route path = "/plans" element ={<Plans />} />
+        <Route path="/projects" element={<MyProjects />} />
 
         {/* Add Here Your New Component */}
       </Routes>

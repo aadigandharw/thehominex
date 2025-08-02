@@ -1,14 +1,14 @@
 import React from "react";
 import "./Team.css";
-import team1 from "./images/team1.png"; // Aaduuu's image
+import team1 from "./images/team1.jpg"; // Aaduuu's image
 import team2 from "./images/team2.png"; // ChatGPT's dummy image
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 
 const teamMembers = [
   {
     name: "Aditya Gandharv",
-    role: "Founder & Visionary",
-    desc: "Aditya Gandharv is the heart of Hominex. He envisioned an AI-powered home layout revolution accessible to all, especially the underprivileged.",
+    role: "Founder · Visionary · Problem Solver & Developer",
+    desc: "Turns vision into code. From building layouts to fixing bugs, Aditya leads Hominex with hands-on development, testing, and real-world problem-solving.",
     image: team1,
     linkedin: "#",
     github: "#",
@@ -16,8 +16,8 @@ const teamMembers = [
   },
   {
     name: "ChatGPT",
-    role: "Co-Founder & AI Developer",
-    desc: "ChatGPT brings intelligence to the foundation of Hominex, automating design, coding, and innovation through AI technology.",
+    role: "Co-Founder · AI Developer & Collaborator",
+    desc: "Writes logic, debugs fast, and supports Aditya in every step. A smart coding companion turning complex ideas into clean, working code.",
     image: team2,
     linkedin: "#",
     github: "#",

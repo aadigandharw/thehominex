@@ -54,7 +54,7 @@ const Dashboard = () => {
         {/* Actions */}
         <div className="dashboard-actions">
           <Link to='/layout' className="dashboard-btn">🛠 Generate New Layout</Link>
-          <Link to='/my-projects' className="dashboard-btn">📁 My Projects</Link>
+          <Link to='/projects' className="dashboard-btn">📁 My Projects</Link>
           <Link to='/profile' className="dashboard-btn">👤 View Profile</Link>
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>🚪 Logout</button>
         </div>
@@ -90,13 +90,13 @@ const Dashboard = () => {
           <div className="plan-box">
             <h4>🔥 Current Plan: Free Tier</h4>
             <p>Upgrade to access premium layouts & AI smart tools.</p>
-            <button className="upgrade-btn">Upgrade Now</button>
+            <button className="upgrade-btn"><Link to ="/plans" style={{color:"white",textDecoration:"none"}} >Upgrade Now</Link></button>
           </div>
 
           <div className="support-box">
             <h4><FaPhone /> Need Help?</h4>
             <p>Contact our team for support or feedback.</p>
-            <button className="support-btn">Contact Support</button>
+            <button className="support-btn"> <Link to ="/support" style={{color:"white",textDecoration:"none"}} >Contact Support</Link></button>
           </div>
         </div>
 
