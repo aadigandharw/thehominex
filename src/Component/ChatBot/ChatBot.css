@@ -1,0 +1,124 @@
+.chatbot-page {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f2f7ff; /* light theme */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.chatbot-box {
+  width: 90%;
+  max-width: 600px;
+  height: 85%;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chatbot-header {
+  background-color: #0a0f2c;
+  color: white;
+  padding: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: #f9fbff;
+}
+
+.message {
+  max-width: 75%;
+  margin: 0.5rem 0;
+  padding: 0.7rem 1rem;
+  border-radius: 20px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.message.user {
+  background-color: #dcf8c6;
+  align-self: flex-end;
+  border: 1px solid #c8e6a3;
+}
+
+.message.bot {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  align-self: flex-start;
+}
+
+.chatbot-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+  padding: 0.7rem;
+  background-color: #f2f7ff;
+}
+
+.chatbot-input input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.chatbot-input button {
+  margin-left: 0.7rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background-color: #0a0f2c;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.chatbot-input button:hover {
+  background-color: #121940;
+}
+
+/* Typing animation */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.typing .dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ccc;
+  border-radius: 50%;
+  animation: blink 1.2s infinite ease-in-out;
+}
+
+.typing .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

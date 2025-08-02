@@ -7,21 +7,24 @@ import Pricing from "./Pages/Pricing/Pricing";
 import About from "./Pages/About/About";
 import Contact from "./Pages/Contact/Contact";
 import HowItWorks from "./Pages/HowItWorks/HowItWorks";
-import Testimonials from './Pages/Testimonials/Testimonials'
-import Features from './Pages/Features/Features'
-import Team from './Pages/Team/Team'
+import Testimonials from './Pages/Testimonials/Testimonials';
+import Features from './Pages/Features/Features';
+import Team from './Pages/Team/Team';
 import Founder from "./Pages/Founder/Founder";
-import Layout from './Pages/Layout/Layout'
+import Layout from './Pages/Layout/Layout';
 import Login from "./Pages/Login/Login";
 import Signup from "./Pages/Signup/Signup";
 import Dashboard from "./Pages/Dashboard/Dashboard";
-import Profile from './Pages/Profile/Profile'
+import Profile from './Pages/Profile/Profile';
 import BlogPage from "./Pages/BlogPages/BlogPage";
 import FAQ from "./Component/FAQ/FAQ";
+import PrivacyPolicy from "./Component/PrivacyPolicy/PrivacyPolicy";
+import TermsAndConditions from './Component/TermsAndConditions/TermsAndConditions';
+import Support from './Component/Support/Support'
+import ChatBot from "./Component/ChatBot/ChatBot";
 
+import WhatsAppSupport from "./Component/WhatsAppChatButton/WhatsAppChatButton"; // ✅ correct path
 
-
-// Wrapper component to handle location
 function MainApp() {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
@@ -47,11 +50,23 @@ function MainApp() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/faq" element={<FAQ />} />
-        {/* Add more routes as needed */}
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsAndConditions />} />
+        <Route path ="/support" element={<Support/>} />
+        <Route path="/chatbot" element={<ChatBot />} />
+
+        {/* Add Here Your New Component */}
       </Routes>
 
-      {/* Footer will be hidden only on Home page */}
-      {!isHomePage && <Footer />}
+      {/* ✅ Only show Footer and WhatsAppSupport when not on Home page */}
+      {!isHomePage && (
+        <>
+          
+          <WhatsAppSupport />
+          <Footer />
+          
+        </>
+      )}
     </>
   );
 }

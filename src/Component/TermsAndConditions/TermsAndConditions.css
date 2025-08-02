@@ -1,0 +1,33 @@
+.terms-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 40px;
+  background-color: #fefefe;
+  color: #1a1a1a;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+
+.terms-container h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  color: #0a0f2c;
+  text-align: center;
+}
+
+.terms-container p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.terms-container section {
+  margin-top: 30px;
+}
+
+.terms-container h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #0a0f2c;
+}

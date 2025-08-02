@@ -1,56 +1,61 @@
-import React from 'react';
-import './Footer.css';
-import { Link, useLocation } from 'react-router-dom';
-import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
+import React from "react";
+import "./Footer.css";
+import { FaFacebookF, FaLinkedinIn, FaTwitter, FaInstagram, FaApple, FaGooglePlay } from "react-icons/fa";
 
-function Footer() {
-  const location = useLocation();
-
-  // Hide footer on home page
-  if (location.pathname === '/') {
-    return null;
-  }
-
+const Footer = () => {
   return (
     <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-brand">
+      <div className="footer-top">
+        <div className="footer-logo">
           <h2>Hominex</h2>
-          <p>The AI-powered revolution in home design. Personalized layouts for every dream.  
-            Affordable solutions built with heart.</p>
+          <p>Design your dream home with AI</p>
+
+          {/* 🔥 Brand or App Icons Section */}
+          <div className="footer-brand-icons">
+            <FaApple />
+            <FaGooglePlay />
+          </div>
         </div>
 
         <div className="footer-links">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/features">Features</Link></li>
-            <li><Link to="/howitworks">How It Works</Link></li>
-            <li><Link to="/testimonials">Testimonials</Link></li>
-            <li><Link to="/pricing">Pricing</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/blog">BlogPage</Link></li>
-            <li><Link to="/faq">FAQ</Link></li>
-
-          </ul>
-        </div>
-
-        <div className="footer-social">
-          <h3>Connect With Us</h3>
-          <div className="social-icons">
-            <a href="#"><FaFacebookF /></a>
-            <a href="#"><FaTwitter /></a>
-            <a href="#"><FaInstagram /></a>
-            <a href="#"><FaLinkedinIn /></a>
+          <div className="footer-column">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">How It Works</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Pricing</a>
+          </div>
+          <div className="footer-column">
+            <h4>Support</h4>
+            <a href="#">Contact</a>
+            <a href="#">Help Center</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+          <div className="footer-column">
+            <h4>Explore</h4>
+            <a href="#">Explore Layouts</a>
+            <a href="#">Generate</a>
+            <a href="#">Login</a>
+            <a href="#">Signup</a>
+          </div>
+          <div className="footer-social">
+            <h4>Follow Us</h4>
+            <div className="social-icons">
+              <a href="#"><FaFacebookF /></a>
+              <a href="#"><FaTwitter /></a>
+              <a href="#"><FaInstagram /></a>
+              <a href="#"><FaLinkedinIn /></a>
+            </div>
           </div>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© 2025 <span>Hominex</span>. All rights reserved. | Built with ❤️ by <span className="author">Aaduuu</span> & ChatGPT</p>
+        <p>&copy; {new Date().getFullYear()} <strong>Hominex</strong>. Built with ❤️ by <span className="author">Aaduuu</span> + ChatGPT</p>
       </div>
     </footer>
   );
-}
+};
 
 export default Footer;

@@ -1,0 +1,45 @@
+/* src/components/PrivacyPolicy/PrivacyPolicy.css */
+
+.privacy-policy {
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  color: #0a0f2c;
+}
+
+.privacy-policy .container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.privacy-policy h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #0a0f2c;
+}
+
+.privacy-policy p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.privacy-policy h2 {
+  font-size: 1.4rem;
+  margin-top: 30px;
+  color: #0a0f2c;
+}
+
+.privacy-policy ul {
+  margin-top: 10px;
+  margin-left: 20px;
+  list-style: disc;
+}
+
+.privacy-policy ul li {
+  margin-bottom: 8px;
+}

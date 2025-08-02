@@ -22,7 +22,10 @@ const Header = () => {
   return (
     <header className="header">
       {/* Logo */}
-      <div className="logo">🏠 Hominex</div>
+      <div className="logo">
+  <img src="/HeaderLogo.png"  alt="Hominex Logo" className="logo-img" />
+  <span className="logo-text">Hominex</span>
+</div>
 
       {/* Navbar Links */}
       <div className="nav-item">

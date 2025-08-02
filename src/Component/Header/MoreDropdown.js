@@ -36,23 +36,43 @@ const MoreDropdown = () => {
         <Link to="/features" style={{ color: "white" }}>
           <i className="fas fa-star"></i> Features
         </Link>
-        
       </Menu.Item>
 
       <Menu.Item key="6">
         <Link to="/blog" style={{ color: "white" }}>
           <i className="fas fa-newspaper"></i> Blog
         </Link>
-        
       </Menu.Item>
 
       <Menu.Item key="7">
         <Link to="/faq" style={{ color: "white" }}>
           <i className="fas fa-question-circle"></i> FAQ
         </Link>
-        
       </Menu.Item>
 
+      <Menu.Item key="8">
+        <Link to="/privacy-policy" style={{ color: "white" }}>
+          <i className="fas fa-user-shield"></i> Privacy Policy
+        </Link>
+      </Menu.Item>
+
+      <Menu.Item key="9">
+        <Link to="/terms" style={{ color: "white" }}>
+          <i className="fas fa-scroll"></i> TermsAndConditions
+        </Link>
+      </Menu.Item>
+
+      <Menu.Item key="10">
+        <Link to="/support" style={{ color: "white" }}>
+          <i className="fas fa-headset"></i> Support
+        </Link>
+      </Menu.Item>
+
+      <Menu.Item key="11">
+        <Link to="/chatbot" style={{ color: "white" }}>
+          <i className="fas fa-robot"></i> Hominex Bot
+        </Link>
+      </Menu.Item>
     </Menu>
   );
 

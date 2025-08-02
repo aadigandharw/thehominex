@@ -21,6 +21,15 @@
   align-items: center;
 }
 
+.logo-img {
+  height: 50px;         /* 🔽 reduce size to fit better */
+  width: auto;          /* maintain original aspect ratio */
+  margin-right: -5px;
+  object-fit: contain;
+  display: block;
+}
+
+
 /* Nav items wrapper */
 .nav-item {
   margin: 0 12px;
