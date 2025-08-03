@@ -63,7 +63,7 @@ const Contact = () => {
   return (
     <div className="contact">
       <h2>
-        Get in Touch with <span>Hominex</span>
+        Get in Touch with <span>Hominest</span>
       </h2>
       <p>We’d love to hear from you. Fill the form below and we’ll get back!</p>
 

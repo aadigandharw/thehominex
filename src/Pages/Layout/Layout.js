@@ -5,6 +5,12 @@ import "./Layout.css";
 const Layout = () => {
   const [language, setLanguage] = useState("en");
 
+
+  // When User Click On Generate Button It Will Work 
+  function generate(){
+    alert("Team Is Building Amazing For You Stay-Tune!!!")
+  }
+
   const text = {
     en: {
       heading: "🏠 Generate Your Dream Home Layout",
@@ -168,7 +174,7 @@ const Layout = () => {
           </label>
         </fieldset>
 
-        <button type="submit">{lang.generate}</button>
+        <button type="submit" onClick={generate}>{lang.generate}</button>
       </form>
 
       <div className="layout-output">

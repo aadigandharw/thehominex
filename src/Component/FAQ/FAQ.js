@@ -3,9 +3,9 @@ import "./FAQ.css";
 
 const faqData = [
   {
-    question: "What is Hominex and how does it work?",
+    question: "What is Hominest and how does it work?",
     answer:
-      "Hominex is an AI-powered home layout generator that provides full house plans based on your input like square footage, budget, and purpose. It aims to simplify planning and make housing more accessible."
+      "Hominest is an AI-powered home layout generator that provides full house plans based on your input like square footage, budget, and purpose. It aims to simplify planning and make housing more accessible."
   },
   {
     question: "Can I customize the layout after generation?",
@@ -15,12 +15,12 @@ const faqData = [
   {
     question: "Is it suitable for rural or low-income users?",
     answer:
-      "Absolutely. Hominex is built especially to help rural and underprivileged communities plan affordable housing with minimal technical knowledge."
+      "Absolutely. Hominest is built especially to help rural and underprivileged communities plan affordable housing with minimal technical knowledge."
   },
   {
-    question: "Do I need to install anything to use Hominex?",
+    question: "Do I need to install anything to use Hominest?",
     answer:
-      "No installation is required. Hominex is a fully online platform accessible from any browser or mobile device."
+      "No installation is required. Hominest is a fully online platform accessible from any browser or mobile device."
   },
   {
     question: "How accurate are the layouts generated?",
@@ -33,14 +33,14 @@ const faqData = [
       "Yes, you can export your layouts in image or PDF format. SH3D and DWG format export is also coming soon."
   },
   {
-    question: "Is ChatGPT used inside Hominex?",
+    question: "Is ChatGPT used inside Hominest?",
     answer:
-      "Yes, Hominex integrates ChatGPT to assist users in generating layouts, answering queries, and guiding them in their planning journey."
+      "Yes, Hominest integrates ChatGPT to assist users in generating layouts, answering queries, and guiding them in their planning journey."
   },
   {
-    question: "Who is the founder of Hominex?",
+    question: "Who is the founder of Hominest?",
     answer:
-      "Hominex is founded by Aditya Gandharv (Aaduuu) with a vision to revolutionize affordable housing using technology and AI."
+      "Hominest is founded by Aditya Gandharv (Aaduuu) with a vision to revolutionize affordable housing using technology and AI."
   }
 ];
 

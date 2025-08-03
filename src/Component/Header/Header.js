@@ -11,7 +11,7 @@ const Header = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const user = localStorage.getItem("hominexUser");
+    const user = localStorage.getItem("hominestUser");
     setIsLoggedIn(!!user);
   }, [location]);
 
@@ -23,8 +23,8 @@ const Header = () => {
     <header className="header">
       {/* Logo */}
       <div className="logo">
-  <img src="/HeaderLogo.png"  alt="Hominex Logo" className="logo-img" />
-  <span className="logo-text">Hominex</span>
+  <img src="/HeaderLogo.png"  alt="Hominest Logo" className="logo-img" />
+  <span className="logo-text">Hominest</span>
 </div>
 
       {/* Navbar Links */}

@@ -24,6 +24,7 @@ import Support from './Component/Support/Support'
 import ChatBot from "./Component/ChatBot/ChatBot";
 import Plans from "./Component/Plans/Plans";
 import MyProjects from './Pages/MyProject/MyProject';
+import ComingSoon from './Component/ComingSoon/ComingSoon'
 
 import WhatsAppSupport from "./Component/WhatsAppChatButton/WhatsAppChatButton"; // ✅ correct path
 
@@ -59,6 +60,8 @@ function MainApp() {
         <Route path="/chatbot" element={<ChatBot />} />
         <Route path = "/plans" element ={<Plans />} />
         <Route path="/projects" element={<MyProjects />} />
+        <Route path ="coming-soon" element={<ComingSoon/>} />
+        
 
         {/* Add Here Your New Component */}
       </Routes>

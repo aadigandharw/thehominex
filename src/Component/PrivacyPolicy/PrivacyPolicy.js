@@ -12,7 +12,7 @@ const PrivacyPolicy = () => {
         <section>
           <h2>1. Introduction</h2>
           <p>
-            Welcome to Hominex. This Privacy Policy explains how we collect,
+            Welcome to Hominest. This Privacy Policy explains how we collect,
             use, and protect your personal information when you use our
             platform.
           </p>
@@ -74,7 +74,7 @@ const PrivacyPolicy = () => {
           <p>
             For any questions regarding privacy, please contact us at:
             <br />
-            <strong>support@hominex.in</strong>
+            <strong>support@hominest.in</strong>
           </p>
         </section>
       </div>

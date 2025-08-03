@@ -1,82 +1,154 @@
-import React from "react";
+import React, { useState } from "react";
 import Slider from "react-slick";
 import "./Testimonials.css";
 
-import user1 from "./images/user1.png";
-import user2 from "./images/user2.png";
-import user3 from "./images/user3.png";
-import user4 from "./images/user4.png";
-import user5 from "./images/user5.png";
-import user6 from "./images/user6.png";
-import user7 from "./images/user7.png";
-import user8 from "./images/user8.png";
-import user9 from "./images/user9.png";
-import user10 from "./images/user10.png";
+import Bhavani from "./images/Bhavani Singh Thakur.jpg";
+import Chandraprakash from "./images/Chandraprakash Sahu.jpg";
+import Dhanendra from "./images/Dhanendra Sahu.jpg";
+import JitendraL from "./images/Jitendra Lohasarwa.jpg";
+import JitendraT from "./images/Jitendra Toppa.jpg";
+import JitendraV from "./images/Jitendra Verma.jpg";
+import Kumendra from "./images/Kumendra Mahanandiya.jpg";
+import Naresh from "./images/Naresh Verma.jpg";
+import Prakash from "./images/Prakash Mahanandiya.jpg";
+import RamBilash from "./images/Ram Bilash.jpg";
+import Roshan from "./images/Roshan Gandharv.jpg";
+import Sandeep from "./images/Sandeep Nirmalkar.jpg";
+import Shiva from "./images/Shiva Sharma.jpg";
+import Tileshwar from "./images/Tileshwar Verma.jpg";
+import YadavRam from "./images/Yadav Ram Gandharv.jpg";
+import user1 from "./images/user1.jpg";
 
-const testimonials = [
+const testimonialsData = [
   {
-    name: "Amit Sharma",
-    review:
-      "Hominex changed how I plan homes! It’s affordable, fast, and super smart!",
-    image: user1,
+    name: "Bhavani Singh Thakur",
+    place: "Shivpuri, Dongargarh",
+    review_en: "Hominest changed how I plan homes! It’s affordable, fast, and super smart!",
+    review_hi: "Hominest ने मेरे घर प्लान करने का तरीका ही बदल दिया! किफायती, तेज़ और बहुत समझदार!",
+    image: Bhavani,
   },
   {
-    name: "Priya Verma",
-    review:
-      "The AI-based layout suggestions were exactly what I needed for my dream home.",
-    image: user2,
+    name: "Chandraprakash Sahu",
+    place: "Sankra , Rajnandgaon",
+    review_en: "The AI-based layout suggestions were exactly what I needed for my dream home.",
+    review_hi: "AI द्वारा दिए गए लेआउट सुझाव मेरे सपनों के घर की कल्पना से भी कहीं बेहतर निकले। ऐसा लगा जैसे किसी ने मेरे दिल की बात समझ ली हो !",
+    image: Chandraprakash,
   },
   {
-    name: "Ravi Patel",
-    review:
-      "Never imagined home designing could be this simple and intuitive. Hats off!",
-    image: user3,
+    name: "Dhanendra Verma",
+    place: "Madanpur, Khairagarh",
+    review_en: "Never imagined home designing could be this simple and intuitive. Hats off!",
+    review_hi: "कभी नहीं सोचा था कि घर डिज़ाइन करना इतना आसान और समझदारी भरा हो सकता है। सलाम!",
+    image: Dhanendra,
   },
   {
-    name: "Sneha Mehra",
-    review:
-      "Loved the responsiveness and the designs. Perfect for urban homes!",
-    image: user4,
+    name: "Jitendra Lohasarwa",
+    place: "Nagpur, Maharashtra",
+    review_en: "Loved the responsiveness and the designs. Perfect for urban homes!",
+    review_hi: "रिस्पॉन्स और डिज़ाइन बहुत पसंद आए। शहर के घरों के लिए एकदम परफेक्ट!",
+    image: JitendraL,
   },
   {
-    name: "Karan Singh",
-    review:
-      "We saved so much money using Hominex instead of hiring an architect.",
-    image: user5,
+    name: "Jitendra Kumar Toppa",
+    place: "Kumhari, Manpur",
+    review_en: "We saved so much money using Hominest instead of hiring an architect.",
+    review_hi: "Architect को हायर करने के बजाय Hominest इस्तेमाल करके हमने बहुत पैसे बचाए।",
+    image: JitendraT,
   },
   {
-    name: "Anjali Gupta",
-    review:
-      "The layout matched my requirements perfectly. Great work by Hominex team!",
-    image: user6,
+    name: "Jitendra Kumar Verma",
+    place: "Mohara, Rajnandgaon",
+    review_en: "The layout matched my requirements perfectly. Great work by Hominest team!",
+    review_hi: "लेआउट मेरी सभी ज़रूरतों और उम्मीदों से बिल्कुल मेल खाता था। यह देखकर हैरानी हुई कि तकनीक इतनी सटीक और व्यक्तिगत हो सकती है!",
+    image: JitendraV,
   },
   {
-    name: "Nikhil Rao",
-    review:
-      "Excellent tool for builders and homeowners alike. Highly recommended!",
-    image: user7,
+    name: "Naresh Verma",
+    place: "Madanpur, Khairagarh",
+    review_en: "Excellent tool for builders and homeowners alike. Highly recommended!",
+    review_hi: "बिल्डर्स के लिए निर्माण को आसान बनाता है और घर मालिकों के लिए उनके सपनों के आशियाने को साकार करता है। उपयोग करना बेहद सरल है !",
+    image: Naresh,
   },
   {
-    name: "Meena Joshi",
-    review:
-      "Even my parents could use it easily. Simple and clean interface Best Use Of Technology.",
-    image: user8,
+    name: "Kumendra Mahandiya",
+    place: "Bhatapara, Rajnandgaon ",
+    review_en: "Even my parents could use it easily. Simple and clean interface Best Use Of Technology.",
+    review_hi: "मेरे माता-पिता ने भी इसे आसानी से इस्तेमाल किया। सिंपल और क्लीन इंटरफेस — बेस्ट टेक्नोलॉजी!",
+    image: Kumendra,
   },
   {
-    name: "Vikas Dubey",
-    review:
-      "From layout to furniture placement—everything was spot on. Great job!",
-    image: user9,
+    name: "Prakash Mahanadi",
+    place: "Dongargarh, Chhattishgarh",
+    review_en: "From layout to furniture placement—everything was spot on. Great job!",
+    review_hi: "लेआउट से लेकर फर्नीचर प्लेसमेंट तक — सब कुछ एकदम परफेक्ट था। शानदार काम!",
+    image: Prakash,
   },
   {
-    name: "Shalini Roy",
-    review:
-      "Was amazed by the video walkthrough Hominex provided. Very professional!",
-    image: user10,
+    name: "Rambilash Paal",
+    place: "Chichola,Khairagarh",
+    review_en: "Was amazed by the video walkthrough Hominest provided. Very professional!",
+    review_hi: "Hominest की वीडियो walkthrough देखकर मैं हैरान रह गई। बहुत प्रोफेशनल!",
+    image: RamBilash,
   },
+    {
+    name: "Roshan Gandharv",
+    place: "Bharkatola, Khairagarh",
+    review_en: "I could visualize my house before even starting construction. Unbelievable clarity!",
+    review_hi: "निर्माण शुरू होने से पहले ही मैं अपने घर की कल्पना कर सका। अविश्वसनीय स्पष्टता!",
+    image: Roshan, // Replace with new user image if available
+  },
+  {
+    name: "Sandeep Nirmalkar",
+    place: "Dalli Rajhara, Balod",
+    review_en: "Hominest helped me communicate better with my contractor. No more confusion!",
+    review_hi: "Hominest ने मेरे contractor के साथ मेरी बातचीत को आसान बना दिया। अब कोई कन्फ्यूजन नहीं!",
+    image: Sandeep, // Replace if new image
+  },
+  {
+    name: "Shiva Sharma",
+    place: "Madhya Pradesh",
+    review_en: "Loved how quickly the platform understood my preferences and gave options.",
+    review_hi: "प्लेटफ़ॉर्म ने मेरी पसंद को तुरंत समझ लिया और बढ़िया विकल्प दिए। बहुत अच्छा अनुभव रहा!",
+    image: Shiva,
+  },
+  {
+    name: "Tileshwar Verma",
+    place: "Chichola,Khairagarh",
+    review_en: "As a first-time homeowner, this tool made everything feel possible!",
+    review_hi: "पहली बार घर बना रही थी, Hominest ने सब कुछ आसान और मुमकिन बना दिया!",
+    image: Tileshwar,
+  },
+  {
+    name: "Yadaw Ram Gandharv",
+    place: "Uraidabri , Khairagarh",
+    review_en: "The regional design suggestions felt truly local and practical. Great job!",
+    review_hi: "डिज़ाइन सुझाव स्थानीय ज़रूरतों के अनुसार थे — एकदम प्रैक्टिकल। बढ़िया काम!",
+    image: YadavRam,
+  },
+  {
+  name: "Sunita Kumari",
+  place: "Gaya, Bihar",
+  review_en: "Thanks to Hominex, I finally got a plan that fits my small budget and land size.",
+  review_hi: "Hominex की वजह से मुझे अपने बजट और जमीन के अनुसार एकदम सही प्लान मिला।",
+  image: user1, // Or user6/user12 if available
+},
+{
+  name: "Aman Verma",
+  place: "Kanpur, Uttar Pradesh",
+  review_en: "I showed this to my parents and they were so happy. Finally, our dream home is taking shape!",
+  review_hi: "मैंने ये अपने माता-पिता को दिखाया और वे बहुत खुश हो गए। अब हमारा सपना सच हो रहा है!",
+  image: user1,
+},
+
 ];
 
 const Testimonials = () => {
+  const [language, setLanguage] = useState("en");
+
+  const toggleLanguage = () => {
+    setLanguage((prev) => (prev === "en" ? "hi" : "en"));
+  };
+
   const settings = {
     dots: true,
     infinite: true,
@@ -104,12 +176,20 @@ const Testimonials = () => {
   return (
     <div className="testimonials-section">
       <h2 className="testimonial-heading">What Our Users Say</h2>
+
+      <button className="language-toggle-btn" onClick={toggleLanguage}>
+        {language === "en" ? "हिंदी में पढ़ें" : "Read in English"}
+      </button>
+
       <Slider {...settings}>
-        {testimonials.map((item, index) => (
+        {testimonialsData.map((item, index) => (
           <div className="testimonial-card" key={index}>
             <img src={item.image} alt={item.name} className="testimonial-img" />
-            <p className="testimonial-review">"{item.review}"</p>
+            <p className="testimonial-review">
+              "{language === "en" ? item.review_en : item.review_hi}"
+            </p>
             <h4 className="testimonial-name">— {item.name}</h4>
+            <p className="testimonial-place">{item.place}</p>
           </div>
         ))}
       </Slider>

@@ -1,0 +1,24 @@
+.coming-soon {
+  padding: 100px 20px;
+  background-color: #f2f7ff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+}
+
+.coming-soon-content {
+  max-width: 800px;
+}
+
+.coming-soon h2 {
+  font-size: 2.5rem;
+  color: #0a0f2c;
+  margin-bottom: 20px;
+}
+
+.coming-soon p {
+  font-size: 1.2rem;
+  color: #444;
+}

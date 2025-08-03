@@ -30,6 +30,7 @@
   margin: auto;
 }
 
+/* Map Section */
 .contact-map {
   flex: 1 1 400px;
   height: 450px;
@@ -38,6 +39,7 @@
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 
+/* Form Section */
 .contact-form {
   flex: 1 1 400px;
   display: flex;
@@ -80,6 +82,22 @@
   background-color: #007bff;
 }
 
+/* Error Message */
+.contact-form .error {
+  color: red;
+  font-size: 0.8rem;
+  margin-top: -8px;
+  margin-bottom: 8px;
+}
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+  margin: -10px 0 10px;
+  display: block;
+}
+
+/* Social Links */
 .socials {
   margin-top: 40px;
 }
@@ -95,28 +113,72 @@
   color: #007bff;
 }
 
-.contact-form .error {
-  color: red;
-  font-size: 0.8rem;
-  margin-top: -8px;
-  margin-bottom: 8px;
-}
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .contact h2 {
+    font-size: 2rem;
+  }
 
-.error {
-  color: red;
-  font-size: 0.85rem;
-  margin: -10px 0 10px;
-  display: block;
-}
+  .contact p {
+    font-size: 1rem;
+  }
 
+  .contact-form,
+  .contact-map {
+    height: auto;
+  }
+}
 
 @media (max-width: 768px) {
+  .contact {
+    padding: 40px 15px;
+  }
+
   .contact-content {
     flex-direction: column;
+    gap: 30px;
   }
 
   .contact-map,
   .contact-form {
     width: 100%;
+  }
+
+  .contact-form {
+    padding: 25px 20px;
+  }
+
+  .contact h2 {
+    font-size: 1.75rem;
+  }
+
+  .contact p {
+    font-size: 0.95rem;
+  }
+
+  .socials a {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact h2 {
+    font-size: 1.6rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+  }
+
+  .contact-form button {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+
+  .socials a {
+    font-size: 1.3rem;
+    margin: 0 6px;
   }
 }

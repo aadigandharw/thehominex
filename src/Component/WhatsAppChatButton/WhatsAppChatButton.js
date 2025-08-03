@@ -5,8 +5,8 @@ import Dp from "./Image/WhatsappDp.png"
 
 const WhatsAppChatButton = () => (
   <FloatingWhatsApp
-    phoneNumber="9691472034" // replace with your number
-    accountName="Hominex Support"
+    phoneNumber="919691472034" // replace with your number
+    accountName="Hominest Support"
     avatar={Dp} // optional avatar URL
     chatMessage="Hi! 👋 How can we help you?"
     placeholder="Type a message..."

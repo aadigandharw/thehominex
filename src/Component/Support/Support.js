@@ -17,13 +17,13 @@ const Support = () => {
           <div className="support-card">
             <FaQuestionCircle className="support-icon" />
             <h3>Browse Help Topics</h3>
-            <p>Step-by-step guidance on how to use Hominex and generate layouts easily.</p>
+            <p>Step-by-step guidance on how to use Hominest and generate layouts easily.</p>
           </div>
 
           <div className="support-card">
             <FaEnvelope className="support-icon" />
             <h3>Email Us</h3>
-            <p>Send us your issue at <b>support@hominex.in</b> and we’ll reply within 24 hours.</p>
+            <p>Send us your issue at <b>support@hominest.in</b> and we’ll reply within 24 hours.</p>
           </div>
 
           <div className="support-card">

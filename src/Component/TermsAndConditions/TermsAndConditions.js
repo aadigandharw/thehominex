@@ -10,7 +10,7 @@ const TermsAndConditions = () => {
       <section>
         <h2>1. Acceptance of Terms</h2>
         <p>
-          By accessing and using the Hominex platform, you accept and agree to be bound by the terms and provision of this agreement.
+          By accessing and using the Hominest platform, you accept and agree to be bound by the terms and provision of this agreement.
         </p>
       </section>
 
@@ -31,7 +31,7 @@ const TermsAndConditions = () => {
       <section>
         <h2>4. Intellectual Property</h2>
         <p>
-          All content on Hominex, including AI logic, design templates, and media, is the property of Hominex and may not be copied or reused without permission.
+          All content on Hominest, including AI logic, design templates, and media, is the property of Hominest and may not be copied or reused without permission.
         </p>
       </section>
 
@@ -45,7 +45,7 @@ const TermsAndConditions = () => {
       <section>
         <h2>6. Limitation of Liability</h2>
         <p>
-          Hominex is not liable for any construction errors, data loss, or other consequences arising from the use of its layout suggestions.
+          Hominest is not liable for any construction errors, data loss, or other consequences arising from the use of its layout suggestions.
         </p>
       </section>
 
@@ -59,7 +59,7 @@ const TermsAndConditions = () => {
       <section>
         <h2>8. Changes to Terms</h2>
         <p>
-          Hominex reserves the right to update or change these terms at any time. Continued use of the platform constitutes acceptance of those changes.
+          Hominest reserves the right to update or change these terms at any time. Continued use of the platform constitutes acceptance of those changes.
         </p>
       </section>
     </div>

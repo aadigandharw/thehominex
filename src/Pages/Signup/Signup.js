@@ -25,7 +25,7 @@ const Signup = () => {
     };
 
     // Store in localStorage
-    localStorage.setItem('hominexUser', JSON.stringify(newUser));
+    localStorage.setItem('hominestUser', JSON.stringify(newUser));
 
     alert('Signup successful! You can now login.');
     navigate('/login');
@@ -34,7 +34,7 @@ const Signup = () => {
   return (
     <div className="signup-page">
       <div className="signup-card">
-        <h2 className="signup-title">Create Your Hominex Account 🏡</h2>
+        <h2 className="signup-title">Create Your Hominest Account 🏡</h2>
         <p className="signup-subtitle">Start designing your dream home now!</p>
 
         <form className="signup-form" onSubmit={handleSignup}>

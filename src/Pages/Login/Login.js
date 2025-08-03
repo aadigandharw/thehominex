@@ -11,7 +11,7 @@ const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    const storedUser = JSON.parse(localStorage.getItem('hominexUser'));
+    const storedUser = JSON.parse(localStorage.getItem('hominestUser'));
 
     if (!storedUser) {
       alert("No user found. Please sign up first.");
@@ -22,7 +22,7 @@ const Login = () => {
       alert("Login successful! Redirecting to your dashboard...");
 
       // ✅ Save login status
-      localStorage.setItem("hominexLoggedIn", "true");
+      localStorage.setItem("hominestLoggedIn", "true");
 
       navigate('/dashboard');
     } else {
@@ -34,7 +34,7 @@ const Login = () => {
     <div className="login-page">
       <div className="login-card">
         <h2 className="login-title">Welcome Back 👋</h2>
-        <p className="login-subtitle">Login to your Hominex account</p>
+        <p className="login-subtitle">Login to your Hominest account</p>
 
         <form className="login-form" onSubmit={handleLogin}>
           <input

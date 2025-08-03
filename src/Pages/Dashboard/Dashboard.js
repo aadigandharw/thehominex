@@ -1,4 +1,3 @@
-// src/components/Dashboard/Dashboard.jsx
 import React, { useEffect } from 'react';
 import './Dashboard.css';
 import { Link, useNavigate } from 'react-router-dom';
@@ -9,31 +8,32 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('hominexUser'));
+    const user = JSON.parse(localStorage.getItem('hominestUser'));
     if (!user) {
       navigate('/login');
+    } else {
+      if (user?.name) {
+        localStorage.setItem('username', user.name); // ✅ added only this line
+      }
     }
   }, [navigate]);
 
-  const user = JSON.parse(localStorage.getItem('hominexUser'));
+  const user = JSON.parse(localStorage.getItem('hominestUser'));
 
   const handleLogout = () => {
-    localStorage.removeItem('hominexUser');
+    localStorage.removeItem('hominestUser');
     navigate('/login');
   };
 
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
-
         {/* Profile */}
         <div className="dashboard-profile">
           <FaUserCircle className="profile-icon" />
-          
-
           <div>
             <h2>{user?.name}</h2>
-            <p>{user?.email || "user@hominex.in"}</p>
+            <p>{user?.email || "user@hominest.in"}</p>
           </div>
         </div>
 
@@ -90,16 +90,19 @@ const Dashboard = () => {
           <div className="plan-box">
             <h4>🔥 Current Plan: Free Tier</h4>
             <p>Upgrade to access premium layouts & AI smart tools.</p>
-            <button className="upgrade-btn"><Link to ="/plans" style={{color:"white",textDecoration:"none"}} >Upgrade Now</Link></button>
+            <button className="upgrade-btn">
+              <Link to="/plans" style={{ color: "white", textDecoration: "none" }}>Upgrade Now</Link>
+            </button>
           </div>
 
           <div className="support-box">
             <h4><FaPhone /> Need Help?</h4>
             <p>Contact our team for support or feedback.</p>
-            <button className="support-btn"> <Link to ="/support" style={{color:"white",textDecoration:"none"}} >Contact Support</Link></button>
+            <button className="support-btn">
+              <Link to="/support" style={{ color: "white", textDecoration: "none" }}>Contact Support</Link>
+            </button>
           </div>
         </div>
-
       </div>
     </div>
   );

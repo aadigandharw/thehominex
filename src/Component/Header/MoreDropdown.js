@@ -70,7 +70,7 @@ const MoreDropdown = () => {
 
       <Menu.Item key="11">
         <Link to="/chatbot" style={{ color: "white" }}>
-          <i className="fas fa-robot"></i> Hominex Bot
+          <i className="fas fa-robot"></i> Hominest Bot
         </Link>
       </Menu.Item>
 

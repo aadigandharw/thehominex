@@ -1,5 +1,6 @@
 import React from "react";
 import "./Footer.css";
+import { Link } from "react-router-dom";
 import { FaFacebookF, FaLinkedinIn, FaTwitter, FaInstagram, FaApple, FaGooglePlay } from "react-icons/fa";
 
 const Footer = () => {
@@ -7,7 +8,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-logo">
-          <h2>Hominex</h2>
+          <h2>Hominest</h2>
           <p>Design your dream home with AI</p>
 
           {/* 🔥 Brand or App Icons Section */}
@@ -20,24 +21,24 @@ const Footer = () => {
         <div className="footer-links">
           <div className="footer-column">
             <h4>Company</h4>
-            <a href="#">About Us</a>
-            <a href="#">How It Works</a>
-            <a href="#">Testimonials</a>
-            <a href="#">Pricing</a>
+            <Link to="/about">About Us</Link>
+            <Link to="/howitworks">How It Works</Link>
+            <Link to="/testimonials">Testimonials</Link>
+            <Link to="/pricing">Pricing</Link>
           </div>
           <div className="footer-column">
             <h4>Support</h4>
-            <a href="#">Contact</a>
-            <a href="#">Help Center</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
+            <Link to="/contact">Contact</Link>
+            <Link to="/support">Help Center</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Service</Link>
           </div>
           <div className="footer-column">
             <h4>Explore</h4>
-            <a href="#">Explore Layouts</a>
-            <a href="#">Generate</a>
-            <a href="#">Login</a>
-            <a href="#">Signup</a>
+            <Link to="/coming-soon">Explore Layouts</Link>
+            <Link to="/layout">Generate</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/signup">Signup</Link>
           </div>
           <div className="footer-social">
             <h4>Follow Us</h4>
@@ -52,7 +53,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} <strong>Hominex</strong>. Built with ❤️ by <span className="author">Aaduuu</span> + ChatGPT</p>
+        <p>&copy; {new Date().getFullYear()} <strong>Hominest</strong>. Built with ❤️ by <span className="author">ADITYA</span>GANDHARV</p>
       </div>
     </footer>
   );

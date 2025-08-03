@@ -3,7 +3,7 @@ import "./ChatBot.css";
 
 const Chatbot = () => {
   const [messages, setMessages] = useState([
-    { role: "bot", content: "Hi! I'm your Hominex Assistant. How can I help you today?" },
+    { role: "bot", content: "Hi! I'm your Hominest Assistant. How can I help you today?" },
   ]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -33,7 +33,7 @@ const Chatbot = () => {
   return (
     <div className="chatbot-page">
       <div className="chatbot-box">
-        <div className="chatbot-header">💬 Hominex Chatbot Assistant</div>
+        <div className="chatbot-header">💬 Hominest Chatbot Assistant</div>
         <div className="chatbot-messages">
           {messages.map((msg, index) => (
             <div key={index} className={`message ${msg.role}`}>

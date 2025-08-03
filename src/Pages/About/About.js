@@ -11,7 +11,7 @@ const About = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        About Hominex
+        About Hominest
       </motion.h1>
 
       <motion.p
@@ -20,7 +20,7 @@ const About = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 1 }}
       >
-        Hominex is a revolutionary platform that lets anyone—no matter their
+        Hominest is a revolutionary platform that lets anyone—no matter their
         income—generate AI-powered home layouts instantly. Whether you’re
         planning a 500 sq.ft. compact home or a luxurious 3000 sq.ft. house, we
         simplify it all.
@@ -61,17 +61,17 @@ const About = () => {
       <div className="vision-message">
         <h2>🌍 Our Vision</h2>
         <p>
-          Hominex is not just a tech tool — it's a **mission** to make housing
+          Hominest is not just a tech tool — it's a **mission** to make housing
           smarter, faster, and more accessible for all. Our AI engine works for the
           poor, middle-class, and rich alike. We believe **every human deserves a dignified
           space** — and we’re here to make that a reality using innovation.
         </p>
         <p>
-          Whether you're dreaming of a better home or building for someone else — Hominex
+          Whether you're dreaming of a better home or building for someone else — Hominest
           will **guide you, plan with you, and grow with you.**
         </p>
         <p>
-          The future is affordable, fast, and AI-backed — and it's called **Hominex.**
+          The future is affordable, fast, and AI-backed — and it's called **Hominest.**
         </p>
       </div>
 
@@ -81,7 +81,7 @@ const About = () => {
           <source src="/founder-message.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <p className="credit">Built with ❤️ by Aaduuu & ChatGPT</p>
+        <p className="credit">Built with ❤️ by Aditya Gandharv</p>
       </div>
     </div>
   );
