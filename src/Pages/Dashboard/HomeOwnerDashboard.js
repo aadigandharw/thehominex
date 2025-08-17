@@ -1,11 +1,13 @@
-import React, { useEffect } from 'react';
-import './Dashboard.css';
+import React, { useEffect, useContext } from 'react';
+import './HomeOwnerDashboard.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaUserCircle, FaHistory, FaCogs, FaPhone } from 'react-icons/fa';
+import { FaUserCircle, FaHistory, FaPhone } from 'react-icons/fa';
+import { RoleContext } from '../../context/RoleContext';  // 👈 role from context
 
-const Dashboard = () => {
+const HomeOwnerDashboard = () => {
   const navigate = useNavigate();
+  const { role } = useContext(RoleContext);
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('hominestUser'));
@@ -13,7 +15,7 @@ const Dashboard = () => {
       navigate('/login');
     } else {
       if (user?.name) {
-        localStorage.setItem('username', user.name); // ✅ added only this line
+        localStorage.setItem('username', user.name);
       }
     }
   }, [navigate]);
@@ -22,6 +24,7 @@ const Dashboard = () => {
 
   const handleLogout = () => {
     localStorage.removeItem('hominestUser');
+    localStorage.removeItem('userRole');
     navigate('/login');
   };
 
@@ -34,6 +37,7 @@ const Dashboard = () => {
           <div>
             <h2>{user?.name}</h2>
             <p>{user?.email || "user@hominest.in"}</p>
+            <span className="dashboard-role">Role: {role || "Homeowner"}</span>
           </div>
         </div>
 
@@ -44,7 +48,7 @@ const Dashboard = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Welcome back, {user?.name} 👋
+          Welcome back, {user?.name} 👨
         </motion.h1>
 
         <p className="dashboard-subtext">
@@ -108,4 +112,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default HomeOwnerDashboard;

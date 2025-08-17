@@ -1,33 +1,43 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+
+// ✅ Layout Components
 import Header from "./Component/Header/Header";
 import Footer from "./Component/Footer/Footer";
+import WhatsAppSupport from "./Component/WhatsAppChatButton/WhatsAppChatButton";
+
+// ✅ Pages
 import Home from "./Pages/Home/Home";
 import Pricing from "./Pages/Pricing/Pricing";
 import About from "./Pages/About/About";
 import Contact from "./Pages/Contact/Contact";
 import HowItWorks from "./Pages/HowItWorks/HowItWorks";
-import Testimonials from './Pages/Testimonials/Testimonials';
-import Features from './Pages/Features/Features';
-import Team from './Pages/Team/Team';
+import Testimonials from "./Pages/Testimonials/Testimonials";
+import Features from "./Pages/Features/Features";
+import Team from "./Pages/Team/Team";
 import Founder from "./Pages/Founder/Founder";
-import Layout from './Pages/Layout/Layout';
+import Layout from "./Pages/Layout/Layout";
 import Login from "./Pages/Login/Login";
 import Signup from "./Pages/Signup/Signup";
-import Dashboard from "./Pages/Dashboard/Dashboard";
-import Profile from './Pages/Profile/Profile';
+import Profile from "./Pages/Profile/Profile";
 import BlogPage from "./Pages/BlogPages/BlogPage";
+import MyProjects from "./Pages/MyProject/MyProject";
+import ChooseRole from "./Pages/ChooseRole/ChooseRole";
+
+// ✅ Components
 import FAQ from "./Component/FAQ/FAQ";
 import PrivacyPolicy from "./Component/PrivacyPolicy/PrivacyPolicy";
-import TermsAndConditions from './Component/TermsAndConditions/TermsAndConditions';
-import Support from './Component/Support/Support'
+import TermsAndConditions from "./Component/TermsAndConditions/TermsAndConditions";
+import Support from "./Component/Support/Support";
 import ChatBot from "./Component/ChatBot/ChatBot";
 import Plans from "./Component/Plans/Plans";
-import MyProjects from './Pages/MyProject/MyProject';
-import ComingSoon from './Component/ComingSoon/ComingSoon'
+import ComingSoon from "./Component/ComingSoon/ComingSoon";
 
-import WhatsAppSupport from "./Component/WhatsAppChatButton/WhatsAppChatButton"; // ✅ correct path
+// ✅ Context
+import { RoleProvider } from "./context/RoleContext";
 
+// ✅ single dashboard entry
+import DashboardRouter from "./Pages/DashboardRouter/DashboardRouter";
 
 function MainApp() {
   const location = useLocation();
@@ -38,6 +48,7 @@ function MainApp() {
       <Header />
 
       <Routes>
+        {/* ✅ Main Routes */}
         <Route path="/" element={<Home />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
@@ -50,29 +61,30 @@ function MainApp() {
         <Route path="/layout" element={<Layout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/projects" element={<MyProjects />} />
+        <Route path="/choose-role" element={<ChooseRole />} />
+
+        {/* ✅ Extra Components */}
         <Route path="/faq" element={<FAQ />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsAndConditions />} />
-        <Route path ="/support" element={<Support/>} />
+        <Route path="/support" element={<Support />} />
         <Route path="/chatbot" element={<ChatBot />} />
-        <Route path = "/plans" element ={<Plans />} />
-        <Route path="/projects" element={<MyProjects />} />
-        <Route path ="coming-soon" element={<ComingSoon/>} />
-        
+        <Route path="/plans" element={<Plans />} />
+        <Route path="/coming-soon" element={<ComingSoon />} />
 
-        {/* Add Here Your New Component */}
+        <Route path="/dashboard-router" element={<DashboardRouter />} />
+
+        {/* 🔹 Add new routes here */}
       </Routes>
 
-      {/* ✅ Only show Footer and WhatsAppSupport when not on Home page */}
+      {/* ✅ Footer & WhatsApp Support => Home page pe hide */}
       {!isHomePage && (
         <>
-          
           <WhatsAppSupport />
           <Footer />
-          
         </>
       )}
     </>
@@ -82,7 +94,9 @@ function MainApp() {
 function App() {
   return (
     <BrowserRouter>
-      <MainApp />
+      <RoleProvider>
+        <MainApp />
+      </RoleProvider>
     </BrowserRouter>
   );
 }

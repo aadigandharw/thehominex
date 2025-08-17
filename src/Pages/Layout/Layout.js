@@ -8,7 +8,7 @@ const Layout = () => {
 
   // When User Click On Generate Button It Will Work 
   function generate(){
-    alert("Team Is Building Amazing For You Stay-Tune!!!")
+    alert("Currently This Feature Is Not Available Team Is Actively Working!")
   }
 
   const text = {

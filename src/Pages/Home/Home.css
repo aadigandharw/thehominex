@@ -83,3 +83,85 @@
     font-size: 0.9rem;
   }
 }
+
+/* Already included styles remain the same... */
+
+/* Additional Responsive Breakpoints */
+@media screen and (max-width: 600px) {
+  .home-content h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .home-content p {
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+  }
+
+  .home-btn {
+    font-size: 0.85rem;
+    padding: 10px 20px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .home-content {
+    padding: 0 15px;
+  }
+
+  .home-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .home-content p {
+    font-size: 0.9rem;
+  }
+
+  .home-btn {
+    font-size: 0.8rem;
+    padding: 9px 18px;
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .home-content h1 {
+    font-size: 3.2rem;
+  }
+
+  .home-content p {
+    font-size: 1.3rem;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .home-content h1 {
+    font-size: 3.8rem;
+  }
+
+  .home-content p {
+    font-size: 1.4rem;
+  }
+
+  .home-btn {
+    font-size: 1.1rem;
+    padding: 14px 34px;
+  }
+}
+
+
+/* Apply to everything */
+* {
+   user-select: none;
+   -webkit-user-select: none;
+   /* Safari */
+   -moz-user-select: none;
+   /* Firefox */
+   -ms-user-select: none;
+   /* IE/Edge */
+}
+
+/* Optional: Prevent image dragging too */
+img {
+   pointer-events: none;
+   -webkit-user-drag: none;
+}

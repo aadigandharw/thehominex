@@ -63,7 +63,7 @@ const Contact = () => {
   return (
     <div className="contact">
       <h2>
-        Get in Touch with <span>Hominest</span>
+        Get in Touch with <span>Hominex</span>
       </h2>
       <p>We’d love to hear from you. Fill the form below and we’ll get back!</p>
 
@@ -129,14 +129,14 @@ const Contact = () => {
       </div>
 
       <div className="socials">
-        <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+        <a href="https://www.linkedin.com/company/108126959/admin/dashboard/" target="_blank" rel="noreferrer">
           <i className="fab fa-linkedin-in"></i>
         </a>
-        <a href="https://github.com" target="_blank" rel="noreferrer">
-          <i className="fab fa-github"></i>
+        <a href="https://www.instagram.com/thehominex/" target="_blank" rel="noreferrer">
+          <i className="fab fa-instagram"></i>
         </a>
-        <a href="https://twitter.com" target="_blank" rel="noreferrer">
-          <i className="fab fa-twitter"></i>
+        <a href="https://x.com/thehominex" target="_blank" rel="noreferrer">
+          <i className="fab fa-x"></i>
         </a>
       </div>
     </div>

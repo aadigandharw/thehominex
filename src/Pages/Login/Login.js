@@ -24,7 +24,7 @@ const Login = () => {
       // ✅ Save login status
       localStorage.setItem("hominestLoggedIn", "true");
 
-      navigate('/dashboard');
+      navigate('/choose-role');
     } else {
       alert("Invalid email or password. Please try again.");
     }
@@ -34,7 +34,7 @@ const Login = () => {
     <div className="login-page">
       <div className="login-card">
         <h2 className="login-title">Welcome Back 👋</h2>
-        <p className="login-subtitle">Login to your Hominest account</p>
+        <p className="login-subtitle">Login to your Hominex account</p>
 
         <form className="login-form" onSubmit={handleLogin}>
           <input

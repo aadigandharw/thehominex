@@ -18,7 +18,7 @@ const featuresData = [
     icon: "fas fa-rupee-sign",
     title: "Affordable Planning",
     description:
-      "No more expensive architects. Hominest makes smart home planning affordable for everyone.",
+      "No more expensive architects. The Hominex makes smart home planning affordable for everyone.",
   },
   {
     icon: "fas fa-mobile-alt",
@@ -36,7 +36,7 @@ const featuresData = [
     icon: "fas fa-comments",
     title: "ChatGPT Assistance",
     description:
-      "Ask ChatGPT directly within Hominest for layout changes, suggestions, or help.",
+      "Ask ChatGPT directly within The Hominex for layout changes, suggestions, or help.",
   },
   {
     icon: "fas fa-clock",
@@ -56,9 +56,9 @@ const Features = () => {
   return (
     <div className="features-section">
       <div className="features-container">
-        <h2 className="features-title">Features that Power Hominest</h2>
+        <h2 className="features-title">Features that Power Hominex</h2>
         <p className="features-subtitle">
-          Explore how Hominest is revolutionizing home layout generation with AI.
+          Explore how  Hominex is revolutionizing home layout generation with AI.
         </p>
         <div className="features-grid">
           {featuresData.map((feature, index) => (

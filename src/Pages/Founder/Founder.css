@@ -13,6 +13,23 @@
   gap: 50px;
 }
 
+/* This Is Used For Toggle Button */
+.lang-toggle-btn {
+  margin: 20px 0;
+  padding: 10px 18px;
+  font-size: 1rem;
+  background-color: #0a0f2c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-toggle-btn:hover {
+  background-color: #1d264c;
+}
+
 @media (min-width: 992px) {
   .founder-container {
     flex-direction: row;
@@ -53,6 +70,10 @@
   color: #0a0f2c; /* primary dark */
 }
 
+.Hominex_position{
+  font-size: 1.5rem; 
+  color: #475569; /* subtle dark gray-blue */
+}
 .founder-desc {
   font-size: 1.1rem;
   line-height: 1.8;

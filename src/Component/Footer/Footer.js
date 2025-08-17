@@ -8,7 +8,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-logo">
-          <h2>Hominest</h2>
+          <h2> Hominex </h2>
           <p>Design your dream home with AI</p>
 
           {/* 🔥 Brand or App Icons Section */}
@@ -53,7 +53,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} <strong>Hominest</strong>. Built with ❤️ by <span className="author">ADITYA</span>GANDHARV</p>
+        <p>&copy; {new Date().getFullYear()} <strong> Hominex</strong>. Built ❤️ by <span className="author">ADITYA</span>GANDHARV</p>
       </div>
     </footer>
   );

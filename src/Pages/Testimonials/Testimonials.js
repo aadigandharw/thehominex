@@ -17,14 +17,16 @@ import Sandeep from "./images/Sandeep Nirmalkar.jpg";
 import Shiva from "./images/Shiva Sharma.jpg";
 import Tileshwar from "./images/Tileshwar Verma.jpg";
 import YadavRam from "./images/Yadav Ram Gandharv.jpg";
-import user1 from "./images/user1.jpg";
+import Rupend from "./images/Rupendra Gandharv.jpg"
+import Ashutosh from "./images/Ashutosh.jpg";
+import Neeraj from "./images/Neeraj Dhruw.jpg"
 
 const testimonialsData = [
   {
     name: "Bhavani Singh Thakur",
     place: "Shivpuri, Dongargarh",
-    review_en: "Hominest changed how I plan homes! It’s affordable, fast, and super smart!",
-    review_hi: "Hominest ने मेरे घर प्लान करने का तरीका ही बदल दिया! किफायती, तेज़ और बहुत समझदार!",
+    review_en: "Hominex changed how I plan homes! It’s affordable, fast, and super smart!",
+    review_hi: "Hominex ने मेरे घर प्लान करने का तरीका ही बदल दिया! किफायती, तेज़ और बहुत समझदार!",
     image: Bhavani,
   },
   {
@@ -51,14 +53,14 @@ const testimonialsData = [
   {
     name: "Jitendra Kumar Toppa",
     place: "Kumhari, Manpur",
-    review_en: "We saved so much money using Hominest instead of hiring an architect.",
-    review_hi: "Architect को हायर करने के बजाय Hominest इस्तेमाल करके हमने बहुत पैसे बचाए।",
+    review_en: "We saved so much money using Hominex instead of hiring an architect.",
+    review_hi: "Architect को हायर करने के बजाय Hominex इस्तेमाल करके हमने बहुत पैसे बचाए।",
     image: JitendraT,
   },
   {
     name: "Jitendra Kumar Verma",
     place: "Mohara, Rajnandgaon",
-    review_en: "The layout matched my requirements perfectly. Great work by Hominest team!",
+    review_en: "The layout matched my requirements perfectly. Great work by Hominex team!",
     review_hi: "लेआउट मेरी सभी ज़रूरतों और उम्मीदों से बिल्कुल मेल खाता था। यह देखकर हैरानी हुई कि तकनीक इतनी सटीक और व्यक्तिगत हो सकती है!",
     image: JitendraV,
   },
@@ -72,22 +74,22 @@ const testimonialsData = [
   {
     name: "Kumendra Mahandiya",
     place: "Bhatapara, Rajnandgaon ",
-    review_en: "Even my parents could use it easily. Simple and clean interface Best Use Of Technology.",
-    review_hi: "मेरे माता-पिता ने भी इसे आसानी से इस्तेमाल किया। सिंपल और क्लीन इंटरफेस — बेस्ट टेक्नोलॉजी!",
+    review_en: "My first home… endless dreams… and with Hominex by my side – everything became possible!",
+    review_hi: "पहला घर… ढेरों सपने… और साथ था Hominex सब कुछ सम्भव हुआ! – वाकई शानदार काम!",
     image: Kumendra,
   },
   {
     name: "Prakash Mahanadi",
-    place: "Dongargarh, Chhattishgarh",
-    review_en: "From layout to furniture placement—everything was spot on. Great job!",
-    review_hi: "लेआउट से लेकर फर्नीचर प्लेसमेंट तक — सब कुछ एकदम परफेक्ट था। शानदार काम!",
+    place: "Dongargarh, Chhattisgarh",
+    review_en: "Every single placement was so perfect, I didn’t need to say a word – truly outstanding work!",
+    review_hi: "एक-एक चीज़ की प्लेसमेंट इतनी परफेक्ट थी कि कुछ कहने की ज़रूरत ही नहीं पड़ी – वाकई शानदार काम!",
     image: Prakash,
   },
   {
     name: "Rambilash Paal",
-    place: "Chichola,Khairagarh",
-    review_en: "Was amazed by the video walkthrough Hominest provided. Very professional!",
-    review_hi: "Hominest की वीडियो walkthrough देखकर मैं हैरान रह गई। बहुत प्रोफेशनल!",
+    place: "Belargondi,Chhattisgarh",
+    review_en: "The way Hominex works left me impressed – it’s rare to see such a reliable and smart solution!",
+    review_hi: "Hominex का तरीका देखकर मैं दंग रह गया – इतनी साफ़, प्रोफेशनल और भरोसेमंद अप्रोच!",
     image: RamBilash,
   },
     {
@@ -100,8 +102,8 @@ const testimonialsData = [
   {
     name: "Sandeep Nirmalkar",
     place: "Dalli Rajhara, Balod",
-    review_en: "Hominest helped me communicate better with my contractor. No more confusion!",
-    review_hi: "Hominest ने मेरे contractor के साथ मेरी बातचीत को आसान बना दिया। अब कोई कन्फ्यूजन नहीं!",
+    review_en: "Hominex helped me communicate better with my contractor. No more confusion!",
+    review_hi: "Hominex ने मेरे contractor के साथ मेरी बातचीत को आसान बना दिया। अब कोई कन्फ्यूजन नहीं!",
     image: Sandeep, // Replace if new image
   },
   {
@@ -115,7 +117,7 @@ const testimonialsData = [
     name: "Tileshwar Verma",
     place: "Chichola,Khairagarh",
     review_en: "As a first-time homeowner, this tool made everything feel possible!",
-    review_hi: "पहली बार घर बना रही थी, Hominest ने सब कुछ आसान और मुमकिन बना दिया!",
+    review_hi: "पहली बार घर बना रहा था, Hominex ने सब कुछ आसान और मुमकिन बना दिया!",
     image: Tileshwar,
   },
   {
@@ -126,19 +128,28 @@ const testimonialsData = [
     image: YadavRam,
   },
   {
-  name: "Sunita Kumari",
-  place: "Gaya, Bihar",
+  name: "Rupendra Gandharv",
+  place: "Bharkatola, Rajnandgaon",
   review_en: "Thanks to Hominex, I finally got a plan that fits my small budget and land size.",
-  review_hi: "Hominex की वजह से मुझे अपने बजट और जमीन के अनुसार एकदम सही प्लान मिला।",
-  image: user1, // Or user6/user12 if available
+  review_hi: " Hominex की वजह से मुझे अपने बजट और जमीन के अनुसार एकदम सही प्लान मिला।",
+  image: Rupend, // Or user6/user12 if available
 },
 {
-  name: "Aman Verma",
-  place: "Kanpur, Uttar Pradesh",
+  name: "Ashutosh Anand",
+  place: "Raigarh, Chhattishgarh",
   review_en: "I showed this to my parents and they were so happy. Finally, our dream home is taking shape!",
   review_hi: "मैंने ये अपने माता-पिता को दिखाया और वे बहुत खुश हो गए। अब हमारा सपना सच हो रहा है!",
-  image: user1,
+  image: Ashutosh,
 },
+
+{
+  name: "Neerj Dhruw",
+  place: "Balod, Chhattisgarh",
+  review_en: "Hominex gave me layout ideas I never imagined. It's like having an architect in my phone!",
+  review_hi: "Hominex ने मुझे ऐसे लेआउट आइडियाज दिए जो मैंने कभी सोचे नहीं थे। ये जैसे फोन में आर्किटेक्ट हो!",
+  image: Neeraj,
+},
+
 
 ];
 

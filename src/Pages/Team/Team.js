@@ -8,7 +8,7 @@ const teamMembers = [
   {
     name: "Aditya Gandharv",
     role: "Founder · Visionary · Problem Solver & Developer",
-    desc: "Turns vision into code. From building layouts to fixing bugs, Aditya leads Hominest with hands-on development, testing, and real-world problem-solving.",
+    desc: "Turns vision into code. From building layouts to fixing bugs, Aditya leads Hominex with hands-on development, testing, and real-world problem-solving.",
     image: team1,
     linkedin: "#",
     github: "#",
@@ -28,7 +28,7 @@ const teamMembers = [
 const Team = () => {
   return (
     <section className="team-section">
-      <h2 className="team-title">Meet the Hominest Team</h2>
+      <h2 className="team-title">Meet Hominex Team</h2>
       <p className="team-subtitle">The minds shaping the future of smart home layouts</p>
       <div className="team-cards">
         {teamMembers.map((member, index) => (

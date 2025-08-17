@@ -5,25 +5,25 @@ import './Blog.css';
 const blogData = [
   {
     id: 1,
-    title: 'How Hominest Uses AI to Build Homes',
+    title: 'How Hominex Uses AI to Build Homes',
     date: 'July 15, 2025',
     author: 'Aaduuu',
     image: 'https://source.unsplash.com/400x250/?ai,architecture',
-    description: 'Discover how Hominest leverages AI technology to generate beautiful, efficient home layouts instantly for anyone across India.'
+    description: 'Discover how Hominex leverages AI technology to generate beautiful, efficient home layouts instantly for anyone across India.'
   },
   {
     id: 2,
     title: 'Revolutionizing Rural Housing with ChatGPT',
     date: 'July 18, 2025',
-    author: 'Hominest Team',
+    author: 'Hominex Team',
     image: 'https://source.unsplash.com/400x250/?rural,home',
-    description: 'Hominest is breaking barriers by making tech-driven design accessible to rural communities. Here’s how we do it.'
+    description: 'Hominex is breaking barriers by making tech-driven design accessible to rural communities. Here’s how we do it.'
   },
   {
     id: 3,
-    title: 'Meet the Minds Behind Hominest',
+    title: 'Meet the Minds Behind Hominex',
     date: 'July 20, 2025',
-    author: 'Team Hominest',
+    author: 'Team Hominex',
     image: 'https://source.unsplash.com/400x250/?team,startup',
     description: 'Get to know the passionate team, our mission, and our journey to democratize housing through technology.'
   },
@@ -39,33 +39,33 @@ const blogData = [
     id: 5,
     title: 'Why WhatsApp Integration Matters',
     date: 'July 28, 2025',
-    author: 'Hominest Tech Team',
+    author: 'Hominex Tech Team',
     image: 'https://source.unsplash.com/400x250/?whatsapp,chatbot',
     description: 'Explore how our WhatsApp bot makes it easier for anyone — even those without internet — to access home designs.'
   },
   {
     id: 6,
-    title: 'What Makes Hominest a Unicorn-in-the-Making?',
+    title: 'What Makes Hominex a Unicorn-in-the-Making?',
     date: 'July 30, 2025',
     author: 'Aaduuu',
     image: 'https://source.unsplash.com/400x250/?startup,success',
-    description: 'From vision to execution, learn why industry experts are calling Hominest the next big thing in tech + housing.'
+    description: 'From vision to execution, learn why industry experts are calling Hominex the next big thing in tech + housing.'
   },
   {
     id: 7,
-    title: 'Behind the Code: Frontend Magic of Hominest',
+    title: 'Behind the Code: Frontend Magic of Hominex',
     date: 'August 1, 2025',
     author: 'Bhavani Singh Thakur',
     image: 'https://source.unsplash.com/400x250/?frontend,react',
-    description: 'Take a deep dive into the UI/UX design, components, and frontend architecture that powers the Hominest experience.'
+    description: 'Take a deep dive into the UI/UX design, components, and frontend architecture that powers the Hominex experience.'
   },
   {
     id: 8,
-    title: 'Security & Scalability in Hominest Backend',
+    title: 'Security & Scalability in Hominex Backend',
     date: 'August 2, 2025',
     author: 'Jitendra Verma',
     image: 'https://source.unsplash.com/400x250/?backend,security',
-    description: 'Learn how the Hominest backend ensures secure, scalable, and fast data handling with Django and cloud technologies.'
+    description: 'Learn how the Hominex backend ensures secure, scalable, and fast data handling with Django and cloud technologies.'
   }
 ];
 

@@ -1,0 +1,35 @@
+.dashboard-services {
+  margin-bottom: 30px;
+}
+
+.services-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.service-card {
+  flex: 1;
+  min-width: 220px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+  font-size: 28px;
+  color: #0a0f2c;
+  margin-bottom: 8px;
+}
+
+.service-card h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: #555;
+}
