@@ -74,11 +74,21 @@ const MoreDropdown = () => {
         </Link>
       </Menu.Item>
 
+
       <Menu.Item key="12">
         <Link to="/plans" style={{ color: "white" }}>
           <i className="fas fa-tags"></i> Plans
         </Link>
       </Menu.Item>
+
+
+      <Menu.Item key="13">
+        <Link to="/contact" style={{ color: "white" }}>
+          <i className="fas fa-phone"></i> Contact
+        </Link>
+      </Menu.Item>
+
+
     </Menu>
   );
 

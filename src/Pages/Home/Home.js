@@ -14,7 +14,7 @@ const Home = () => {
           Transform your dream home into reality with Hominex – an AI-powered home layout generator.
           Just input your requirements, and let us create stunning, optimized, and smart layouts in seconds.
         </p>
-        <Link to ="coming-soon"> <button className="home-btn"> Explore Layouts </button> </Link>
+        <Link to ="coming-soon"> <button className="home-btn"> HomeSpace </button> </Link>
       </div>
     </div>
   );

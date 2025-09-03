@@ -34,10 +34,13 @@ const Header = () => {
 
       {/* Navbar Links */}
       <div className="nav-item"><Link to="/"><i className="fas fa-home"></i> Home</Link></div>
+
       <div className="nav-item"><Link to="/about"><i className="fas fa-info-circle"></i> About</Link></div>
+
+      
       <div className="nav-item"><Link to="/layout"><i className="fas fa-ruler-combined"></i> Layouts</Link></div>
       <div className="nav-item"><Link to="/pricing"><i className="fas fa-dollar-sign"></i> Pricing</Link></div>
-      <div className="nav-item"><Link to="/contact"><i className="fas fa-phone"></i> Contact</Link></div>
+      
 
       {/* More Dropdown */}
       <MoreDropdown />

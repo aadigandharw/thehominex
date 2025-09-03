@@ -7,7 +7,7 @@ import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 const teamMembers = [
   {
     name: "Aditya Gandharv",
-    role: "Founder · Visionary · Problem Solver & Developer",
+    role: "Founder & Ceo ",
     desc: "Turns vision into code. From building layouts to fixing bugs, Aditya leads Hominex with hands-on development, testing, and real-world problem-solving.",
     image: team1,
     linkedin: "#",
@@ -16,7 +16,7 @@ const teamMembers = [
   },
   {
     name: "ChatGPT",
-    role: "Co-Founder · AI Developer & Collaborator",
+    role: "AI Developer & Collaborator",
     desc: "Writes logic, debugs fast, and supports Aditya in every step. A smart coding companion turning complex ideas into clean, working code.",
     image: team2,
     linkedin: "#",

@@ -33,6 +33,9 @@ import ChatBot from "./Component/ChatBot/ChatBot";
 import Plans from "./Component/Plans/Plans";
 import ComingSoon from "./Component/ComingSoon/ComingSoon";
 
+// Hominex Social Media Feature Homespac
+import Homespace from './HomeSpace/Homespace'
+
 // ✅ Context
 import { RoleProvider } from "./context/RoleContext";
 
@@ -76,6 +79,7 @@ function MainApp() {
         <Route path="/coming-soon" element={<ComingSoon />} />
 
         <Route path="/dashboard-router" element={<DashboardRouter />} />
+        <Route path="/homespace" element={<Homespace/>} />
 
         {/* 🔹 Add new routes here */}
       </Routes>

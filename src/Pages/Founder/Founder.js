@@ -9,18 +9,18 @@ const Founder = () => {
     setIsHindi(!isHindi);
   };
 
-  const birthYear = 2002;
-  const birthMonth = 8; // August
-  const birthDay = 31;
+  // const birthYear = 2002;
+  // const birthMonth = 8; // August
+  // const birthDay = 31;
 
-  const currentDate = new Date();
-  const age =
-    currentDate.getFullYear() -
-    birthYear -
-    (currentDate.getMonth() + 1 < birthMonth ||
-    (currentDate.getMonth() + 1 === birthMonth && currentDate.getDate() < birthDay)
-      ? 1
-      : 0);
+  // const currentDate = new Date();
+  // const age =
+  //   currentDate.getFullYear() -
+  //   birthYear -
+  //   (currentDate.getMonth() + 1 < birthMonth ||
+  //   (currentDate.getMonth() + 1 === birthMonth && currentDate.getDate() < birthDay)
+  //     ? 1
+  //     : 0);
 
   return (
     <section className="founder-section">
@@ -34,7 +34,7 @@ const Founder = () => {
           <h1 className="founder-name">
             Aditya Gandharv <br />
             <span className="Hominex_position">
-              Founder, Creator & CEO of Hominex
+              Founder & CEO of Hominex
             </span>
           </h1>
 
@@ -44,7 +44,7 @@ const Founder = () => {
 
           {!isHindi ? (
             <p className="founder-desc">
-              At just {age}, I founded <strong>Hominex</strong> with a bold vision: to make intelligent architecture accessible to everyone — from the underserved to the ultra-modern dreamers.
+              I founded <strong>Hominex</strong> with a bold vision: to make intelligent architecture accessible to everyone — from the underserved to the ultra-modern dreamers.
               <br /><br />
               Growing up, I realized that dreaming of a beautiful home shouldn't be limited by income or access to architects. With that fire, I built Hominex — a platform where technology meets human aspiration.
               <br /><br />
@@ -56,7 +56,7 @@ const Founder = () => {
             </p>
           ) : (
             <p className="founder-desc">
-              केवल {age} वर्ष की उम्र में, मैंने <strong>Hominex</strong> की शुरुआत की — एक ऐसा सपना जो हर व्यक्ति को समझदार आर्किटेक्चर से जोड़ सके, चाहे वह किसी भी वर्ग या क्षेत्र से हो।
+              मैंने <strong>Hominex</strong> की शुरुआत की — एक ऐसा सपना जो हर व्यक्ति को समझदार आर्किटेक्चर से जोड़ सके, चाहे वह किसी भी वर्ग या क्षेत्र से हो।
               <br /><br />
               बचपन से ही मैंने महसूस किया कि सुंदर घर का सपना देखना केवल अमीरों तक सीमित नहीं होना चाहिए। इसी सोच ने Hominex को जन्म दिया — एक ऐसा प्लेटफ़ॉर्म जहाँ तकनीक और इंसान का सपना मिलते हैं।
               <br /><br />
