@@ -2,6 +2,8 @@
   background-color: #f2f7ff; /* light Hominex background */
   color: #0a0f2c; /* primary dark text */
   padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
 }
 
 .founder-container {
@@ -11,12 +13,13 @@
   max-width: 1300px;
   margin: auto;
   gap: 50px;
+  animation: fadeIn 1s ease-in-out;
 }
 
-/* This Is Used For Toggle Button */
+/* 🔹 Toggle Button */
 .lang-toggle-btn {
   margin: 20px 0;
-  padding: 10px 18px;
+  padding: 12px 22px;
   font-size: 1rem;
   background-color: #0a0f2c;
   color: #ffffff;
@@ -24,12 +27,16 @@
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .lang-toggle-btn:hover {
   background-color: #1d264c;
+  transform: translateY(-2px);
 }
 
+/* 🔹 Responsive Grid for Desktop */
 @media (min-width: 992px) {
   .founder-container {
     flex-direction: row;
@@ -41,15 +48,22 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  position: relative;
 }
 
 .founder-img {
-  width: 300px;
-  height: 300px;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
-  border: 5px solid #0a0f2c; /* dark border to contrast with light bg */
+  border: 6px solid #0a0f2c;
   object-fit: cover;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.founder-img:hover {
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
 }
 
 .founder-content {
@@ -57,32 +71,75 @@
   padding: 0 20px;
 }
 
+/* 🔹 Headings */
 .founder-heading {
-  font-size: 1.5rem;
-  color: #00bcd4; /* accent blue */
-  margin-bottom: 10px;
+  font-size: 1.6rem;
+  color: #00bcd4;
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .founder-name {
-  font-size: 2.8rem;
+  font-size: 3rem;
   margin-bottom: 25px;
   font-weight: 700;
-  color: #0a0f2c; /* primary dark */
+  color: #0a0f2c;
+  line-height: 1.3;
 }
 
-.Hominex_position{
-  font-size: 1.5rem; 
-  color: #475569; /* subtle dark gray-blue */
+.Hominex_position {
+  font-size: 1.4rem;
+  color: #475569;
+  font-weight: 500;
 }
+
+/* 🔹 Description */
 .founder-desc {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #1e293b; /* dark blue-gray for better readability */
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #1e293b;
+  margin-bottom: 25px;
+  text-align: justify;
+  transition: opacity 0.5s ease;
 }
 
+/* 🔹 Signature */
 .founder-signature {
   margin-top: 30px;
   font-style: italic;
-  font-size: 1.2rem;
-  color: #475569; /* subtle dark gray-blue */
+  font-size: 1.3rem;
+  color: #475569;
+  border-left: 4px solid #0a0f2c;
+  padding-left: 12px;
+  display: inline-block;
+}
+
+/* 🔹 Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔹 Mobile Optimization */
+@media (max-width: 768px) {
+  .founder-name {
+    font-size: 2.2rem;
+  }
+
+  .founder-img {
+    width: 250px;
+    height: 250px;
+  }
+
+  .founder-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
 }

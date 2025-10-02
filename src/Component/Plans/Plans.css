@@ -2,6 +2,7 @@
   background-color: #f2f7ff;
   padding: 80px 20px;
   text-align: center;
+  margin: 0; /* ✅ safe side */
 }
 
 .plans-title {
@@ -9,6 +10,7 @@
   color: #0a0f2c;
   margin-bottom: 50px;
   font-weight: 700;
+  margin-top: 0;
 }
 
 .plans-container {
@@ -16,6 +18,9 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 30px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .plan-card {
@@ -78,13 +83,92 @@
   background-color: #1e2555;
 }
 
+/* 📱 Tablet & Mobile View */
 @media screen and (max-width: 768px) {
+  .plans-section {
+    padding: 50px 15px;
+  }
+
+  .plans-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
   .plans-container {
     flex-direction: column;
     align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
   }
 
   .plan-card {
-    width: 90%;
+    width: 85%;        /* ✅ Equal gap both sides */
+    max-width: 320px;
+    padding: 20px;
+    margin: 0 auto;    /* ✅ Center align */
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(10, 15, 44, 0.15);
   }
+
+  .plan-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .plan-price {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+
+  .plan-features li {
+    font-size: 0.95rem;
+    margin: 8px 0;
+  }
+
+  .plan-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+}
+
+/* 📱 Small Mobile View */
+@media screen and (max-width: 480px) {
+  .plans-title {
+    font-size: 1.7rem;
+  }
+
+  .plan-card {
+    width: 90%;       /* ✅ chhoti screen pe aur balanced */
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .plan-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .plan-price {
+    font-size: 1.1rem;
+  }
+
+  .plan-features li {
+    font-size: 0.9rem;
+  }
+
+  .plan-btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
+
+
+/* 🌍 Global Fix for Right Side Gap */
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* ensures no horizontal scroll */
 }

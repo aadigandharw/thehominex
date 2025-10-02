@@ -1,29 +1,7 @@
 /* 🌟 Global container */
 .choose-role-container {
   min-height: 100vh;
-  background-color: #f2f7ff; /* light theme */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2rem 1rem;
-}
-
-/* Dark mode support (agar body pe .dark class add ho) */
-.dark .choose-role-container {
-  background-color: #0a0f2c;
-  color: #ffffff;
-}
-
-/* 🔹 Logo & Heading */
-.choose-role-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.choose-role-logo {/* 🌟 Global container */
-.choose-role-container {
-  height: 100px;
-  background-color: #f2f7ff; /* light theme */
+  background-color: #f2f7ff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,23 +57,16 @@
 /* 🔹 Grid Layout */
 .role-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.8rem;
+  grid-template-columns: 1fr; /* mobile default */
+  gap: 2rem;
   width: 100%;
   max-width: 1100px;
 }
 
-/* Tablet */
-@media (min-width: 768px) {
-  .role-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Desktop */
+/* ✅ Desktop pe 2 cards per row */
 @media (min-width: 1024px) {
   .role-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -112,27 +83,10 @@
   overflow: hidden;
 }
 
-.role-card::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 60%);
-  transform: scale(0);
-  transition: transform 0.5s ease;
-  z-index: 0;
-}
-
-.role-card:hover::after {
-  transform: scale(1);
-}
-
 .role-card:hover {
   background: #e6f0ff;
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 
 .dark .role-card {
@@ -149,18 +103,14 @@
   color: #2563eb;
   margin-bottom: 1rem;
   font-size: 2.5rem;
-  z-index: 1;
-  position: relative;
 }
 
 /* 🔹 Title */
 .role-title {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   margin-bottom: 0.6rem;
   color: #0a0f2c;
-  z-index: 1;
-  position: relative;
 }
 
 .dark .role-title {
@@ -169,11 +119,9 @@
 
 /* 🔹 Description */
 .role-desc {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #666;
-  line-height: 1.4;
-  z-index: 1;
-  position: relative;
+  line-height: 1.5;
 }
 
 .dark .role-desc {
@@ -202,110 +150,4 @@
   60% {
     transform: translateY(-5px);
   }
-}
-
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1rem;
-}
-
-.choose-role-title {
-  font-size: 2.2rem;
-  font-weight: bold;
-  color: #0a0f2c;
-}
-
-.dark .choose-role-title {
-  color: #ffffff;
-}
-
-.choose-role-subtitle {
-  color: #555;
-  margin-top: 0.5rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  font-size: 0.95rem;
-}
-
-.dark .choose-role-subtitle {
-  color: #d1d5db;
-}
-
-/* 🔹 Grid Layout */
-.role-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  width: 100%;
-  max-width: 1100px;
-}
-
-/* Tablet */
-@media (min-width: 768px) {
-  .role-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Desktop */
-@media (min-width: 1024px) {
-  .role-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* 🔹 Role Card */
-.role-card {
-  background: #ffffff;
-  border-radius: 1.2rem;
-  padding: 2rem;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.role-card:hover {
-  background: #e6f0ff;
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-.dark .role-card {
-  background: #1b2245;
-  color: #ffffff;
-}
-
-.dark .role-card:hover {
-  background: #253060;
-}
-
-/* 🔹 Icon */
-.role-icon {
-  color: #2563eb;
-  margin-bottom: 1rem;
-  font-size: 2rem;
-}
-
-/* 🔹 Title */
-.role-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #0a0f2c;
-}
-
-.dark .role-title {
-  color: #ffffff;
-}
-
-/* 🔹 Description */
-.role-desc {
-  font-size: 0.9rem;
-  color: #666;
-}
-
-.dark .role-desc {
-  color: #d1d5db;
 }

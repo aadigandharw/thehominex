@@ -4,32 +4,75 @@
 
 .services-grid {
   display: flex;
-  gap: 15px;
+  gap: 20px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
+/* Service Card (Premium style) */
 .service-card {
   flex: 1;
-  min-width: 220px;
-  background-color: white;
-  padding: 15px;
-  border-radius: 10px;
+  min-width: 240px;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2rem 1.5rem;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
 
+.service-card:hover {
+  background: #e6f0ff;
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* Link reset */
+.link-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;   /* pura card clickable hoga */
+}
+
+/* Service Icon */
 .service-icon {
-  font-size: 28px;
-  color: #0a0f2c;
-  margin-bottom: 8px;
+  font-size: 2rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
 }
 
+/* Title */
 .service-card h4 {
-  font-size: 16px;
-  margin-bottom: 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #0a0f2c;
 }
 
+/* Description */
 .service-card p {
-  font-size: 14px;
+  font-size: 0.95rem;
   color: #555;
+  line-height: 1.5;
+}
+
+/* Dark mode */
+.dark .service-card {
+  background: #1b2245;
+  color: #ffffff;
+}
+
+.dark .service-card:hover {
+  background: #253060;
+}
+
+.dark .service-card h4 {
+  color: #ffffff;
+}
+
+.dark .service-card p {
+  color: #d1d5db;
 }

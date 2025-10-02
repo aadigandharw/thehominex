@@ -1,0 +1,113 @@
+.language-selector-container {
+  background-color: #f2f7ff;
+  color: #0a0f2c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 80vh;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.language-selector-container h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 30px;
+}
+
+.language-card {
+  padding: 15px;
+  background-color: #fff;
+  border: 2px solid #0a0f2c;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.language-card:hover {
+  background-color: #0a0f2c;
+  color: #f2f7ff;
+  transform: scale(1.05);
+}
+
+.language-card.selected {
+  background-color: #0a0f2c;
+  color: #f2f7ff;
+  box-shadow: 0 0 15px rgba(10, 15, 44, 0.4);
+}
+
+.local-name {
+  font-size: 1.2rem;
+  margin-bottom: 3px;
+}
+
+.english-name {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.language-ok-button {
+  padding: 15px 40px;
+  background-color: #0a0f2c;
+  color: #f2f7ff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.language-ok-button:hover {
+  background-color: #141a42;
+  transform: scale(1.05);
+}
+
+.popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0a0f2c;
+  color: #f2f7ff;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  z-index: 999;
+  animation: popupAnim 0.3s ease;
+}
+
+@keyframes popupAnim {
+  0% { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  100% { transform: translateX(-50%) translateY(0) ; opacity: 1; }
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+  .language-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+
+  .language-card {
+    padding: 10px;
+  }
+
+  .language-ok-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}

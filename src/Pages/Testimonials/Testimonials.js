@@ -33,7 +33,7 @@ const testimonialsData = [
     name: "Chandraprakash Sahu",
     place: "Sankra , Rajnandgaon",
     review_en: "The AI-based layout suggestions were exactly what I needed for my dream home.",
-    review_hi: "AI द्वारा दिए गए लेआउट सुझाव मेरे सपनों के घर की कल्पना से भी कहीं बेहतर निकले। ऐसा लगा जैसे किसी ने मेरे दिल की बात समझ ली हो !",
+    review_hi: "AI द्वारा दिए गए लेआउट सुझाव मेरे सपनों के घर की कल्पना से भी कहीं बेहतर निकले। जैसे किसी ने दिल की बात समझ ली हो !",
     image: Chandraprakash,
   },
   {
@@ -61,14 +61,14 @@ const testimonialsData = [
     name: "Jitendra Kumar Verma",
     place: "Mohara, Rajnandgaon",
     review_en: "The layout matched my requirements perfectly. Great work by Hominex team!",
-    review_hi: "लेआउट मेरी सभी ज़रूरतों और उम्मीदों से बिल्कुल मेल खाता था। यह देखकर हैरानी हुई कि तकनीक इतनी सटीक और व्यक्तिगत हो सकती है!",
+    review_hi: "लेआउट मेरी सभी ज़रूरतों और उम्मीदों से बिल्कुल मेल खाता है। हैरानी हुई कि तकनीक इतनी सटीक और व्यक्तिगत हो सकती है!",
     image: JitendraV,
   },
   {
     name: "Naresh Verma",
     place: "Madanpur, Khairagarh",
     review_en: "Excellent tool for builders and homeowners alike. Highly recommended!",
-    review_hi: "बिल्डर्स के लिए निर्माण को आसान बनाता है और घर मालिकों के लिए उनके सपनों के आशियाने को साकार करता है। उपयोग करना बेहद सरल है !",
+    review_hi: "बिल्डर्स के निर्माण को आसान और घर मालिकों के लिए उनके सपनों के आशियाने को साकार करता है। उपयोग बेहद सरल!",
     image: Naresh,
   },
   {

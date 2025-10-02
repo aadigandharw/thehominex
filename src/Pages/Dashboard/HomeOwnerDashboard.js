@@ -1,31 +1,32 @@
-import React, { useEffect, useContext } from 'react';
-import './HomeOwnerDashboard.css';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FaUserCircle, FaHistory, FaPhone } from 'react-icons/fa';
-import { RoleContext } from '../../context/RoleContext';  // 👈 role from context
+import React, { useEffect, useContext } from "react";
+import "./HomeOwnerDashboard.css";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { FaUserCircle, FaHistory, FaPhone } from "react-icons/fa";
+import { RoleContext } from "../../context/RoleContext"; // 👈 role from context
 
 const HomeOwnerDashboard = () => {
   const navigate = useNavigate();
   const { role } = useContext(RoleContext);
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('hominestUser'));
+    const user = JSON.parse(localStorage.getItem("hominestUser"));
     if (!user) {
-      navigate('/login');
+      navigate("/login");
     } else {
       if (user?.name) {
-        localStorage.setItem('username', user.name);
+        localStorage.setItem("username", user.name);
       }
     }
   }, [navigate]);
 
-  const user = JSON.parse(localStorage.getItem('hominestUser'));
+  const user = JSON.parse(localStorage.getItem("hominestUser"));
 
   const handleLogout = () => {
-    localStorage.removeItem('hominestUser');
-    localStorage.removeItem('userRole');
-    navigate('/login');
+    localStorage.removeItem("hominestUser");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("hominestLoggedIn"); // ✅ Ye line add karo
+    navigate("/login");
   };
 
   return (
@@ -57,10 +58,21 @@ const HomeOwnerDashboard = () => {
 
         {/* Actions */}
         <div className="dashboard-actions">
-          <Link to='/layout' className="dashboard-btn">🛠 Generate New Layout</Link>
-          <Link to='/projects' className="dashboard-btn">📁 My Projects</Link>
-          <Link to='/profile' className="dashboard-btn">👤 View Profile</Link>
-          <button className="dashboard-btn logout-btn" onClick={handleLogout}>🚪 Logout</button>
+          <Link to="/" className="dashboard-btn">
+            🏠 Home
+          </Link>
+          <Link to="/layout" className="dashboard-btn">
+            🛠 Generate New Layout
+          </Link>
+          <Link to="/projects" className="dashboard-btn">
+            📁 My Projects
+          </Link>
+          <Link to="/profile" className="dashboard-btn">
+            👤 View Profile
+          </Link>
+          <button className="dashboard-btn logout-btn" onClick={handleLogout}>
+            🚪 Logout
+          </button>
         </div>
 
         {/* Stats */}
@@ -81,7 +93,9 @@ const HomeOwnerDashboard = () => {
 
         {/* Recent Activity */}
         <div className="dashboard-activity">
-          <h3><FaHistory /> Recent Activity</h3>
+          <h3>
+            <FaHistory /> Recent Activity
+          </h3>
           <ul>
             <li>✅ Generated 3BHK Layout - 29 July</li>
             <li>🔄 Modified 2BHK Layout - 28 July</li>
@@ -95,15 +109,27 @@ const HomeOwnerDashboard = () => {
             <h4>🔥 Current Plan: Free Tier</h4>
             <p>Upgrade to access premium layouts & AI smart tools.</p>
             <button className="upgrade-btn">
-              <Link to="/plans" style={{ color: "white", textDecoration: "none" }}>Upgrade Now</Link>
+              <Link
+                to="/plans"
+                style={{ color: "white", textDecoration: "none" }}
+              >
+                Upgrade Now
+              </Link>
             </button>
           </div>
 
           <div className="support-box">
-            <h4><FaPhone /> Need Help?</h4>
+            <h4>
+              <FaPhone /> Need Help?
+            </h4>
             <p>Contact our team for support or feedback.</p>
             <button className="support-btn">
-              <Link to="/support" style={{ color: "white", textDecoration: "none" }}>Contact Support</Link>
+              <Link
+                to="/support"
+                style={{ color: "white", textDecoration: "none" }}
+              >
+                Contact Support
+              </Link>
             </button>
           </div>
         </div>

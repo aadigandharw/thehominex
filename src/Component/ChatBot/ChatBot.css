@@ -122,3 +122,73 @@
     opacity: 1;
   }
 }
+
+/* mobile view */
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .chatbot-box {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    border-radius: 0; /* full screen feel */
+  }
+
+  .chatbot-header {
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+
+  .chatbot-messages {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .message {
+    max-width: 85%; /* thoda zyada width on mobile */
+    font-size: 0.9rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .chatbot-input {
+    padding: 0.5rem;
+  }
+
+  .chatbot-input input {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .chatbot-input button {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot-header {
+    font-size: 0.9rem;
+  }
+
+  .message {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .chatbot-input input {
+    font-size: 0.85rem;
+  }
+
+  .chatbot-input button {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+.chatbot-header {
+  background-color: #0a0f2c;
+  color: white;
+  padding: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  position: relative; /* 🟢 sticky/fixed remove karke relative rakho */
+}

@@ -1,3 +1,4 @@
+/* ===================== LAYOUT CONTAINER ===================== */
 .layout-container {
   padding: 4rem 2rem;
   background-color: #f2f7ff; /* light background for body */
@@ -15,17 +16,6 @@
   text-align: center;
 }
 
-/* InPut Design Krh Deh */
-.budget-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.budget-row label {
-  flex: 1 1 48%;
-}
-
 .layout-subtext {
   font-size: 1.2rem;
   margin-bottom: 2rem;
@@ -34,6 +24,7 @@
   color: #333;
 }
 
+/* ===================== LANGUAGE TOGGLE ===================== */
 .language-toggle {
   margin-bottom: 2rem;
   display: flex;
@@ -56,6 +47,7 @@
   color: #0a0f2c;
 }
 
+/* ===================== FORM ===================== */
 .layout-form {
   display: grid;
   gap: 1.5rem;
@@ -102,9 +94,80 @@
   color: #0a0f2c;
 }
 
+/* ===================== OUTPUT ===================== */
 .layout-output {
   margin-top: 3rem;
   font-size: 1.1rem;
   color: #333;
   text-align: center;
+}
+
+/* ===================== BUDGET ROW ===================== */
+.budget-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.budget-row label {
+  flex: 1 1 48%;
+}
+
+/* ===================== MEDIA QUERY: MOBILE + TABLET ===================== */
+@media (max-width: 1024px) {
+  .layout-container {
+    padding: 2rem 1rem;
+  }
+  
+
+  .layout-container h1 {
+    font-size: 2rem;
+  }
+
+  .layout-subtext {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .language-toggle {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 80rem; /* ya jitna spacing chahiye */
+  }
+
+  .layout-form {
+    padding: 1.5rem;
+    width: 95%;
+    border-radius: 16px;
+    gap: 1rem;
+  }
+
+  .layout-form label {
+    font-size: 0.95rem;
+  }
+
+  .layout-form input,
+  .layout-form select {
+    font-size: 0.95rem;
+    padding: 0.7rem;
+  }
+
+  .layout-form button {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+  }
+
+  .budget-row {
+    flex-direction: column;
+  }
+
+  .budget-row label {
+    flex: 1 1 100%;
+  }
+
+  .layout-output {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
 }

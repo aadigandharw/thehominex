@@ -1,12 +1,16 @@
+/* ===================== FEATURES SECTION ===================== */
 .features-section {
   background-color: #f2f7ff;
   padding: 80px 20px;
   text-align: center;
+  box-sizing: border-box;
 }
 
 .features-container {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 20px; /* ensures left/right gap */
+  box-sizing: border-box;
 }
 
 .features-title {
@@ -26,6 +30,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 30px;
+  justify-items: center; /* center cards in grid */
+  padding: 0;
 }
 
 .feature-card {
@@ -34,6 +40,8 @@
   border-radius: 20px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 350px; /* prevent overflow on mobile/tablet */
 }
 
 .feature-card:hover {
@@ -57,4 +65,133 @@
 .feature-desc {
   font-size: 0.95rem;
   color: #555;
+}
+
+/* ===================== MOBILE: ≤ 600px ===================== */
+@media (max-width: 600px) {
+  .features-section {
+    padding: 50px 15px;
+  }
+
+  .features-container {
+    padding: 0 15px;
+  }
+
+  .features-title {
+    font-size: 2rem;
+  }
+
+  .features-subtitle {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr; /* single column */
+    gap: 20px;
+    padding: 0;
+  }
+
+  .feature-card {
+    padding: 20px;
+    max-width: 100%; /* card takes full width minus container padding */
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .feature-title {
+    font-size: 1.1rem;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===================== TABLET: 601px – 1024px ===================== */
+@media (max-width: 1024px) and (min-width: 601px) {
+  .features-section {
+    padding: 60px 20px;
+  }
+
+  .features-container {
+    padding: 0 20px;
+  }
+
+  .features-title {
+    font-size: 2.4rem;
+  }
+
+  .features-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for tablet */
+    gap: 25px;
+  }
+
+  .feature-card {
+    padding: 25px;
+    max-width: 100%;
+  }
+
+  .feature-icon {
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+  }
+
+  .feature-title {
+    font-size: 1.2rem;
+  }
+
+  .feature-desc {
+    font-size: 0.95rem;
+  }
+}
+
+/* ===================== DESKTOP: ≥ 1025px ===================== */
+@media (min-width: 1025px) {
+  .features-section {
+    padding: 80px 20px;
+  }
+
+  .features-container {
+    padding: 0 20px;
+  }
+
+  .features-title {
+    font-size: 2.8rem;
+  }
+
+  .features-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 50px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+  }
+
+  .feature-card {
+    padding: 30px 20px;
+    max-width: 350px;
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+  }
+
+  .feature-title {
+    font-size: 1.3rem;
+  }
+
+  .feature-desc {
+    font-size: 0.95rem;
+  }
 }
