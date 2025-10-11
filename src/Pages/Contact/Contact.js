@@ -5,7 +5,6 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    city: "",
     message: "",
   });
 
@@ -13,19 +12,18 @@ const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const scriptURL =
-    "https://script.google.com/macros/s/AKfycbyd651SUGikU7XqYn0a9VGgaEzkOBl8IUVWDytc7zfgQ_sDW4W4CUBn9O9vhWMbNbWR/exec"; // Google Sheet Script
+    "https://script.google.com/macros/s/AKfycbyd651SUGikU7XqYn0a9VGgaEzkOBl8IUVWDytc7zfgQ_sDW4W4CUBn9O9vhWMbNbWR/exec";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: "" })); // remove error on change
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const validate = () => {
     let temp = {};
     temp.name = formData.name.trim() ? "" : "Name is required";
     temp.email = /\S+@\S+\.\S+/.test(formData.email) ? "" : "Valid email required";
-    temp.city = formData.city.trim() ? "" : "City is required";
     temp.message = formData.message.trim() ? "" : "Message is required";
     setErrors(temp);
     return Object.values(temp).every((x) => x === "");
@@ -47,8 +45,8 @@ const Contact = () => {
       });
 
       if (response.ok) {
-        alert("Message sent successfully!");
-        setFormData({ name: "", email: "", city: "", message: "" });
+        alert("Thank you for reaching out! We’ll connect with you soon.");
+        setFormData({ name: "", email: "", message: "" });
         setErrors({});
       } else {
         alert("Something went wrong. Please try again.");
@@ -63,9 +61,12 @@ const Contact = () => {
   return (
     <div className="contact">
       <h2>
-        Get in Touch with <span>Hominex</span>
+        Contact <span>Hominex</span>
       </h2>
-      <p>We’d love to hear from you. Fill the form below and we’ll get back!</p>
+      <p>
+        For <strong>partnerships, investments, or collaborations</strong>, get in touch with us.  
+        We’re always open to building the future together.
+      </p>
 
       <div className="contact-content">
         <div className="contact-map">
@@ -102,16 +103,6 @@ const Contact = () => {
           />
           {errors.email && <span className="error">{errors.email}</span>}
 
-          <input
-            type="text"
-            name="city"
-            placeholder="Your City"
-            value={formData.city}
-            onChange={handleChange}
-            required
-          />
-          {errors.city && <span className="error">{errors.city}</span>}
-
           <textarea
             name="message"
             placeholder="Your Message"
@@ -132,11 +123,11 @@ const Contact = () => {
         <a href="https://www.linkedin.com/company/108126959/admin/dashboard/" target="_blank" rel="noreferrer">
           <i className="fab fa-linkedin-in"></i>
         </a>
-        <a href="https://www.instagram.com/thehominex/" target="_blank" rel="noreferrer">
+        <a href="https://www.instagram.com/hominex.ig/" target="_blank" rel="noreferrer">
           <i className="fab fa-instagram"></i>
         </a>
         <a href="https://x.com/thehominex" target="_blank" rel="noreferrer">
-          <i className="fab fa-x"></i>
+          <i className="fab fa-x-twitter"></i>
         </a>
       </div>
     </div>

@@ -1,62 +1,67 @@
 /* ===================== LAYOUT CONTAINER ===================== */
 .layout-container {
   padding: 4rem 2rem;
-  background-color: #f2f7ff; /* light background for body */
-  color: #0a0f2c; /* dark text for light background */
+  background-color: #f2f7ff;
+  color: #0a0f2c;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center; /* center content vertically */
+  text-align: center;
 }
 
 .layout-container h1 {
   font-size: 2.5rem;
   color: #0a0f2c;
   margin-bottom: 1rem;
-  text-align: center;
 }
 
 .layout-subtext {
   font-size: 1.2rem;
-  margin-bottom: 2rem;
-  text-align: center;
+  margin-bottom: 2.5rem;
   max-width: 600px;
   color: #333;
 }
 
 /* ===================== LANGUAGE TOGGLE ===================== */
 .language-toggle {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem; /* aur niche kiya */
   display: flex;
   gap: 1rem;
+  justify-content: center;
 }
 
 .language-toggle button {
-  background-color: #0a0f2c;
+  background: linear-gradient(135deg, #0a0f2c, #1e2a78);
   color: #f2f7ff;
-  border: 1px solid #0a0f2c;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px; /* pill shape */
   cursor: pointer;
-  transition: 0.3s ease;
   font-weight: bold;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .language-toggle button:hover {
-  background-color: #00d9ff;
-  color: #0a0f2c;
+  background: linear-gradient(135deg, #00d9ff, #0096c7);
+  color: #fff;
+  transform: translateY(-2px);
 }
 
 /* ===================== FORM ===================== */
 .layout-form {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   background: #ffffff;
   padding: 2rem;
   border-radius: 20px;
   width: 100%;
-  max-width: 500px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  max-width: 800px;
+  margin: 0 auto; /* horizontally center */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 .layout-form label {
@@ -76,47 +81,71 @@
   font-size: 1rem;
   background-color: #f2f7ff;
   color: #0a0f2c;
+  transition: 0.2s ease;
 }
 
+.layout-form input:focus,
+.layout-form select:focus {
+  border-color: #00d9ff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.3);
+}
+
+/* button full row le */
 .layout-form button {
+  grid-column: 1 / -1;
   padding: 1rem;
-  background-color: #0a0f2c;
+  background: linear-gradient(135deg, #0a0f2c, #1e2a78);
   color: #f2f7ff;
   border: none;
   border-radius: 12px;
   font-weight: bold;
   cursor: pointer;
   transition: 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .layout-form button:hover {
-  background-color: #00d9ff;
-  color: #0a0f2c;
+  background: linear-gradient(135deg, #00d9ff, #0096c7);
+  color: #fff;
+  transform: translateY(-2px);
 }
 
-/* ===================== OUTPUT ===================== */
-.layout-output {
-  margin-top: 3rem;
-  font-size: 1.1rem;
-  color: #333;
-  text-align: center;
-}
+/* ===================== MEDIA QUERY ===================== */
 
-/* ===================== BUDGET ROW ===================== */
-.budget-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
 
-.budget-row label {
-  flex: 1 1 48%;
-}
 
 /* ===================== MEDIA QUERY: MOBILE + TABLET ===================== */
 @media (max-width: 1024px) {
   .layout-container {
     padding: 2rem 1rem;
+  }
+
+
+    .layout-form {
+    grid-template-columns: 1fr;
+    width: 95%;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .layout-container h1 {
+    font-size: 2rem;
+  }
+
+  .layout-subtext {
+    font-size: 1rem;
+  }
+
+  .language-toggle {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.8rem;
+  }
+
+  .language-toggle button {
+    width: 100%;
+    text-align: center;
   }
   
 

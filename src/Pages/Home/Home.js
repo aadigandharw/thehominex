@@ -25,8 +25,8 @@ const Home = () => {
         </Link>
 
         <p className="homespace-text">
-          Click <Link to='/homespace' className="homespace-link"> HomeSpace</Link>  
-          to join our social and <b>grow your network</b>.
+          Click <Link to='/homespace' className="homespace-link"> HomeSpace </Link>  
+         <span> </span> to join our social and <b>grow your network</b>.
         </p>
       </div>
     </div>

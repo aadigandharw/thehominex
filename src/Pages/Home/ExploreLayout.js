@@ -24,19 +24,76 @@ import Img19 from "./Blueprint/19D.png";
 import Img20 from "./Blueprint/20D.png";
 
 const layoutsData = [
-  { id: 1, name: "Compact 1BHK", type: "1BHK", size: "600 sq.ft", img: Img1 },
-  { id: 2, name: "Modern 2BHK", type: "2BHK", size: "900 sq.ft", img: Img2 },
-  { id: 3, name: "Luxury 3BHK", type: "3BHK", size: "1200 sq.ft", img: Img3 },
-  { id: 4, name: "Elite 4BHK", type: "4BHK", size: "1600 sq.ft", img: Img4 },
-  { id: 5, name: "Studio Flat", type: "Studio", size: "450 sq.ft", img: Img5 },
-  { id: 6, name: "Minimal 1BHK", type: "1BHK", size: "550 sq.ft", img: Img6 },
-  { id: 7, name: "Family 2BHK", type: "2BHK", size: "950 sq.ft", img: Img7 },
-  { id: 8, name: "Premium 3BHK", type: "3BHK", size: "1300 sq.ft", img: Img8 },
+  {
+    id: 1,
+    name: "Compact 1BHK",
+    type: "1BHK",
+    size: "600 sq.ft",
+    budget: "₹10.2 Lakh – ₹11.4 Lakh",
+    img: Img1,
+  },
+  {
+    id: 2,
+    name: "Modern 2BHK",
+    type: "2BHK",
+    size: "900 sq.ft",
+    budget: "₹14.4 Lakh – ₹16.2 Lakh",
+    img: Img2,
+  },
+  {
+    id: 3,
+    name: "Luxury 3BHK",
+    type: "3BHK",
+    size: "1200 sq.ft",
+    budget: "₹19.2 Lakh – ₹21.6 Lakh",
+    img: Img3,
+  },
+  {
+    id: 4,
+    name: "Elite 4BHK",
+    type: "4BHK",
+    size: "1600 sq.ft",
+    budget: "₹25.6 Lakh – ₹28.8 Lakh",
+    img: Img4,
+  },
+  {
+    id: 5,
+    name: "Studio Flat",
+    type: "Studio",
+    size: "450 sq.ft",
+    budget: "₹7.65 Lakh – ₹9.00 Lakh",
+    img: Img5,
+  },
+  {
+    id: 6,
+    name: "Minimal 1BHK",
+    type: "1BHK",
+    size: "550 sq.ft",
+    budget: "₹8.8 Lakh – ₹9.9 Lakh",
+    img: Img6,
+  },
+  {
+    id: 7,
+    name: "Family 2BHK",
+    type: "2BHK",
+    size: "950 sq.ft",
+    budget: "₹14.25 Lakh – ₹16.15 Lakh",
+    img: Img7,
+  },
+  {
+    id: 8,
+    name: "Premium 3BHK",
+    type: "3BHK",
+    size: "1300 sq.ft",
+    budget: "₹20.8 Lakh – ₹24.7 Lakh",
+    img: Img8,
+  },
   {
     id: 9,
     name: "Ultra Luxury 4BHK",
     type: "4BHK",
     size: "1800 sq.ft",
+    budget: "₹36.0 Lakh – ₹46.8 Lakh",
     img: Img9,
   },
   {
@@ -44,14 +101,23 @@ const layoutsData = [
     name: "Compact Studio",
     type: "Studio",
     size: "400 sq.ft",
+    budget: "₹7.2 Lakh – ₹8.8 Lakh",
     img: Img10,
   },
-  { id: 11, name: "Cozy 1BHK", type: "1BHK", size: "620 sq.ft", img: Img11 },
+  {
+    id: 11,
+    name: "Cozy 1BHK",
+    type: "1BHK",
+    size: "620 sq.ft",
+    budget: "₹9.92 Lakh – ₹11.78 Lakh",
+    img: Img11,
+  },
   {
     id: 12,
     name: "Spacious 2BHK",
     type: "2BHK",
     size: "1000 sq.ft",
+    budget: "₹16 Lakh – ₹18 Lakh",
     img: Img12,
   },
   {
@@ -59,14 +125,23 @@ const layoutsData = [
     name: "Classic 3BHK",
     type: "3BHK",
     size: "1250 sq.ft",
+    budget: "₹20.0 Lakh – ₹23.75 Lakh",
     img: Img13,
   },
-  { id: 14, name: "Royal 4BHK", type: "4BHK", size: "1700 sq.ft", img: Img14 },
+  {
+    id: 14,
+    name: "Royal 4BHK",
+    type: "4BHK",
+    size: "1700 sq.ft",
+    budget: "₹36.0 Lakh – ₹46.8 Lakh",
+    img: Img14,
+  },
   {
     id: 15,
     name: "Smart Studio",
     type: "Studio",
     size: "480 sq.ft",
+    budget: "₹7.2 Lakh – ₹8.64 Lakh",
     img: Img15,
   },
   {
@@ -74,6 +149,7 @@ const layoutsData = [
     name: "Affordable 1BHK",
     type: "1BHK",
     size: "580 sq.ft",
+    budget: "₹9.3 Lakh – ₹10.4 Lakh",
     img: Img16,
   },
   {
@@ -81,6 +157,7 @@ const layoutsData = [
     name: "Modern 2BHK Deluxe",
     type: "2BHK",
     size: "1100 sq.ft",
+    budget: "₹27.2 Lakh – ₹30.4 Lakh",
     img: Img17,
   },
   {
@@ -88,6 +165,7 @@ const layoutsData = [
     name: "Green Living 3BHK",
     type: "3BHK",
     size: "1400 sq.ft",
+    budget: "₹32 Lakh से ₹39 Lakh",
     img: Img18,
   },
   {
@@ -95,6 +173,7 @@ const layoutsData = [
     name: "Penthouse 4BHK",
     type: "4BHK",
     size: "2000 sq.ft",
+    budget: "₹60 Lakh से ₹90 Lakh",
     img: Img19,
   },
   {
@@ -102,6 +181,7 @@ const layoutsData = [
     name: "Luxury Villa",
     type: "Villa",
     size: "2500 sq.ft",
+    budget: "₹80.0 Lakh – ₹1.5 Cr",
     img: Img20,
   },
 ];
@@ -190,6 +270,8 @@ const ExploreLayouts = () => {
               <p>
                 {layout.type} • {layout.size}
               </p>
+              <p className="budget">💰 {layout.budget}</p>{" "}
+              {/* New budget field */}
               <div className="btn-group">
                 <button className="btn free" onClick={() => handleView(layout)}>
                   View Layout
@@ -209,6 +291,8 @@ const ExploreLayouts = () => {
         <div className="modal-overlay" onClick={() => setSelectedLayout(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3>{selectedLayout.name}</h3>
+            <p className="budget">💰 {selectedLayout.budget}</p>{" "}
+            {/* New budget field */}
             <div className="modal-img-wrapper">
               <img
                 src={selectedLayout.img}
@@ -216,7 +300,6 @@ const ExploreLayouts = () => {
                 style={{ transform: `scale(${zoom})` }}
               />
             </div>
-
             <div className="modal-controls">
               <button onClick={() => setZoom(zoom + 0.2)}>➕ Zoom In</button>
               <button onClick={() => zoom > 0.4 && setZoom(zoom - 0.2)}>
