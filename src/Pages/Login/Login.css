@@ -67,3 +67,31 @@
   font-weight: bold;
   text-decoration: none;
 }
+
+
+/* Toast main style */
+.Toastify__toast {
+  border-radius: 12px !important;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  top: 80px;
+}
+
+/* Success Toast: Hominex blue gradient */
+.Toastify__toast--success {
+  background: linear-gradient(135deg, #0a0f2c, #1c2b5d) !important;
+  color: #f2f7ff !important;
+}
+
+/* Error Toast: Slight red gradient */
+.Toastify__toast--error {
+  background: linear-gradient(135deg, #8b0000, #b22222) !important;
+  color: #f2f7ff !important;
+}
+
+/* Toast text */
+.Toastify__toast-body {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}

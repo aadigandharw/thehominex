@@ -12,7 +12,7 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const user = localStorage.getItem("hominestUser");
+    const user = localStorage.getItem("hominexLoggedIn");
     const savedRole = localStorage.getItem("userRole");
     setIsLoggedIn(!!user);
     setRole(savedRole);

@@ -19,24 +19,43 @@ import {
   FaUser,
 } from "react-icons/fa";
 import { RoleContext } from "../../context/RoleContext";
-
+import { toast } from "react-toastify";
 const ContractorDashboard = () => {
   const navigate = useNavigate();
   const { role } = useContext(RoleContext);
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("hominestUser"));
+    const user = JSON.parse(localStorage.getItem("hominexUser"));
     if (!user) navigate("/login");
     else if (user?.name) localStorage.setItem("username", user.name);
   }, [navigate]);
 
-  const user = JSON.parse(localStorage.getItem("hominestUser"));
+  const user = JSON.parse(localStorage.getItem("hominexUser"));
 
   const handleLogout = () => {
-    localStorage.removeItem("hominestUser");
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("hominestLoggedIn"); // ✅ Ye line add karo
-    navigate("/login");
+    // ✅ Remove all keys stored during login
+    localStorage.removeItem("hominexAccessToken");
+    localStorage.removeItem("hominexRefreshToken");
+    localStorage.removeItem("hominexUser");
+    localStorage.removeItem("hominexLoggedIn");
+    localStorage.removeItem("userRole"); // agar tu role bhi store kar raha hai
+    localStorage.removeItem("username");
+    localStorage.removeItem("hominexRoleChosen");
+
+    // ✅ Show toast message
+    toast.info("You have logged out successfully 👋", {
+      position: "top-center",
+      autoClose: 2500,
+      theme: "colored", // Hominex theme
+    });
+
+    // ✅ Redirect to login after a small delay
+    setTimeout(() => {
+      navigate("/login");
+    }, 1200);
+
+    // ✅ Redirect to login page
+    // navigate("/login");
   };
 
   return (
@@ -68,7 +87,7 @@ const ContractorDashboard = () => {
         {/* Actions */}
         <div className="dashboard-actions">
           <Link to="/" className="dashboard-btn">
-          🏠 Home
+            🏠 Home
           </Link>
           <Link to="/projects" className="dashboard-btn">
             📁 My Projects

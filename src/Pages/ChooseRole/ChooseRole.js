@@ -32,6 +32,7 @@ const ChooseRole = () => {
     if (!role) return;
     setRole(role);
     localStorage.setItem("userRole", role); // ✅ persist
+    localStorage.setItem("hominexRoleChosen", "true");
     navigate("/dashboard-router"); // ✅ single dashboard entry
   };
 

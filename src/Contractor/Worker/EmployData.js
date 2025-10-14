@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Container,
   Typography,
@@ -18,128 +18,193 @@ import {
   IconButton,
   Box,
   Stack,
+  MenuItem,
+  Checkbox,
+  FormControlLabel,
 } from "@mui/material";
-import { Edit, Delete, Print, Call } from "@mui/icons-material";
+import { Edit, Delete, Call, Visibility } from "@mui/icons-material";
+import {
+  getWorkers,
+  getWorker,
+  createWorker,
+  updateWorker,
+  deleteWorker,
+} from "../../Service/Service";
+
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 const WorkerDetails = () => {
-  const [workers, setWorkers] = useState([
-    {
-      id: 1,
-      name: "Ramesh",
-      phone: "9876543210",
-      aadhaar: "1234-5678-9012",
-      address: "Raipur",
-      joining: "2025-09-01",
-    },
-    {
-      id: 2,
-      name: "Suresh",
-      phone: "9123456780",
-      aadhaar: "2345-6789-0123",
-      address: "Bilaspur",
-      joining: "2025-09-05",
-    },
-  ]);
-
+  const [workers, setWorkers] = useState([]);
   const [open, setOpen] = useState(false);
   const [editWorkerId, setEditWorkerId] = useState(null);
   const [form, setForm] = useState({
     name: "",
     phone: "",
+    email: "",
     aadhaar: "",
+    photo: "",
     address: "",
+    city: "",
+    state: "",
+    pincode: "",
+    worker_category: "Labour",
+    skills_description: "",
+    experience_years: "",
+    availability_status: true,
     joining: "",
   });
 
-  const handleOpen = (worker = null) => {
+  const [previewPhoto, setPreviewPhoto] = useState(""); // <-- temporary preview
+
+  const [viewOpen, setViewOpen] = useState(false);
+  const [viewWorker, setViewWorker] = useState(null);
+
+  const [imageDialogOpen, setImageDialogOpen] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
+
+  // ----------------------------
+  const fetchWorkers = async () => {
+    try {
+      const data = await getWorkers();
+      setWorkers(data);
+    } catch (err) {
+      console.error("Failed to fetch workers:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchWorkers();
+  }, []);
+
+  const handleOpen = async (worker = null) => {
     if (worker) {
-      setEditWorkerId(worker.id);
-      setForm(worker);
+      try {
+        const data = await getWorker(worker.id);
+        setEditWorkerId(worker.id);
+        setForm(data);
+        setPreviewPhoto(""); // reset preview
+      } catch (err) {
+        console.error("Failed to fetch worker details:", err);
+      }
     } else {
       setEditWorkerId(null);
-      setForm({ name: "", phone: "", aadhaar: "", address: "", joining: "" });
+      setForm({
+        name: "",
+        phone: "",
+        email: "",
+        aadhaar: "",
+        photo: "",
+        address: "",
+        city: "",
+        state: "",
+        pincode: "",
+        worker_category: "Labour",
+        skills_description: "",
+        experience_years: "",
+        availability_status: true,
+        joining: "",
+      });
+      setPreviewPhoto(""); // reset preview
     }
     setOpen(true);
   };
 
   const handleClose = () => {
     setOpen(false);
-    setForm({ name: "", phone: "", aadhaar: "", address: "", joining: "" });
     setEditWorkerId(null);
+    setForm({
+      name: "",
+      phone: "",
+      email: "",
+      aadhaar: "",
+      photo: "",
+      address: "",
+      city: "",
+      state: "",
+      pincode: "",
+      worker_category: "Labour",
+      skills_description: "",
+      experience_years: "",
+      availability_status: true,
+      joining: "",
+    });
+    setPreviewPhoto("");
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!form.name || !form.phone || !form.address || !form.joining) return;
 
-    if (editWorkerId) {
-      setWorkers(
-        workers.map((w) =>
-          w.id === editWorkerId ? { ...form, id: editWorkerId } : w
-        )
-      );
-    } else {
-      setWorkers([...workers, { ...form, id: workers.length + 1 }]);
+    const formData = new FormData();
+    for (const key in form) {
+      if (key === "photo") {
+        // Agar user ne file select ki hai, tabhi append karo
+        if (form.photo instanceof File) {
+          formData.append("photo", form.photo);
+        }
+      } else {
+        formData.append(key, form[key]);
+      }
     }
-    handleClose();
+
+    try {
+      if (editWorkerId) {
+        await updateWorker(editWorkerId, formData);
+      } else {
+        await createWorker(formData);
+      }
+      fetchWorkers();
+      handleClose();
+    } catch (err) {
+      console.error("Failed to save worker:", err);
+    }
   };
 
-  const handleDelete = (id) => {
-    setWorkers(workers.filter((w) => w.id !== id));
-  };
-
-  const handlePrint = (worker, index) => {
-    const printContent = `
-    <html>
-      <head>
-        <title>Worker Details</title>
-        <style>
-          body { font-family: Arial, sans-serif; margin: 20px; }
-          h2 { text-align: center; }
-          table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-          th, td { border: 1px solid #000; padding: 8px; text-align: center; }
-          th { background-color: #f2f2f2; }
-        </style>
-      </head>
-      <body>
-        <h2>👷 Worker Details</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Serial No</th>
-              <th>Name</th>
-              <th>Mobile</th>
-              <th>Aadhaar</th>
-              <th>Address / Gaon</th>
-              <th>Joining Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>${index + 1}</td>
-              <td>${worker.name}</td>
-              <td>${worker.phone}</td>
-              <td>${worker.aadhaar || "-"}</td>
-              <td>${worker.address}</td>
-              <td>${worker.joining}</td>
-            </tr>
-          </tbody>
-        </table>
-      </body>
-    </html>
-  `;
-
-    const printWindow = window.open("", "_blank");
-    printWindow.document.write(printContent);
-    printWindow.document.close();
-    printWindow.print();
+  const handleDelete = async (id) => {
+    try {
+      await deleteWorker(id);
+      fetchWorkers();
+    } catch (err) {
+      console.error("Failed to delete worker:", err);
+    }
   };
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value, type, checked, files } = e.target;
+
+    if (name === "photo" && files.length > 0) {
+      const reader = new FileReader();
+      reader.onload = () => setPreviewPhoto(reader.result); // only preview
+      reader.readAsDataURL(files[0]);
+      setForm({ ...form, photo: files[0] }); // file for backend
+    } else if (type === "checkbox") {
+      setForm({ ...form, [name]: checked });
+    } else {
+      setForm({ ...form, [name]: value });
+    }
+  };
+
+  const handleViewDetails = (worker) => {
+    setViewWorker(worker);
+    setViewOpen(true);
+  };
+
+  const handleCloseView = () => {
+    setViewOpen(false);
+    setViewWorker(null);
+  };
+
+  const handleViewImage = (url) => {
+    setImageUrl(`${API_BASE_URL}${url}`);
+    setImageDialogOpen(true);
+  };
+
+  const handleCloseImageDialog = () => {
+    setImageDialogOpen(false);
+    setImageUrl("");
   };
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 10, mb: 12 }} style={{ marginTop: 120 , marginBottom:120}}>
+    <Container maxWidth="lg" sx={{ mt: 10, mb: 12 }}>
       <Typography variant="h4" gutterBottom>
         👷 Worker Details
       </Typography>
@@ -152,12 +217,11 @@ const WorkerDetails = () => {
         + Add Worker
       </Button>
 
-      {/* Table Container */}
       <TableContainer
         component={Paper}
-        sx={{ maxHeight: "70vh", overflow: "auto" }}
+        sx={{ maxHeight: "70vh", overflowX: "auto" }}
       >
-        <Box sx={{ minWidth: 900 }}>
+        <Box sx={{ minWidth: 1200 }}>
           <Table
             stickyHeader
             size="small"
@@ -166,7 +230,7 @@ const WorkerDetails = () => {
             <TableHead>
               <TableRow>
                 <TableCell>
-                  <b>ID</b>
+                  <b>Profile</b>
                 </TableCell>
                 <TableCell>
                   <b>Name</b>
@@ -175,21 +239,44 @@ const WorkerDetails = () => {
                   <b>Mobile</b>
                 </TableCell>
                 <TableCell>
+                  <b>Email</b>
+                </TableCell>
+                <TableCell>
                   <b>Aadhaar</b>
                 </TableCell>
                 <TableCell>
-                  <b>Address / Gaon</b>
+                  <b>Address</b>
                 </TableCell>
                 <TableCell>
-                  <b>Joining Date</b>
+                  <b>City</b>
+                </TableCell>
+                <TableCell>
+                  <b>State</b>
+                </TableCell>
+                <TableCell>
+                  <b>Pincode</b>
+                </TableCell>
+                <TableCell>
+                  <b>Category</b>
+                </TableCell>
+                <TableCell>
+                  <b>Skills</b>
+                </TableCell>
+                <TableCell>
+                  <b>Experience (yrs)</b>
+                </TableCell>
+                <TableCell>
+                  <b>Available</b>
+                </TableCell>
+                <TableCell>
+                  <b>Joining</b>
                 </TableCell>
                 <TableCell
                   sx={{
                     position: "sticky",
                     right: 0,
-                    backgroundColor: "#f0f0f0", // light blue
-                    zIndex: 2, // thoda zIndex jyada rakhna header ke liye
-                    
+                    backgroundColor: "#f0f0f0",
+                    zIndex: 2,
                   }}
                 >
                   <b>Action</b>
@@ -202,11 +289,37 @@ const WorkerDetails = () => {
                   key={worker.id}
                   sx={{ backgroundColor: index % 2 === 0 ? "#fafafa" : "#fff" }}
                 >
-                  <TableCell>{worker.id}</TableCell>
+                  <TableCell>
+                    {worker.photo ? (
+                      <img
+                        src={`${API_BASE_URL}${worker.photo}`}
+                        alt={worker.name}
+                        style={{
+                          width: 30,
+                          height: 30,
+                          borderRadius: "50%",
+                          cursor: "pointer",
+                        }}
+                        onClick={() => handleViewImage(worker.photo)}
+                      />
+                    ) : (
+                      "No Photo"
+                    )}
+                  </TableCell>
                   <TableCell>{worker.name}</TableCell>
                   <TableCell>{worker.phone}</TableCell>
+                  <TableCell>{worker.email || "-"}</TableCell>
                   <TableCell>{worker.aadhaar || "-"}</TableCell>
                   <TableCell>{worker.address}</TableCell>
+                  <TableCell>{worker.city}</TableCell>
+                  <TableCell>{worker.state}</TableCell>
+                  <TableCell>{worker.pincode}</TableCell>
+                  <TableCell>{worker.worker_category}</TableCell>
+                  <TableCell>{worker.skills_description}</TableCell>
+                  <TableCell>{worker.experience_years}</TableCell>
+                  <TableCell>
+                    {worker.availability_status ? "Yes" : "No"}
+                  </TableCell>
                   <TableCell>{worker.joining}</TableCell>
                   <TableCell
                     sx={{
@@ -216,7 +329,18 @@ const WorkerDetails = () => {
                       zIndex: 1,
                     }}
                   >
-                    <Stack direction="row" spacing={0.5} justifyContent="center">
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      justifyContent="center"
+                    >
+                      <IconButton
+                        color="info"
+                        onClick={() => handleViewDetails(worker)}
+                        size="small"
+                      >
+                        <Visibility fontSize="small" />
+                      </IconButton>
                       <IconButton
                         color="primary"
                         onClick={() => handleOpen(worker)}
@@ -230,13 +354,6 @@ const WorkerDetails = () => {
                         size="small"
                       >
                         <Delete fontSize="small" />
-                      </IconButton>
-                      <IconButton
-                        color="secondary"
-                        onClick={() => handlePrint(worker, index)}
-                        size="small"
-                      >
-                        <Print fontSize="small" />
                       </IconButton>
                       <IconButton
                         color="success"
@@ -254,8 +371,7 @@ const WorkerDetails = () => {
         </Box>
       </TableContainer>
 
-      {/* Add/Edit Dialog */}
-      {/* Add/Edit Dialog */}
+      {/* Add/Edit Modal */}
       <Dialog
         open={open}
         onClose={handleClose}
@@ -281,7 +397,6 @@ const WorkerDetails = () => {
         >
           {editWorkerId ? "✏️ Edit Worker" : "➕ Add Worker"}
         </DialogTitle>
-
         <DialogContent dividers sx={{ mt: 2 }}>
           <Stack spacing={2}>
             <TextField
@@ -301,6 +416,14 @@ const WorkerDetails = () => {
               onChange={handleChange}
             />
             <TextField
+              label="Email (optional)"
+              name="email"
+              fullWidth
+              variant="outlined"
+              value={form.email}
+              onChange={handleChange}
+            />
+            <TextField
               label="Aadhaar (optional)"
               name="aadhaar"
               fullWidth
@@ -317,6 +440,68 @@ const WorkerDetails = () => {
               onChange={handleChange}
             />
             <TextField
+              label="City"
+              name="city"
+              fullWidth
+              variant="outlined"
+              value={form.city}
+              onChange={handleChange}
+            />
+            <TextField
+              label="State"
+              name="state"
+              fullWidth
+              variant="outlined"
+              value={form.state}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Pincode"
+              name="pincode"
+              fullWidth
+              variant="outlined"
+              value={form.pincode}
+              onChange={handleChange}
+            />
+            <TextField
+              select
+              label="Worker Category"
+              name="worker_category"
+              fullWidth
+              value={form.worker_category}
+              onChange={handleChange}
+            >
+              <MenuItem value="Labour">Labour</MenuItem>
+              <MenuItem value="Mistri">Mistri</MenuItem>
+            </TextField>
+            <TextField
+              label="Skills Description"
+              name="skills_description"
+              fullWidth
+              variant="outlined"
+              value={form.skills_description}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Experience (Years)"
+              name="experience_years"
+              type="number"
+              fullWidth
+              variant="outlined"
+              value={form.experience_years}
+              onChange={handleChange}
+            />
+            <FormControlLabel
+              control={
+                <Checkbox
+                  name="availability_status"
+                  checked={form.availability_status}
+                  onChange={handleChange}
+                />
+              }
+              label="Available"
+            />
+            <TextField
               label="Joining Date"
               name="joining"
               type="date"
@@ -325,17 +510,39 @@ const WorkerDetails = () => {
               onChange={handleChange}
               InputLabelProps={{ shrink: true }}
             />
+            <Button variant="contained" component="label">
+              Upload Photo
+              <input type="file" name="photo" hidden onChange={handleChange} />
+            </Button>
+            {previewPhoto ? (
+              <img
+                src={previewPhoto}
+                alt="Preview"
+                style={{
+                  width: 100,
+                  height: 100,
+                  borderRadius: "10px",
+                  marginTop: 10,
+                }}
+              />
+            ) : form.photo ? (
+              <img
+                src={`${API_BASE_URL}${form.photo}`}
+                alt="Preview"
+                style={{
+                  width: 100,
+                  height: 100,
+                  borderRadius: "10px",
+                  marginTop: 10,
+                }}
+              />
+            ) : null}
           </Stack>
         </DialogContent>
-
         <DialogActions sx={{ justifyContent: "flex-end", pr: 2, pb: 2 }}>
           <Button
             onClick={handleClose}
-            sx={{
-              textTransform: "none",
-              borderRadius: 2,
-              px: 3,
-            }}
+            sx={{ textTransform: "none", borderRadius: 2, px: 3 }}
           >
             Cancel
           </Button>
@@ -356,6 +563,119 @@ const WorkerDetails = () => {
             {editWorkerId ? "Update" : "Add"}
           </Button>
         </DialogActions>
+      </Dialog>
+
+      {/* View Modal */}
+      <Dialog open={viewOpen} onClose={handleCloseView} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ textAlign: "center", fontWeight: "bold" }}>
+          {viewWorker?.name} Details
+        </DialogTitle>
+        <DialogContent dividers>
+          <Stack spacing={2}>
+            {viewWorker?.photo && (
+              <img
+                src={`${API_BASE_URL}${viewWorker.photo}`}
+                alt="Profile"
+                style={{
+                  width: 100,
+                  height: 100,
+                  borderRadius: "10px",
+                  margin: "0 auto",
+                }}
+              />
+            )}
+            <TextField
+              label="Name"
+              value={viewWorker?.name}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Mobile"
+              value={viewWorker?.phone}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Email"
+              value={viewWorker?.email}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Aadhaar"
+              value={viewWorker?.aadhaar}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Address"
+              value={viewWorker?.address}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="City"
+              value={viewWorker?.city}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="State"
+              value={viewWorker?.state}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Pincode"
+              value={viewWorker?.pincode}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Category"
+              value={viewWorker?.worker_category}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Skills"
+              value={viewWorker?.skills_description}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Experience (yrs)"
+              value={viewWorker?.experience_years}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Available"
+              value={viewWorker?.availability_status ? "Yes" : "No"}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Joining"
+              value={viewWorker?.joining}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseView}>Close</Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Image Dialog */}
+      <Dialog open={imageDialogOpen} onClose={handleCloseImageDialog}>
+        <img
+          src={imageUrl}
+          alt="Worker"
+          style={{ width: "100%", height: "auto" }}
+        />
       </Dialog>
     </Container>
   );

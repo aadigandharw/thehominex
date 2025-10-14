@@ -111,7 +111,7 @@ const EmployeePayment = () => {
   };
 
   return (
-    <Container maxWidth="md" style={{ marginTop: 120, marginBottom: 120 }}>
+    <Container maxWidth="md" style={{ marginTop: 50, marginBottom: 120 }}>
       <Typography variant="h4" gutterBottom>
         💰 Employee Payments
       </Typography>

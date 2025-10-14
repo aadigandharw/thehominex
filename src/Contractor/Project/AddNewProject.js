@@ -111,7 +111,7 @@ const AddNewProject = ({ onSave }) => {
   };
 
   return (
-    <Container maxWidth="md" sx={{ mt: 12, mb: 6 }} style={{marginTop:120 , marginBottom:120}}>
+    <Container maxWidth="md" sx={{ mt: 12, mb: 6 }} style={{marginTop:50, marginBottom:120}}>
       <Paper sx={{ p: 4, borderRadius: 3, boxShadow: 3 }}>
         <Typography variant="h5" gutterBottom sx={{ mb: 3 }}>
           ➕ Add New Project

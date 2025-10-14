@@ -7,6 +7,12 @@ import {
   useNavigate,
 } from "react-router-dom";
 
+import { Navigate } from "react-router-dom";
+
+// Toast Messages
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 // ✅ Layout Components
 import Header from "./Component/Header/Header";
 import Footer from "./Component/Footer/Footer";
@@ -69,7 +75,7 @@ import ExploreLayouts from "./Pages/Home/ExploreLayout";
 function ProtectedRoute({ children }) {
   const navigate = useNavigate();
   useEffect(() => {
-    const loggedIn = localStorage.getItem("hominestLoggedIn");
+    const loggedIn = localStorage.getItem("hominexLoggedIn");
     if (loggedIn !== "true") {
       navigate("/login");
     }
@@ -82,7 +88,17 @@ function MainApp() {
   const isHomePage = location.pathname === "/";
 
   // ✅ Header/Footer hide karne ke liye routes list
-  const hideHeaderFooterRoutes = ["/login", "/signup"];
+  const hideHeaderFooterRoutes = [
+    "/login",
+    "/signup",
+    "/contractor/workers",
+    "/contractor/employ-attendance",
+    "/contractor/employ-payment",
+    "/contractor/attendance-record",
+    "/contractor/payment-record",
+    "/contractor/project-track",
+    "/contractor/project-NewProject",
+  ];
   const shouldHideHeaderFooter = hideHeaderFooterRoutes.includes(
     location.pathname
   );
@@ -117,170 +133,218 @@ function MainApp() {
         <Route
           path="/about"
           element={
-            <ChilderLayout>
-              <About />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <About />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/contact"
           element={
-            <ChilderLayout>
-              <Contact />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Contact />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/howitworks"
           element={
-            <ChilderLayout>
-              <HowItWorks />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <HowItWorks />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/testimonials"
           element={
-            <ChilderLayout>
-              <Testimonials />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Testimonials />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/features"
           element={
-            <ChilderLayout>
-              <Features />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Features />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/founder"
           element={
-            <ChilderLayout>
-              <Founder />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Founder />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/layout"
           element={
-            <ChilderLayout>
-              <LayoutPage />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <LayoutPage />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/profile"
           element={
-            <ChilderLayout>
-              <Profile />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Profile />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/blog"
           element={
-            <ChilderLayout>
-              <BlogPage />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <BlogPage />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/projects"
           element={
-            <ChilderLayout>
-              <MyProjects />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <MyProjects />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
+
+        {/* ✅ Choose Role — ek baar choose hone ke baad redirect */}
         <Route
           path="/choose-role"
           element={
-            <ChilderLayout>
-              <ChooseRole />
-            </ChilderLayout>
+            localStorage.getItem("hominexRoleChosen") === "true" ? (
+              <Navigate to="/" replace />
+            ) : (
+              <ProtectedRoute>
+                <ChilderLayout>
+                  <ChooseRole />
+                </ChilderLayout>
+              </ProtectedRoute>
+            )
           }
         />
         <Route
           path="/homespace"
           element={
-            <ChilderLayout>
-              <Homespace />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Homespace />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/faq"
           element={
-            <ChilderLayout>
-              <FAQ />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <FAQ />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/privacy-policy"
           element={
-            <ChilderLayout>
-              <PrivacyPolicy />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <PrivacyPolicy />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/terms"
           element={
-            <ChilderLayout>
-              <TermsAndConditions />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <TermsAndConditions />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/support"
           element={
-            <ChilderLayout>
-              <Support />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Support />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/chatbot"
           element={
-            <ChilderLayout>
-              <ChatBot />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <ChatBot />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/plans"
           element={
-            <ChilderLayout>
-              <Plans />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <Plans />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/coming-soon"
           element={
-            <ChilderLayout>
-              <ComingSoon />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <ComingSoon />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/feedBack"
           element={
-            <ChilderLayout>
-              <FeedBack />
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <FeedBack />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/exploreLayout"
           element={
-            <ChilderLayout>
-              <ExploreLayouts/>
-            </ChilderLayout>
+            <ProtectedRoute>
+              <ChilderLayout>
+                <ExploreLayouts />
+              </ChilderLayout>
+            </ProtectedRoute>
           }
         />
 
@@ -289,7 +353,9 @@ function MainApp() {
           path="/contractor/workers"
           element={
             <ProtectedRoute>
-              <WorkerDetails />
+              <ChilderLayout>
+                <WorkerDetails />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -297,7 +363,9 @@ function MainApp() {
           path="/contractor/employ-attendance"
           element={
             <ProtectedRoute>
-              <EmployAttendance />
+              <ChilderLayout>
+                <EmployAttendance />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -305,7 +373,9 @@ function MainApp() {
           path="/contractor/employ-payment"
           element={
             <ProtectedRoute>
-              <EmployPayment />
+              <ChilderLayout>
+                <EmployPayment />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -315,7 +385,9 @@ function MainApp() {
           path="/contractor/attendance-record"
           element={
             <ProtectedRoute>
-              <AttendanceRecord />
+              <ChilderLayout>
+                <AttendanceRecord />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -323,7 +395,9 @@ function MainApp() {
           path="/contractor/payment-record"
           element={
             <ProtectedRoute>
-              <PaymentRecord />
+              <ChilderLayout>
+                <PaymentRecord />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -333,7 +407,9 @@ function MainApp() {
           path="/contractor/project-track"
           element={
             <ProtectedRoute>
-              <TrackProject />
+              <ChilderLayout>
+                <TrackProject />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -341,7 +417,9 @@ function MainApp() {
           path="/contractor/project-NewProject"
           element={
             <ProtectedRoute>
-              <AddNewProject />
+              <ChilderLayout>
+                <AddNewProject />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -351,7 +429,9 @@ function MainApp() {
           path="/dashboard-router"
           element={
             <ProtectedRoute>
-              <DashboardRouter />
+              <ChilderLayout>
+                <DashboardRouter />
+              </ChilderLayout>
             </ProtectedRoute>
           }
         />
@@ -372,6 +452,16 @@ function App() {
     <BrowserRouter>
       <RoleProvider>
         <MainApp />
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={true}
+          closeOnClick
+          pauseOnHover
+          draggable
+          theme="colored"
+        />
       </RoleProvider>
     </BrowserRouter>
   );

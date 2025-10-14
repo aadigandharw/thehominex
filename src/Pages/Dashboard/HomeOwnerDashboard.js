@@ -10,7 +10,7 @@ const HomeOwnerDashboard = () => {
   const { role } = useContext(RoleContext);
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("hominestUser"));
+    const user = JSON.parse(localStorage.getItem("hominexUser"));
     if (!user) {
       navigate("/login");
     } else {
@@ -20,12 +20,19 @@ const HomeOwnerDashboard = () => {
     }
   }, [navigate]);
 
-  const user = JSON.parse(localStorage.getItem("hominestUser"));
+  const user = JSON.parse(localStorage.getItem("hominexUser"));
 
   const handleLogout = () => {
-    localStorage.removeItem("hominestUser");
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("hominestLoggedIn"); // ✅ Ye line add karo
+    // ✅ Remove all keys stored during login
+    localStorage.removeItem("hominexAccessToken");
+    localStorage.removeItem("hominexRefreshToken");
+    localStorage.removeItem("hominexUser");
+    localStorage.removeItem("hominexLoggedIn");
+    localStorage.removeItem("userRole"); // agar tu role bhi store kar raha hai
+    localStorage.removeItem("username");
+    localStorage.removeItem("hominexRoleChosen");    
+
+    // ✅ Redirect to login page
     navigate("/login");
   };
 

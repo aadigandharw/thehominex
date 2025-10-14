@@ -76,3 +76,36 @@
 .dark .service-card p {
   color: #d1d5db;
 }
+
+/* Toastify Global Styling */
+.Toastify__toast {
+  border-radius: 12px !important;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  min-height: 60px; /* same height as login/signup toast */
+}
+
+/* Success Toast: Hominex blue gradient */
+.Toastify__toast--success {
+  background: linear-gradient(135deg, #0a0f2c, #1c2b5d) !important;
+  color: #f2f7ff !important;
+}
+
+/* Error Toast: Slight red gradient */
+.Toastify__toast--error {
+  background: linear-gradient(135deg, #8b0000, #b22222) !important;
+  color: #f2f7ff !important;
+}
+
+/* Info Toast (Logout) */
+.Toastify__toast--info {
+  background: linear-gradient(135deg, #0a0f2c, #1c2b5d) !important; /* same Hominex theme */
+  color: #f2f7ff !important;
+}
+
+/* Toast text */
+.Toastify__toast-body {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}

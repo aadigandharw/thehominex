@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './Profile.css';
 import {
   FaUserCircle, FaEnvelope, FaPhone, FaMapMarkerAlt,
-  FaCrown, FaEdit, FaStar, FaRegCalendarAlt, FaSave
+  FaCrown, FaEdit, FaSave, FaRegCalendarAlt , FaStar
 } from 'react-icons/fa';
 
 const Profile = () => {
@@ -38,41 +38,48 @@ const Profile = () => {
     <div className="profile-page">
       <div className="profile-container">
 
-        {/* --- Profile Header --- */}
+        {/* ===== PROFILE HEADER ===== */}
         <div className="profile-header">
-          {
-            profileImage ? (
+          <div className="profile-avatar-wrapper">
+            {profileImage ? (
               <img src={profileImage} alt="Profile" className="profile-avatar" />
             ) : (
               <FaUserCircle className="profile-avatar" />
-            )
-          }
-          <div>
+            )}
+            <label className="upload-btn">
+              Upload
+              <input type="file" accept="image/*" onChange={handleImageUpload} />
+            </label>
+          </div>
+
+          <div className="profile-header-text">
             <h2 className="profile-name">{name}</h2>
             <p className="profile-role"><FaCrown /> Premium User</p>
           </div>
 
-          <button className="edit-profile-btn" onClick={() => {
-            if (isEditing) handleSave();
-            else setIsEditing(true);
-          }}>
+          <button
+            className="edit-profile-btn"
+            onClick={() => {
+              if (isEditing) handleSave();
+              else setIsEditing(true);
+            }}
+          >
             {isEditing ? <><FaSave /> Save</> : <><FaEdit /> Edit Profile</>}
           </button>
         </div>
 
-        {/* --- Image Upload --- */}
-        <div className="profile-upload">
-          <input type="file" accept="image/*" onChange={handleImageUpload} />
-        </div>
-
-        {/* --- Info --- */}
-        <div className="profile-info-section">
+        {/* ===== PERSONAL INFORMATION ===== */}
+        <div className="improved-info">
           <h3>Personal Information</h3>
-          <div className="profile-details">
-            <p><FaEnvelope /> {email}</p>
+          <div className="info-card-grid">
+            <div className="info-item">
+              <p className="label">Email</p>
+              <p className="value"><FaEnvelope /> {email}</p>
+            </div>
 
-            <p>
-              <FaPhone /> {isEditing ? (
+            <div className="info-item">
+              <p className="label">Mobile Number</p>
+              {isEditing ? (
                 <input
                   type="text"
                   value={mobile}
@@ -80,12 +87,13 @@ const Profile = () => {
                   placeholder="+91 XXXXX XXXXX"
                 />
               ) : (
-                mobile ? `+91 ${mobile}` : "+91 ***** *****"
+                <p className="value"><FaPhone /> {mobile ? `+91 ${mobile}` : "+91 ***** *****"}</p>
               )}
-            </p>
+            </div>
 
-            <p>
-              <FaMapMarkerAlt /> {isEditing ? (
+            <div className="info-item">
+              <p className="label">Location</p>
+              {isEditing ? (
                 <input
                   type="text"
                   value={location}
@@ -93,15 +101,18 @@ const Profile = () => {
                   placeholder="Your City, State"
                 />
               ) : (
-                location || "Indore, MP, India"
+                <p className="value"><FaMapMarkerAlt /> {location || "Indore, MP, India"}</p>
               )}
-            </p>
+            </div>
 
-            <p><FaRegCalendarAlt /> Joined: Jan 2024</p>
+            <div className="info-item">
+              <p className="label">Joined</p>
+              <p className="value"><FaRegCalendarAlt /> Jan 2024</p>
+            </div>
           </div>
         </div>
 
-        {/* --- Plan Section --- */}
+        {/* ===== PLAN SECTION ===== */}
         <div className="profile-plan-section">
           <h3>Current Plan</h3>
           <div className="plan-card">
@@ -113,7 +124,7 @@ const Profile = () => {
           </div>
         </div>
 
-        {/* --- Features Section --- */}
+        {/* ===== FEATURES SECTION ===== */}
         <div className="profile-feature-section">
           <h3>Special Features</h3>
           <div className="features-grid">

@@ -15,6 +15,7 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
     "antd": "^5.26.6",
+    "axios": "^1.12.2",
     "framer-motion": "^12.23.10",
     "lucide-react": "^0.532.0",
     "react": "^19.1.0",

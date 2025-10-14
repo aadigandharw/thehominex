@@ -1,38 +1,62 @@
-// src/components/Signup/Signup.jsx
-import React, { useState } from 'react';
-import './Signup.css';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import "./Signup.css";
+import { Link, useNavigate } from "react-router-dom";
+import { registerUser } from "../../Service/Service";
+import { toast, ToastContainer } from "react-toastify"; // ✅ Toast
+import "react-toastify/dist/ReactToastify.css";
 
 const Signup = () => {
   const navigate = useNavigate();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSignup = (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
 
     if (password !== confirmPassword) {
-      alert("Passwords do not match. Please try again.");
+      toast.error("Passwords do not match. Please try again.", {
+        position: "top-center",
+        autoClose: 2500,
+        theme: "colored",
+      });
       return;
     }
 
-    const newUser = {
-      name,
-      email,
-      password,
-    };
+    setLoading(true);
 
-    // Store in localStorage
-    localStorage.setItem('hominestUser', JSON.stringify(newUser));
+    try {
+      const newUser = { name, email, password };
+      const registerRes = await registerUser(newUser);
+      console.log("✅ Registration Response:", registerRes);
 
-    alert('Signup successful! You can now login.');
-    navigate('/login');
+      toast.success("Signup successful! Please Login...", {
+        position: "top-center",
+        autoClose: 2500,
+        theme: "colored",
+      });
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1200);
+    } catch (err) {
+      console.error("Signup Error:", err);
+      const errorMsg = err.detail || err.error || "Signup failed";
+      toast.error(errorMsg, {
+        position: "top-center",
+        autoClose: 2500,
+        theme: "colored",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="signup-page">
+      <ToastContainer /> {/* ✅ Toast container */}
       <div className="signup-card">
         <h2 className="signup-title">Create Your Hominex Account 🏡</h2>
         <p className="signup-subtitle">Start designing your dream home now!</p>
@@ -66,7 +90,10 @@ const Signup = () => {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
-          <button type="submit">Sign Up</button>
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Signing up..." : "Sign Up"}
+          </button>
         </form>
 
         <p className="login-link">
