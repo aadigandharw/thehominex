@@ -18,7 +18,7 @@
   flex-direction: column;
   gap: 30px;
   /* 👇 yeh add karde */
-  margin-top: 70px; /* header ki height jitna ya usse thoda zyada */
+  /* margin-top: 70px; header ki height jitna ya usse thoda zyada */
 }
 
 /* Profile Section */

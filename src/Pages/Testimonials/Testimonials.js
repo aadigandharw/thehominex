@@ -185,7 +185,7 @@ const Testimonials = () => {
   };
 
   return (
-    <div className="testimonials-section">
+    <div className="testimonials-section" style={{ backgroundColor: "#f2f7ff" }}>
       <h2 className="testimonial-heading">What Our Users Say</h2>
 
       <button className="language-toggle-btn" onClick={toggleLanguage}>

@@ -4,453 +4,449 @@ import {
   Container,
   Typography,
   Paper,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
-  TableContainer,
-  Button,
+  Stack,
+  Chip,
+  Avatar,
+  Box,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
   TextField,
-  IconButton,
-  Stack,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-  Box,
+  Button,
   LinearProgress,
+  Autocomplete,
+  useMediaQuery,
+  IconButton,
+  Tooltip,
+  Divider,
 } from "@mui/material";
-import { Edit, Delete, Print } from "@mui/icons-material";
+import { useTheme } from "@mui/material/styles";
+import EditIcon from "@mui/icons-material/Edit";
+import { getProjects, updateProject, getWorkers } from "../../Service/Service";
+import { useNavigate } from "react-router-dom";
 
-// Dummy projects & tasks
-const projects = [
-  { id: 1, name: "Highway Construction" },
-  { id: 2, name: "Bridge Project" },
-];
-
-const initialTasks = [
-  {
-    id: 1,
-    projectId: 1,
-    task: "Earthwork",
-    assignedTo: "Ramesh",
-    startDate: "2025-09-01",
-    endDate: "2025-09-10",
-    progress: 50,
-    remarks: "Halfway done",
-    status: "In Progress",
-  },
-  {
-    id: 2,
-    projectId: 1,
-    task: "Foundation",
-    assignedTo: "Suresh",
-    startDate: "2025-09-05",
-    endDate: "2025-09-15",
-    progress: 20,
-    remarks: "Materials delayed",
-    status: "Pending",
-  },
-  {
-    id: 3,
-    projectId: 2,
-    task: "Piling",
-    assignedTo: "Anil",
-    startDate: "2025-09-01",
-    endDate: "2025-09-12",
-    progress: 100,
-    remarks: "Completed successfully",
-    status: "Completed",
-  },
-];
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 const TrackProjectProgress = () => {
-  const [selectedProject, setSelectedProject] = useState("");
-  const [tasks, setTasks] = useState(initialTasks);
-  const [filteredTasks, setFilteredTasks] = useState([]);
-  const [openDialog, setOpenDialog] = useState(false);
-  const [editTaskId, setEditTaskId] = useState(null);
-  const [form, setForm] = useState({
-    task: "",
-    assignedTo: "",
-    startDate: "",
-    endDate: "",
-    progress: 0,
-    remarks: "",
-    status: "Pending",
+  const [projects, setProjects] = useState([]);
+  const [workers, setWorkers] = useState([]);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [openWorkerDialog, setOpenWorkerDialog] = useState(false);
+  const [selectedWorker, setSelectedWorker] = useState(null);
+  const [openEditDialog, setOpenEditDialog] = useState(false);
+  const [editForm, setEditForm] = useState({
+    name: "",
+    location: "",
+    start_date: "",
+    target_date: "",
+    employees: [],
   });
 
-  // Filter tasks by project
+  const token = localStorage.getItem("hominexAccessToken");
+  const navigate = useNavigate();
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  // Fetch projects
   useEffect(() => {
-    if (selectedProject) {
-      setFilteredTasks(
-        tasks.filter((t) => t.projectId === parseInt(selectedProject))
-      );
-    } else {
-      setFilteredTasks(tasks);
-    }
-  }, [selectedProject, tasks]);
+    const fetchProjects = async () => {
+      try {
+        const data = await getProjects(token);
+        setProjects(data || []);
+      } catch (err) {
+        console.error("Failed to fetch projects:", err);
+      }
+    };
+    fetchProjects();
+  }, [token]);
 
-  // Overall project progress
-  const overallProgress = filteredTasks.length
-    ? Math.round(
-        filteredTasks.reduce((acc, t) => acc + t.progress, 0) /
-          filteredTasks.length
-      )
-    : 0;
+  // Fetch all workers
+  useEffect(() => {
+    const fetchWorkers = async () => {
+      try {
+        const data = await getWorkers(token);
+        setWorkers(data || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchWorkers();
+  }, [token]);
 
-  // Dialog handlers
-  const handleOpenDialog = (task = null) => {
-    if (task) {
-      setEditTaskId(task.id);
-      setForm(task);
-    } else {
-      setEditTaskId(null);
-      setForm({
-        task: "",
-        assignedTo: "",
-        startDate: "",
-        endDate: "",
-        progress: 0,
-        remarks: "",
-        status: "Pending",
-      });
-    }
-    setOpenDialog(true);
+  // Edit project
+  const handleOpenEditDialog = (project) => {
+    setSelectedProject(project);
+    setEditForm({ ...project });
+    setOpenEditDialog(true);
   };
 
-  const handleCloseDialog = () => {
-    setOpenDialog(false);
-    setEditTaskId(null);
+  const handleCloseEditDialog = () => {
+    setOpenEditDialog(false);
+    setSelectedProject(null);
   };
 
-  const handleChange = (e) => {
+  const handleEditChange = (e) => {
     const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
+    setEditForm({ ...editForm, [name]: value });
   };
 
-  const handleSave = () => {
-    if (!form.task || !form.assignedTo || !form.startDate || !form.endDate) {
-      alert("⚠️ Please fill all required fields!");
-      return;
-    }
+  const handleEmployeesChange = (event, value) => {
+    setEditForm({ ...editForm, employees: value });
+  };
 
-    if (editTaskId) {
-      setTasks(
-        tasks.map((t) =>
-          t.id === editTaskId
-            ? { ...form, id: editTaskId, projectId: parseInt(selectedProject) }
-            : t
-        )
+  const handleSaveEdit = async () => {
+    try {
+      const payload = {
+        ...editForm,
+        employees_ids: editForm.employees.map((w) => w.id),
+      };
+      await updateProject(selectedProject.id, payload, token);
+      setProjects(
+        projects.map((p) => (p.id === selectedProject.id ? { ...editForm } : p))
       );
-    } else {
-      setTasks([
-        ...tasks,
-        { ...form, id: Date.now(), projectId: parseInt(selectedProject) },
-      ]);
+      handleCloseEditDialog();
+      alert("Project updated successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Failed to update project");
     }
-    handleCloseDialog();
   };
 
-  const handleDelete = (id) => {
-    setTasks(tasks.filter((t) => t.id !== id));
-  };
-
-  const handlePrint = (task) => {
-    const projectName =
-      projects.find((p) => p.id === task.projectId)?.name || "-";
-    const assignedEmployees = task.assignedTo ? task.assignedTo.split(",") : [];
-    const serialNo = filteredTasks.findIndex((t) => t.id === task.id) + 1;
-
-    const printContent = `
-  <html>
-    <head>
-      <title>Task Details - ${task.task}</title>
-      <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        h2 { text-align: center; margin-bottom: 20px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #000; padding: 10px; text-align: left; }
-        th { background-color: #f2f2f2; }
-        td { background-color: #fff; }
-        .progress-bar { height: 20px; background-color: #e0e0e0; border-radius: 5px; overflow: hidden; }
-        .progress-fill { height: 100%; background-color: #4caf50; text-align: center; color: white; line-height: 20px; }
-      </style>
-    </head>
-    <body>
-      <h2>📋 Task Details</h2>
-      <table>
-        <tbody>
-          <tr><th>Serial No</th><td>${serialNo}</td></tr>
-          <tr><th>Project</th><td>${projectName}</td></tr>
-          <tr><th>Task</th><td>${task.task}</td></tr>
-          <tr><th>Assigned Employees (${assignedEmployees.length})</th>
-            <td>${assignedEmployees.join(", ") || "-"}</td>
-          </tr>
-          <tr><th>Start Date</th><td>${task.startDate}</td></tr>
-          <tr><th>End Date</th><td>${task.endDate}</td></tr>
-          <tr><th>Progress</th>
-            <td>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width:${
-                  task.progress
-                }%;"></div>
-              </div>
-              ${task.progress}%
-            </td>
-          </tr>
-          <tr><th>Status</th><td>${task.status}</td></tr>
-          <tr><th>Remarks</th><td>${task.remarks || "-"}</td></tr>
-        </tbody>
-      </table>
-    </body>
-  </html>
-  `;
-
-    const printWindow = window.open("", "_blank");
-    printWindow.document.write(printContent);
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.print();
+  const getCategoryWorkers = (project, category) => {
+    if (!project?.employees) return [];
+    return project.employees.filter(
+      (e) => (e.worker_category || "").toLowerCase() === category.toLowerCase()
+    );
   };
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 10, mb: 12 }} style={{ marginTop: 50 , marginBottom:120 }}>
-      <Typography variant="h4" gutterBottom>
+    <Container
+      maxWidth="lg"
+      sx={{
+        mt: 4,
+        mb: 8,
+        px: isMobile ? 2 : 4,
+      }}
+    >
+      <Typography
+        variant={isMobile ? "h5" : "h4"}
+        gutterBottom
+        sx={{ fontWeight: 700, textAlign: isMobile ? "center" : "left" }}
+      >
         🚧 Track Project Progress
       </Typography>
 
-      {/* Project Selection */}
-      <FormControl fullWidth sx={{ mb: 2 }}>
-        <InputLabel>Select Project</InputLabel>
-        <Select
-          value={selectedProject}
-          onChange={(e) => setSelectedProject(e.target.value)}
+      {projects.length === 0 ? (
+        <Paper
+          elevation={4}
+          sx={{
+            p: 4,
+            textAlign: "center",
+            borderRadius: 3,
+            mt: 4,
+            background: "#f9fbff",
+          }}
         >
-          <MenuItem value="">All Projects</MenuItem>
-          {projects.map((p) => (
-            <MenuItem key={p.id} value={p.id}>
-              {p.name}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-
-      {/* Overall Progress */}
-      {selectedProject && (
-        <Paper elevation={2} sx={{ p: 2, mb: 2 }}>
-          <Typography variant="subtitle1">
-            Overall Progress: {overallProgress}%
+          <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
+            ⚠️ No projects found!
           </Typography>
-          <LinearProgress
-            variant="determinate"
-            value={overallProgress}
-            sx={{ mt: 1 }}
-          />
-        </Paper>
-      )}
-
-      {/* Add Task Button */}
-      {selectedProject && (
-        <Button
-          variant="contained"
-          color="primary"
-          sx={{ mb: 2 }}
-          onClick={() => handleOpenDialog()}
-        >
-          + Add Task
-        </Button>
-      )}
-
-      {/* Task Table */}
-      <TableContainer
-        component={Paper}
-        sx={{ maxHeight: "65vh", overflow: "auto" }}
-      >
-        <Box sx={{ minWidth: 900 }}>
-          <Table
-            stickyHeader
-            size="small"
-            sx={{ "& th, & td": { textAlign: "center", whiteSpace: "nowrap" } }}
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => navigate("/contractor/project-NewProject")}
           >
-            <TableHead>
-              <TableRow>
-                <TableCell>
-                  <b>Serial No</b>
-                </TableCell>
-                <TableCell>
-                  <b>Task</b>
-                </TableCell>
-                <TableCell>
-                  <b>Assigned To</b>
-                </TableCell>
-                <TableCell>
-                  <b>No. of Employees</b>
-                </TableCell>{" "}
-                {/* New Column */}
-                <TableCell>
-                  <b>Start Date</b>
-                </TableCell>
-                <TableCell>
-                  <b>End Date</b>
-                </TableCell>
-                <TableCell>
-                  <b>Progress</b>
-                </TableCell>
-                <TableCell>
-                  <b>Status</b>
-                </TableCell>
-                <TableCell>
-                  <b>Remarks</b>
-                </TableCell>
-                <TableCell
-                  sx={{
-                    position: "sticky",
-                    right: 0,
-                    backgroundColor: "#f0f0f0", // light blue
-                    zIndex: 2, // thoda zIndex jyada rakhna header ke liye
-                    // fontWeight: "bold",
-                  }}
-                >
-                  <b>Action</b>
-                </TableCell>
-              </TableRow>
-            </TableHead>
+            + Add Project
+          </Button>
+        </Paper>
+      ) : (
+        projects.map((project, idx) => {
+          const mistriWorkers = getCategoryWorkers(project, "Mistri");
+          const labourWorkers = getCategoryWorkers(project, "Labour");
+          const overallProgress =
+            project.employees && project.employees.length
+              ? Math.round(
+                  project.employees.reduce(
+                    (acc, e) => acc + (e.progress || 0),
+                    0
+                  ) / project.employees.length
+                )
+              : 0;
 
-            <TableBody>
-              {filteredTasks.map((task, index) => (
-                <TableRow
-                  key={task.id}
-                  sx={{ backgroundColor: index % 2 === 0 ? "#fafafa" : "#fff" }}
+          return (
+            <Paper
+              key={project.id}
+              elevation={3}
+              sx={{
+                p: isMobile ? 2 : 3,
+                mb: 3,
+                borderRadius: 3,
+                background: "linear-gradient(145deg, #f5f9ff, #ffffff)",
+                boxShadow: "0 3px 10px rgba(0,0,0,0.05)",
+              }}
+            >
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems={isMobile ? "flex-start" : "center"}
+                spacing={1}
+              >
+                <Typography
+                  variant={isMobile ? "subtitle1" : "h6"}
+                  sx={{ fontWeight: 700 }}
                 >
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell>{task.task}</TableCell>
-                  <TableCell>{task.assignedTo}</TableCell>
-                  <TableCell>
-                    {task.assignedTo ? task.assignedTo.split(",").length : 0}{" "}
-                    {/* Counting employees */}
-                  </TableCell>
-                  <TableCell>{task.startDate}</TableCell>
-                  <TableCell>{task.endDate}</TableCell>
-                  <TableCell>
-                    <LinearProgress
-                      variant="determinate"
-                      value={task.progress}
-                      sx={{ height: 10, borderRadius: 5 }}
-                    />
-                    <Typography variant="caption">{task.progress}%</Typography>
-                  </TableCell>
-                  <TableCell>{task.status}</TableCell>
-                  <TableCell>{task.remarks}</TableCell>
-                  <TableCell
-                    sx={{
-                      position: "sticky",
-                      right: 0,
-                      backgroundColor: "#f0f0f0",
-                      zIndex: 1,
-                    }}
+                  {idx + 1}. {project.name}
+                </Typography>
+
+                <Tooltip title="Edit Project">
+                  <IconButton
+                    size={isMobile ? "small" : "medium"}
+                    color="primary"
+                    onClick={() => handleOpenEditDialog(project)}
                   >
-                    <Stack direction="row" spacing={1} justifyContent="center">
-                      <IconButton
-                        color="primary"
-                        size="small"
-                        onClick={() => handleOpenDialog(task)}
-                      >
-                        <Edit fontSize="small" />
-                      </IconButton>
-                      <IconButton
-                        color="error"
-                        size="small"
-                        onClick={() => handleDelete(task.id)}
-                      >
-                        <Delete fontSize="small" />
-                      </IconButton>
-                      <IconButton
-                        color="secondary"
-                        size="small"
-                        onClick={() => handlePrint(task)}
-                      >
-                        <Print fontSize="small" />
-                      </IconButton>
-                    </Stack>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Box>
-      </TableContainer>
+                    <EditIcon />
+                  </IconButton>
+                </Tooltip>
+              </Stack>
 
-      {/* Add/Edit Task Dialog */}
-      <Dialog open={openDialog} onClose={handleCloseDialog}>
-        <DialogTitle>{editTaskId ? "Edit Task" : "Add Task"}</DialogTitle>
+              <Typography
+                variant="body2"
+                sx={{
+                  mb: 1,
+                  fontSize: isMobile ? "0.9rem" : "1rem",
+                  fontWeight: 600,
+                  color: "#333",
+                }}
+              >
+                📍 {project.location}  
+                <br />
+                🗓 Start: {project.start_date} | 🎯 Target: {project.target_date}
+              </Typography>
+
+              <LinearProgress
+                variant="determinate"
+                value={overallProgress}
+                sx={{
+                  height: 10,
+                  borderRadius: 5,
+                  mb: 2,
+                  backgroundColor: "#e6e9f0",
+                }}
+              />
+
+              <Stack
+                direction={isMobile ? "column" : "row"}
+                spacing={2}
+                sx={{ mb: 2 }}
+              >
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  👷 Total Employees: {project.employees?.length || 0}
+                </Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  🛠 Mistri: {mistriWorkers.length}
+                </Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  👷 Labour: {labourWorkers.length}
+                </Typography>
+              </Stack>
+
+              <Divider sx={{ mb: 1 }} />
+
+              <Stack
+                direction="row"
+                spacing={1}
+                flexWrap="wrap"
+                sx={{ mb: 1, justifyContent: isMobile ? "center" : "flex-start" }}
+              >
+                {mistriWorkers.map((w) => (
+                  <Chip
+                    key={w.id}
+                    label={w.name}
+                    color="primary"
+                    variant="outlined"
+                    onClick={() => {
+                      setSelectedWorker(w);
+                      setOpenWorkerDialog(true);
+                    }}
+                    avatar={
+                      <Avatar
+                        src={w.photo ? `${API_BASE_URL}${w.photo}` : undefined}
+                      >
+                        {w.name ? w.name.charAt(0) : ""}
+                      </Avatar>
+                    }
+                    sx={{ mb: 1 }}
+                  />
+                ))}
+              </Stack>
+
+              <Stack
+                direction="row"
+                spacing={1}
+                flexWrap="wrap"
+                sx={{ justifyContent: isMobile ? "center" : "flex-start" }}
+              >
+                {labourWorkers.map((w) => (
+                  <Chip
+                    key={w.id}
+                    label={w.name}
+                    color="secondary"
+                    variant="outlined"
+                    onClick={() => {
+                      setSelectedWorker(w);
+                      setOpenWorkerDialog(true);
+                    }}
+                    avatar={
+                      <Avatar
+                        src={w.photo ? `${API_BASE_URL}${w.photo}` : undefined}
+                      >
+                        {w.name ? w.name.charAt(0) : ""}
+                      </Avatar>
+                    }
+                    sx={{ mb: 1 }}
+                  />
+                ))}
+              </Stack>
+            </Paper>
+          );
+        })
+      )}
+
+      {/* Worker Dialog */}
+      <Dialog
+        open={openWorkerDialog}
+        onClose={() => setOpenWorkerDialog(false)}
+        maxWidth="xs"
+        fullWidth
+      >
+        <DialogTitle sx={{ fontWeight: 700 }}>👤 Worker Details</DialogTitle>
+        <DialogContent>
+          {selectedWorker && (
+            <Stack spacing={2} alignItems="center" sx={{ mt: 1 }}>
+              <Avatar
+                src={
+                  selectedWorker.photo
+                    ? `${API_BASE_URL}${selectedWorker.photo}`
+                    : undefined
+                }
+                sx={{ width: 100, height: 100, boxShadow: 2 }}
+              >
+                {selectedWorker.name ? selectedWorker.name.charAt(0) : ""}
+              </Avatar>
+              <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                {selectedWorker.name}
+              </Typography>
+              <Typography variant="body2">
+                Category: {selectedWorker.worker_category || "-"}
+              </Typography>
+              <Typography variant="body2">
+                Phone No: {selectedWorker.phone || "-"}
+              </Typography>
+              <Typography variant="body2">
+                Address: {selectedWorker.address || "-"}
+              </Typography>
+            </Stack>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Project Dialog */}
+      <Dialog
+        open={openEditDialog}
+        onClose={handleCloseEditDialog}
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle sx={{ fontWeight: 700 }}>✏️ Edit Project</DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ mt: 1 }}>
             <TextField
-              label="Task Name"
-              name="task"
+              label="Project Name"
+              name="name"
               fullWidth
-              value={form.task}
-              onChange={handleChange}
+              value={editForm.name}
+              onChange={handleEditChange}
+              InputLabelProps={{ style: { fontWeight: 700 } }}
             />
             <TextField
-              label="Assigned To"
-              name="assignedTo"
+              label="Location"
+              name="location"
               fullWidth
-              value={form.assignedTo}
-              onChange={handleChange}
+              value={editForm.location}
+              onChange={handleEditChange}
+              InputLabelProps={{ style: { fontWeight: 700 } }}
             />
-            <TextField
-              label="Start Date"
-              name="startDate"
-              type="date"
-              fullWidth
-              InputLabelProps={{ shrink: true }}
-              value={form.startDate}
-              onChange={handleChange}
-            />
-            <TextField
-              label="End Date"
-              name="endDate"
-              type="date"
-              fullWidth
-              InputLabelProps={{ shrink: true }}
-              value={form.endDate}
-              onChange={handleChange}
-            />
-            <TextField
-              label="Progress (%)"
-              name="progress"
-              type="number"
-              fullWidth
-              value={form.progress}
-              onChange={handleChange}
-            />
-            <TextField
-              label="Status"
-              name="status"
-              fullWidth
-              value={form.status}
-              onChange={handleChange}
-            />
-            <TextField
-              label="Remarks"
-              name="remarks"
-              fullWidth
-              value={form.remarks}
-              onChange={handleChange}
+            <Stack direction={isMobile ? "column" : "row"} spacing={2}>
+              <TextField
+                label="Start Date"
+                name="start_date"
+                type="date"
+                fullWidth
+                InputLabelProps={{ shrink: true, style: { fontWeight: 700 } }}
+                value={editForm.start_date}
+                onChange={handleEditChange}
+              />
+              <TextField
+                label="Target Date"
+                name="target_date"
+                type="date"
+                fullWidth
+                InputLabelProps={{ shrink: true, style: { fontWeight: 700 } }}
+                value={editForm.target_date}
+                onChange={handleEditChange}
+              />
+            </Stack>
+
+            <Autocomplete
+              multiple
+              options={workers}
+              getOptionLabel={(option) => option.name || ""}
+              value={editForm.employees}
+              onChange={handleEmployeesChange}
+              isOptionEqualToValue={(option, value) => option.id === value.id}
+              renderOption={(props, option) => (
+                <Box
+                  component="li"
+                  {...props}
+                  sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                >
+                  <Avatar
+                    src={
+                      option.photo ? `${API_BASE_URL}${option.photo}` : undefined
+                    }
+                  />
+                  {option.name}
+                </Box>
+              )}
+              renderTags={(value, getTagProps) =>
+                value.map((option, index) => (
+                  <Chip
+                    label={option.name}
+                    {...getTagProps({ index })}
+                    key={option.id}
+                    avatar={
+                      <Avatar
+                        src={
+                          option.photo
+                            ? `${API_BASE_URL}${option.photo}`
+                            : undefined
+                        }
+                      />
+                    }
+                  />
+                ))
+              }
+              renderInput={(params) => (
+                <TextField {...params} placeholder="Select Employees" />
+              )}
             />
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCloseDialog}>Cancel</Button>
-          <Button variant="contained" color="primary" onClick={handleSave}>
-            {editTaskId ? "Update" : "Add"}
+          <Button onClick={handleCloseEditDialog}>Cancel</Button>
+          <Button variant="contained" onClick={handleSaveEdit}>
+            Save Changes
           </Button>
         </DialogActions>
       </Dialog>

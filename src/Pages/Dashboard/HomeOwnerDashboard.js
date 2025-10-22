@@ -2,12 +2,12 @@ import React, { useEffect, useContext } from "react";
 import "./HomeOwnerDashboard.css";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FaUserCircle, FaHistory, FaPhone } from "react-icons/fa";
+import { FaUserCircle, FaHistory, FaPhone, FaExchangeAlt } from "react-icons/fa";
 import { RoleContext } from "../../context/RoleContext"; // 👈 role from context
 
 const HomeOwnerDashboard = () => {
   const navigate = useNavigate();
-  const { role } = useContext(RoleContext);
+  const { role, setRole } = useContext(RoleContext);
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("hominexUser"));
@@ -23,17 +23,23 @@ const HomeOwnerDashboard = () => {
   const user = JSON.parse(localStorage.getItem("hominexUser"));
 
   const handleLogout = () => {
-    // ✅ Remove all keys stored during login
     localStorage.removeItem("hominexAccessToken");
     localStorage.removeItem("hominexRefreshToken");
     localStorage.removeItem("hominexUser");
     localStorage.removeItem("hominexLoggedIn");
-    localStorage.removeItem("userRole"); // agar tu role bhi store kar raha hai
+    localStorage.removeItem("userRole");
     localStorage.removeItem("username");
     localStorage.removeItem("hominexRoleChosen");    
 
-    // ✅ Redirect to login page
+    // setRole(null); // reset context
     navigate("/login");
+  };
+
+  const handleSwitchRole = () => {
+      alert("⚡ Upgrade to Premium to switch roles!");
+      localStorage.removeItem("userRole");
+      localStorage.removeItem("hominexRoleChosen");
+      navigate("/choose-role");
   };
 
   return (
@@ -77,6 +83,17 @@ const HomeOwnerDashboard = () => {
           <Link to="/profile" className="dashboard-btn">
             👤 View Profile
           </Link>
+
+          {/* ✅ Switch / Update Role */}
+          <button
+            className="dashboard-btn switch-role-btn"
+            onClick={handleSwitchRole}
+            title="Switch Role (Premium)"
+          >
+            <FaExchangeAlt style={{ marginRight: "6px" }} />
+            Switch Role
+          </button>
+
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>
             🚪 Logout
           </button>

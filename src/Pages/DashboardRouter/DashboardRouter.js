@@ -10,17 +10,27 @@ import ElectricianDashboard from "../Dashboard/ElectricianDashboard";
 import LabourDashboard from "../Dashboard/LabourDashboard";
 
 const DashboardRouter = () => {
-  const { role } = useContext(RoleContext);
+  const { role, setRole } = useContext(RoleContext);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!role) {
-      navigate("/choose-role"); // ✅ redirect if no role
+    // ✅ Check localStorage if role not in context
+    const storedRole = localStorage.getItem("userRole");
+    const roleChosen = localStorage.getItem("hominexRoleChosen");
+
+    if (!role && storedRole && roleChosen === "true") {
+      setRole(storedRole); // restore role into context
+    } 
+    else if (!storedRole || roleChosen !== "true") {
+      // ✅ Redirect only if user hasn't selected a role yet
+      navigate("/choose-role");
     }
-  }, [role, navigate]);
+  }, [role, setRole, navigate]);
 
-  if (!role) return null; // loading until redirect
+  // Wait until role is restored or redirect happens
+  if (!role) return null;
 
+  // ✅ Render dashboard based on role
   switch (role.toLowerCase()) {
     case "homeowner":
       return <HomeOwnerDashboard />;
@@ -35,7 +45,7 @@ const DashboardRouter = () => {
     case "labour":
       return <LabourDashboard />;
     default:
-      return <div>Role not found!</div>;
+      return <div>⚠️ Role not found!</div>;
   }
 };
 

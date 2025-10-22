@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../../Service/Service";
@@ -11,6 +11,15 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // ✅ Auto-redirect if user already logged in and role chosen
+  useEffect(() => {
+    const loggedIn = localStorage.getItem("hominexLoggedIn");
+    const roleChosen = localStorage.getItem("hominexRoleChosen");
+    if (loggedIn === "true" && roleChosen === "true") {
+      navigate("/dashboard-router");
+    }
+  }, [navigate]);
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -20,22 +29,32 @@ const Login = () => {
       const response = await loginUser({ email, password });
       const { access, refresh, user } = response;
 
-      // ✅ Store everything
+      // ✅ Store tokens and user info
       localStorage.setItem("hominexAccessToken", access);
       localStorage.setItem("hominexRefreshToken", refresh);
       localStorage.setItem("hominexUser", JSON.stringify(user));
       localStorage.setItem("hominexLoggedIn", "true");
 
-      // ✅ Show toast message instead of alert
+      // ✅ Also store role if user already has one
+      if (user.role) {
+        localStorage.setItem("userRole", user.role);
+        localStorage.setItem("hominexRoleChosen", "true");
+      }
+
+      // ✅ Toast welcome message
       toast.success(`Welcome back ${user?.name || ""}! 👋`, {
         position: "top-center",
         autoClose: 2500,
-        theme: "colored", // ✅ Hominex theme CSS se colored hoga
+        theme: "colored",
       });
 
       // Small delay for smooth transition
       setTimeout(() => {
-        navigate("/choose-role");
+        if (user.role) {
+          navigate("/dashboard-router"); // already has role → go to dashboard
+        } else {
+          navigate("/choose-role"); // no role → ask to choose
+        }
       }, 1200);
     } catch (err) {
       console.error("Login Error:", err);

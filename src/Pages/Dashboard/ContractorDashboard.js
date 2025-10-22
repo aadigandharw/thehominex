@@ -17,6 +17,7 @@ import {
   FaEnvelope,
   FaMoneyCheckAlt,
   FaUser,
+  FaExchangeAlt,
 } from "react-icons/fa";
 import { RoleContext } from "../../context/RoleContext";
 import { toast } from "react-toastify";
@@ -49,13 +50,16 @@ const ContractorDashboard = () => {
       theme: "colored", // Hominex theme
     });
 
-    // ✅ Redirect to login after a small delay
     setTimeout(() => {
       navigate("/login");
     }, 1200);
+  };
 
-    // ✅ Redirect to login page
-    // navigate("/login");
+  const handleSwitchRole = () => {
+    alert("⚡ Upgrade to Premium to switch roles!");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("hominexRoleChosen");
+    navigate("/choose-role");
   };
 
   return (
@@ -98,6 +102,17 @@ const ContractorDashboard = () => {
           <Link to="/profile" className="dashboard-btn">
             👤 View Profile
           </Link>
+
+          {/* ✅ Switch / Update Role */}
+          <button
+            className="dashboard-btn switch-role-btn"
+            onClick={handleSwitchRole}
+            title="Switch Role (Premium)"
+          >
+            <FaExchangeAlt style={{ marginRight: "6px" }} />
+            Switch Role
+          </button>
+
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>
             🚪 Logout
           </button>
@@ -147,15 +162,6 @@ const ContractorDashboard = () => {
               <p>Monitor all your ongoing projects with real-time updates.</p>
             </Link>
 
-            <Link to="/bids" className="service-card link-card">
-              <FaEnvelope className="service-icon" />
-              <h4>Manage Bids & Requests</h4>
-              <p>
-                Respond to new project requests and manage your bids
-                efficiently.
-              </p>
-            </Link>
-
             <Link
               to="/contractor/project-NewProject"
               className="service-card link-card"
@@ -164,6 +170,15 @@ const ContractorDashboard = () => {
               <h4>Add Project</h4>
               <p>
                 Create a new project, assign workers, and track tasks easily.
+              </p>
+            </Link>
+
+            <Link to="/bids" className="service-card link-card">
+              <FaEnvelope className="service-icon" />
+              <h4>Manage Bids & Requests</h4>
+              <p>
+                Respond to new project requests and manage your bids
+                efficiently.
               </p>
             </Link>
 
