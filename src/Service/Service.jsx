@@ -293,3 +293,171 @@ export const deleteAttendance = async (id, token) => {
     throw err.response?.data || { error: "Failed to delete attendance" };
   }
 };
+
+
+// ========================== This Is For Contractor Payment =======================================
+
+// ------------------- Get all payments -------------------
+export const getPayments = async (token) => {
+  try {
+    const response = await API.get(`${API_BASE_URL}/contractor/payments/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch payments" };
+  }
+};
+
+// ------------------- Get single payment by ID -------------------
+export const getPaymentById = async (id, token) => {
+  try {
+    const response = await API.get(`${API_BASE_URL}/contractor/payments/${id}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch payment record" };
+  }
+};
+
+// ------------------- Create new payment -------------------
+export const createPayment = async (data, token) => {
+  try {
+    const response = await API.post(`${API_BASE_URL}/contractor/payments/`, data, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to create payment" };
+  }
+};
+
+// ------------------- Update payment -------------------
+export const updatePayment = async (id, data, token) => {
+  try {
+    const response = await API.put(`${API_BASE_URL}/contractor/payments/${id}/`, data, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to update payment" };
+  }
+};
+
+// ------------------- Partial update payment -------------------
+export const partialUpdatePayment = async (id, data, token) => {
+  try {
+    const response = await API.patch(`${API_BASE_URL}/contractor/payments/${id}/`, data, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to update payment" };
+  }
+};
+
+// ------------------- Delete payment -------------------
+export const deletePayment = async (id, token) => {
+  try {
+    const response = await API.delete(`${API_BASE_URL}/contractor/payments/${id}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to delete payment" };
+  }
+};
+
+
+// =====================labour/Mistri Employee Id ============================
+
+// ------------------- Get all Labour/Mistri -------------------
+export const getLabours = async (token) => {
+  try {
+    const response = await API.get(`${API_BASE_URL}/labour-mistri/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch labour list" };
+  }
+};
+
+// ------------------- Get single Labour by ID -------------------
+export const getLabourById = async (id, token) => {
+  try {
+    const response = await API.get(`${API_BASE_URL}/labour-mistri/${id}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch labour record" };
+  }
+};
+
+// ------------------- Create new Labour -------------------
+export const createLabour = async (data, token) => {
+  try {
+    const response = await API.post(`${API_BASE_URL}/labour-mistri/`, data, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to create labour record" };
+  }
+};
+
+// ------------------- Update Labour -------------------
+export const updateLabour = async (id, data, token) => {
+  try {
+    const response = await API.put(`${API_BASE_URL}/labour-mistri/${id}/`, data, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to update labour record" };
+  }
+};
+
+// ------------------- Partial Update Labour -------------------
+export const partialUpdateLabour = async (id, data, token) => {
+  try {
+    const response = await API.patch(`${API_BASE_URL}/labour-mistri/${id}/`, data, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to update labour record" };
+  }
+};
+
+// ------------------- Delete Labour -------------------
+export const deleteLabour = async (id, token) => {
+  try {
+    const response = await API.delete(`${API_BASE_URL}/labour-mistri/${id}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to delete labour record" };
+  }
+};

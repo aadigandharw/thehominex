@@ -71,6 +71,13 @@ import AddNewProject from "../src/Contractor/Project/AddNewProject";
 import ScrollToTop from "./ScrollToTop";
 import ExploreLayouts from "./Pages/Home/ExploreLayout";
 
+// ContractorCalculator
+import HominexCalculator from "../src/HominexCalcutaor/HominexCalculator";
+
+// LabourMistri Import Section
+import LabourMistriAttendanceView from "../src/LabourMistri/AttendanceRecord/AttendanceListView";
+import LabourMistriPaymentView from "../src/LabourMistri/PaymentRecord/PaymentListView";
+
 // ✅ ProtectedRoute wrapper
 function ProtectedRoute({ children }) {
   const navigate = useNavigate();
@@ -98,6 +105,8 @@ function MainApp() {
     "/contractor/payment-record",
     "/contractor/project-track",
     "/contractor/project-NewProject",
+    "/employee/AttendanceList",
+    "/employee/PaymentList",
   ];
   const shouldHideHeaderFooter = hideHeaderFooterRoutes.includes(
     location.pathname
@@ -380,6 +389,18 @@ function MainApp() {
           }
         />
 
+        {/* ContractorCalculator */}
+        <Route
+          path="/contractor/hominexcalculator"
+          element={
+            <ProtectedRoute>
+              <ChilderLayout>
+                <HominexCalculator />
+              </ChilderLayout>
+            </ProtectedRoute>
+          }
+        />
+
         {/* Contractor Record */}
         <Route
           path="/contractor/attendance-record"
@@ -419,6 +440,29 @@ function MainApp() {
             <ProtectedRoute>
               <ChilderLayout>
                 <AddNewProject />
+              </ChilderLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* LabourMistri Section  */}
+        <Route
+          path="/employee/AttendanceList"
+          element={
+            <ProtectedRoute>
+              <ChilderLayout>
+                <LabourMistriAttendanceView />
+              </ChilderLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/employee/PaymentList"
+          element={
+            <ProtectedRoute>
+              <ChilderLayout>
+                <LabourMistriPaymentView />
               </ChilderLayout>
             </ProtectedRoute>
           }

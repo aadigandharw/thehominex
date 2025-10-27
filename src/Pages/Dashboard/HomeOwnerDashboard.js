@@ -61,11 +61,12 @@ const HomeOwnerDashboard = () => {
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
+          style={{marginTop:-5}}
         >
           Welcome back, {user?.name} 👨
         </motion.h1>
 
-        <p className="dashboard-subtext">
+        <p className="dashboard-subtext" style={{marginTop:-30}}>
           Manage your layouts, track activity, and explore new designs.
         </p>
 

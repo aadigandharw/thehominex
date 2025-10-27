@@ -263,7 +263,7 @@ const Attendance = () => {
       </Paper>
 
       <Paper sx={{ p: 2, mb: 2, borderRadius: 2 }}>
-        <Typography sx={{ fontWeight: 700, mb: 1 }}>
+        <Typography sx={{ fontWeight: 700, mb: 1 }} >
           Set Category Rates
         </Typography>
         <Stack direction={isMobile ? "column" : "row"} spacing={2}>

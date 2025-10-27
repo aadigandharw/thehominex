@@ -42,6 +42,15 @@ const AttendanceRecord = () => {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
 
+  // Edit states
+  const [editOpen, setEditOpen] = useState(false);
+  const [editingRecord, setEditingRecord] = useState(null);
+  const [editingIndex, setEditingIndex] = useState(null);
+  const [editAttendance, setEditAttendance] = useState("");
+  const [editOvertime, setEditOvertime] = useState(0);
+  const [editAdvance, setEditAdvance] = useState(0);
+  const [editEarning, setEditEarning] = useState(0);
+
   const token = localStorage.getItem("hominexAccessToken");
 
   useEffect(() => {
@@ -69,7 +78,7 @@ const AttendanceRecord = () => {
               absent_days: 0,
               total_overtime: 0,
               total_advance: 0,
-              total_earning: 0, // ⚡ Only actual earning
+              total_earning: 0,
               history: [],
             };
           }
@@ -82,14 +91,16 @@ const AttendanceRecord = () => {
 
           emp.total_overtime += record.overtime || 0;
           emp.total_advance += record.advance || 0;
-          emp.total_earning += record.earning || 0; // ✅ Only actual earning, no advance
+          emp.total_earning += record.earning || 0;
 
           emp.history.push({
+            id: record.id,
             date: record.date || "N/A",
             attendance_type: record.attendance_type,
             overtime: record.overtime || 0,
             advance: record.advance || 0,
-            earning: record.earning || 0, // ✅ exact backend earning
+            earning: record.earning || 0,
+            remark: record.remark || "",   // ✅ add this
           });
         });
 
@@ -123,6 +134,59 @@ const AttendanceRecord = () => {
     setEmployeeHistory([]);
   };
 
+  // Edit functions
+  const handleEdit = (record, index) => {
+    setEditingRecord(record);
+    setEditingIndex(index);
+    setEditAttendance(record.attendance_type);
+    setEditOvertime(record.overtime);
+    setEditAdvance(record.advance);
+    setEditEarning(record.earning);
+    setEditOpen(true);
+  };
+
+  const handleEditSave = async () => {
+    if (!editingRecord) return;
+    try {
+      const updated = {
+        attendance_type: editAttendance,
+        overtime: parseFloat(editOvertime),
+        advance: parseFloat(editAdvance),
+        earning: parseFloat(editEarning),
+      };
+
+      await axios.patch(
+        `${API_BASE_URL}/contractor/attendance/${editingRecord.id}/`,
+        updated,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      const updatedHistory = [...employeeHistory];
+      updatedHistory[editingIndex] = { ...editingRecord, ...updated };
+      setEmployeeHistory(updatedHistory);
+      setEditOpen(false);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleDelete = async (record, index) => {
+    if (!window.confirm("Are you sure you want to delete this record?")) return;
+    try {
+      await axios.delete(
+        `${API_BASE_URL}/contractor/attendance/${record.id}/`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      const updatedHistory = [...employeeHistory];
+      updatedHistory.splice(index, 1);
+      setEmployeeHistory(updatedHistory);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   const handlePrint = () => {
     if (!selectedEmployee) return;
     const printContent = document.getElementById(
@@ -139,6 +203,7 @@ const AttendanceRecord = () => {
             th { background-color: #f2f2f2; }
             body { font-family: Arial, sans-serif; margin: 20px; }
             h2 { text-align: center; }
+            .action-col { display: none !important; } /* 👈 Hide Action in print */
           </style>
         </head>
         <body>
@@ -175,9 +240,9 @@ const AttendanceRecord = () => {
     );
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 10, mb: 10 }}>
-      <Typography variant="h4" gutterBottom>
-        🧾 Employee Attendance Summary
+    <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
+      <Typography variant="h5" gutterBottom>
+        Employee Attendance Summary
       </Typography>
 
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 2 }}>
@@ -215,29 +280,66 @@ const AttendanceRecord = () => {
           >
             <TableHead>
               <TableRow>
-                <TableCell><b>Photo</b></TableCell>
-                <TableCell><b>Employee</b></TableCell>
-                <TableCell><b>Category</b></TableCell>
-                <TableCell><b>Total Days</b></TableCell>
-                <TableCell><b>Present</b></TableCell>
-                <TableCell><b>Half Day</b></TableCell>
-                <TableCell><b>Absent</b></TableCell>
-                <TableCell><b>Overtime (₹)</b></TableCell>
-                <TableCell><b>Advance (₹)</b></TableCell>
-                <TableCell><b>Total Earning (₹)</b></TableCell>
-                <TableCell sx={{ position: "sticky", right: 0, backgroundColor: "#f0f0f0" }}><b>Action</b></TableCell>
+                <TableCell>
+                  <b>Photo</b>
+                </TableCell>
+                <TableCell>
+                  <b>Employee</b>
+                </TableCell>
+                <TableCell>
+                  <b>Category</b>
+                </TableCell>
+                <TableCell>
+                  <b>Total Days</b>
+                </TableCell>
+                <TableCell>
+                  <b>Present</b>
+                </TableCell>
+                <TableCell>
+                  <b>Half Day</b>
+                </TableCell>
+                <TableCell>
+                  <b>Absent</b>
+                </TableCell>
+                <TableCell>
+                  <b>Overtime (₹)</b>
+                </TableCell>
+                <TableCell>
+                  <b>Advance (₹)</b>
+                </TableCell>
+                <TableCell>
+                  <b>Total Earning (₹)</b>
+                </TableCell>
+                <TableCell
+                  sx={{
+                    position: "sticky",
+                    right: 0,
+                    backgroundColor: "#f0f0f0",
+                  }}
+                >
+                  <b>Action</b>
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {displayedEmployees.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={11} align="center">No data found</TableCell>
+                  <TableCell colSpan={11} align="center">
+                    No data found
+                  </TableCell>
                 </TableRow>
               ) : (
                 displayedEmployees.map((emp, i) => (
-                  <TableRow key={emp.employee_id} sx={{ backgroundColor: i % 2 === 0 ? "#fafafa" : "#fff" }}>
+                  <TableRow
+                    key={emp.employee_id}
+                    sx={{ backgroundColor: i % 2 === 0 ? "#fafafa" : "#fff" }}
+                  >
                     <TableCell>
-                      <Avatar alt={emp.name} src={`${API_BASE_URL}${emp.photo}`} sx={{ width: 45, height: 45, mx: "auto" }} />
+                      <Avatar
+                        alt={emp.name}
+                        src={`${API_BASE_URL}${emp.photo}`}
+                        sx={{ width: 45, height: 45, mx: "auto" }}
+                      />
                     </TableCell>
                     <TableCell>{emp.name}</TableCell>
                     <TableCell>{emp.worker_category}</TableCell>
@@ -248,12 +350,30 @@ const AttendanceRecord = () => {
                     <TableCell>{emp.total_overtime}</TableCell>
                     <TableCell>₹{emp.total_advance}</TableCell>
                     <TableCell>₹{emp.total_earning}</TableCell>
-                    <TableCell sx={{ position: "sticky", right: 0, backgroundColor: "#f0f0f0" }}>
-                      <Stack direction="row" justifyContent="center" spacing={0.5}>
-                        <IconButton color="info" size="small" onClick={() => handleViewOpen(emp)}>
+                    <TableCell
+                      sx={{
+                        position: "sticky",
+                        right: 0,
+                        backgroundColor: "#f0f0f0",
+                      }}
+                    >
+                      <Stack
+                        direction="row"
+                        justifyContent="center"
+                        spacing={0.5}
+                      >
+                        <IconButton
+                          color="info"
+                          size="small"
+                          onClick={() => handleViewOpen(emp)}
+                        >
                           <Visibility fontSize="small" />
                         </IconButton>
-                        <IconButton color="secondary" size="small" onClick={() => handleHistoryOpen(emp)}>
+                        <IconButton
+                          color="secondary"
+                          size="small"
+                          onClick={() => handleHistoryOpen(emp)}
+                        >
                           <Article fontSize="small" />
                         </IconButton>
                       </Stack>
@@ -274,35 +394,71 @@ const AttendanceRecord = () => {
             <Box sx={{ mt: 1 }}>
               <Grid container spacing={2}>
                 <Grid item xs={12} textAlign="center">
-                  <Avatar alt={selectedEmployee.name} src={`${API_BASE_URL}${selectedEmployee.photo}`} sx={{ width: 80, height: 80, mx: "auto", mb: 1 }} />
+                  <Avatar
+                    alt={selectedEmployee.name}
+                    src={`${API_BASE_URL}${selectedEmployee.photo}`}
+                    sx={{ width: 80, height: 80, mx: "auto", mb: 1 }}
+                  />
                   <Typography variant="h6">{selectedEmployee.name}</Typography>
-                  <Typography color="text.secondary">{selectedEmployee.worker_category}</Typography>
+                  <Typography color="text.secondary">
+                    {selectedEmployee.worker_category}
+                  </Typography>
                 </Grid>
-                <Grid item xs={6}><Typography><b>Total Days:</b> {selectedEmployee.total_days}</Typography></Grid>
-                <Grid item xs={4}><Typography color="green"><b>Present:</b> {selectedEmployee.present_days}</Typography></Grid>
-                <Grid item xs={4}><Typography color="orange"><b>Half Day:</b> {selectedEmployee.half_days}</Typography></Grid>
-                <Grid item xs={4}><Typography color="red"><b>Absent:</b> {selectedEmployee.absent_days}</Typography></Grid>
-                <Grid item xs={6}><Typography><b>Overtime:</b> ₹{selectedEmployee.total_overtime}</Typography></Grid>
-                <Grid item xs={6}><Typography><b>Advance:</b> ₹{selectedEmployee.total_advance}</Typography></Grid>
-                <Grid item xs={12}><Typography variant="h6"><b>Total Earning:</b> ₹{selectedEmployee.total_earning}</Typography></Grid>
+                <Grid item xs={6}>
+                  <Typography>
+                    <b>Total Days:</b> {selectedEmployee.total_days}
+                  </Typography>
+                </Grid>
+                <Grid item xs={4}>
+                  <Typography color="green">
+                    <b>Present:</b> {selectedEmployee.present_days}
+                  </Typography>
+                </Grid>
+                <Grid item xs={4}>
+                  <Typography color="orange">
+                    <b>Half Day:</b> {selectedEmployee.half_days}
+                  </Typography>
+                </Grid>
+                <Grid item xs={4}>
+                  <Typography color="red">
+                    <b>Absent:</b> {selectedEmployee.absent_days}
+                  </Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography>
+                    <b>Overtime:</b> ₹{selectedEmployee.total_overtime}
+                  </Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography>
+                    <b>Advance:</b> ₹{selectedEmployee.total_advance}
+                  </Typography>
+                </Grid>
+                <Grid item xs={12}>
+                  <Typography variant="h6">
+                    <b>Total Earning:</b> ₹{selectedEmployee.total_earning}
+                  </Typography>
+                </Grid>
               </Grid>
             </Box>
           )}
         </DialogContent>
-        <DialogActions><Button onClick={handleViewClose}>Close</Button></DialogActions>
+        <DialogActions>
+          <Button onClick={handleViewClose}>Close</Button>
+        </DialogActions>
       </Dialog>
 
       {/* History Modal */}
-      <Dialog open={historyOpen} onClose={handleHistoryClose} maxWidth="md" fullWidth>
+      <Dialog
+        open={historyOpen}
+        onClose={handleHistoryClose}
+        maxWidth="md"
+        fullWidth
+      >
         <DialogTitle>👷 Employee Attendance History</DialogTitle>
         <DialogContent sx={{ maxHeight: "70vh", overflowY: "auto" }}>
           {selectedEmployee && (
             <Box id="historyPrintSection">
-              <Box sx={{ textAlign: "center", mb: 2 }}>
-                <Avatar alt={selectedEmployee.name} src={`${API_BASE_URL}${selectedEmployee.photo}`} sx={{ width: 80, height: 80, mx: "auto", mb: 1 }} />
-                <Typography variant="h6">{selectedEmployee.name}</Typography>
-                <Typography color="text.secondary">{selectedEmployee.worker_category}</Typography>
-              </Box>
               <Table size="small" sx={{ width: "100%" }}>
                 <TableHead>
                   <TableRow>
@@ -311,6 +467,8 @@ const AttendanceRecord = () => {
                     <TableCell>Overtime (₹)</TableCell>
                     <TableCell>Advance (₹)</TableCell>
                     <TableCell>Earning (₹)</TableCell>
+                    <TableCell>Remarks</TableCell>
+                    <TableCell className="action-col">Action</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -321,6 +479,30 @@ const AttendanceRecord = () => {
                       <TableCell>{h.overtime}</TableCell>
                       <TableCell>₹{h.advance}</TableCell>
                       <TableCell>₹{h.earning}</TableCell>
+                      <TableCell>{h.remark}</TableCell>
+                      <TableCell className="action-col">
+                        <Stack
+                          direction="row"
+                          spacing={0.5}
+                          justifyContent="center"
+                        >
+                          <Button
+                            size="small"
+                            variant="outlined"
+                            onClick={() => handleEdit(h, idx)}
+                          >
+                            Edit
+                          </Button>
+                          <Button
+                            size="small"
+                            variant="outlined"
+                            color="error"
+                            onClick={() => handleDelete(h, idx)}
+                          >
+                            Delete
+                          </Button>
+                        </Stack>
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -329,8 +511,66 @@ const AttendanceRecord = () => {
           )}
         </DialogContent>
         <DialogActions>
-          <Button variant="contained" onClick={handlePrint}>Print</Button>
+          <Button variant="contained" onClick={handlePrint}>
+            Print
+          </Button>
           <Button onClick={handleHistoryClose}>Close</Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Edit Modal */}
+      <Dialog
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle>Edit Attendance</DialogTitle>
+        <DialogContent>
+          <Stack spacing={2} sx={{ mt: 1 }}>
+            <FormControl fullWidth size="small">
+              <InputLabel>Attendance Type</InputLabel>
+              <Select
+                value={editAttendance}
+                onChange={(e) => setEditAttendance(e.target.value)}
+                label="Attendance Type"
+              >
+                <MenuItem value="Present">Present</MenuItem>
+                <MenuItem value="Half Day">Half Day</MenuItem>
+                <MenuItem value="Absent">Absent</MenuItem>
+              </Select>
+            </FormControl>
+            <TextField
+              label="Overtime (₹)"
+              type="number"
+              size="small"
+              value={editOvertime}
+              onChange={(e) => setEditOvertime(e.target.value)}
+              fullWidth
+            />
+            <TextField
+              label="Advance (₹)"
+              type="number"
+              size="small"
+              value={editAdvance}
+              onChange={(e) => setEditAdvance(e.target.value)}
+              fullWidth
+            />
+            <TextField
+              label="Earning (₹)"
+              type="number"
+              size="small"
+              value={editEarning}
+              onChange={(e) => setEditEarning(e.target.value)}
+              fullWidth
+            />
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button variant="contained" onClick={handleEditSave}>
+            Save
+          </Button>
+          <Button onClick={() => setEditOpen(false)}>Cancel</Button>
         </DialogActions>
       </Dialog>
     </Container>

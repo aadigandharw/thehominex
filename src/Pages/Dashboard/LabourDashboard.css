@@ -23,6 +23,11 @@
   color: #0a0f2c;
   margin-bottom: 8px;
 }
+.link-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;   /* pura card clickable hoga */
+}
 
 .service-card h4 {
   font-size: 16px;
@@ -32,4 +37,92 @@
 .service-card p {
   font-size: 14px;
   color: #555;
+}
+
+/* 🌟 Small Employee ID Mini Input Box */
+.employee-id-mini-box {
+  border: 1px solid #1e2a5c;
+  border-radius: 12px;
+  padding: 15px 20px;
+  width: 90%;
+  max-width: 520px;
+  margin: 25px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+  margin-top: -12px;
+}
+
+
+.employee-mini-input {
+  flex: 1;
+  background: #f2f7ff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+  font-size: 15px;
+}
+
+.employee-mini-btn {
+  background: #007bff;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.employee-mini-btn:hover {
+  background: #0056b3;
+}
+
+/* 📱 Responsive Styling for Employee ID Mini Box */
+@media (max-width: 768px) {
+  .employee-id-mini-box {
+    flex-direction: column;
+    width: 95%;
+    padding: 12px 15px;
+    gap: 8px;
+  }
+
+  .employee-mini-icon {
+    font-size: 20px;
+  }
+
+  .employee-mini-input {
+    width: 100%;
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+
+  .employee-mini-btn {
+    width: 100%;
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .employee-id-mini-box {
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: -12px;
+  }
+
+  .employee-mini-input {
+    font-size: 13px;
+  }
+
+  .employee-mini-btn {
+    font-size: 13px;
+    padding: 7px;
+  }
+
+  .employee-mini-icon {
+    font-size: 18px;
+  }
 }

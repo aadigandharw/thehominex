@@ -4,19 +4,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   FaUserCircle,
-  FaHistory,
   FaPhone,
   FaProjectDiagram,
-  FaClipboardCheck,
-  FaMoneyBillWave,
   FaFileInvoiceDollar,
   FaUserPlus,
   FaClipboardList,
   FaUserCheck,
   FaTasks,
-  FaEnvelope,
+  FaCalculator,
   FaMoneyCheckAlt,
-  FaUser,
   FaExchangeAlt,
 } from "react-icons/fa";
 import { RoleContext } from "../../context/RoleContext";
@@ -81,11 +77,11 @@ const ContractorDashboard = () => {
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-        >
+        style={{marginTop:-5}}>
           Welcome back, {user?.name} 👷
         </motion.h1>
-        <p className="dashboard-subtext">
-          Manage your projects, workers, and bids efficiently with Hominex.
+        <p className="dashboard-subtext" style={{marginTop:-30}}>
+          Manage your projects, workersAttendance , and AutoCalculated WorkerPayment efficiently with Hominex.
         </p>
 
         {/* Actions */}
@@ -93,12 +89,12 @@ const ContractorDashboard = () => {
           <Link to="/" className="dashboard-btn">
             🏠 Home
           </Link>
-          <Link to="/projects" className="dashboard-btn">
+          {/* <Link to="/projects" className="dashboard-btn">
             📁 My Projects
           </Link>
           <Link to="/layout" className="dashboard-btn">
             🛠 View Layouts
-          </Link>
+          </Link> */}
           <Link to="/profile" className="dashboard-btn">
             👤 View Profile
           </Link>
@@ -118,7 +114,7 @@ const ContractorDashboard = () => {
           </button>
         </div>
 
-        {/* Stats */}
+        {/* Stats
         <div className="dashboard-stats">
           <div className="stat-card">
             <FaProjectDiagram className="stat-icon" />
@@ -141,7 +137,7 @@ const ContractorDashboard = () => {
             <h4>Total Employ</h4>
             <p>₹20</p>
           </div>
-        </div>
+        </div> */}
 
         {/* Contractor Services / Features */}
         <div className="dashboard-services">
@@ -173,12 +169,15 @@ const ContractorDashboard = () => {
               </p>
             </Link>
 
-            <Link to="/bids" className="service-card link-card">
-              <FaEnvelope className="service-icon" />
-              <h4>Manage Bids & Requests</h4>
+            <Link
+              to="/contractor/hominexcalculator"
+              className="service-card link-card"
+            >
+              <FaCalculator className="service-icon" />
+              <h4>HominexCalculator</h4>
               <p>
-                Respond to new project requests and manage your bids
-                efficiently.
+                Calculate area, volume, cost, materials, labour & commissions
+                easily for your projects.
               </p>
             </Link>
 
@@ -230,7 +229,7 @@ const ContractorDashboard = () => {
           </div>
         </div>
 
-        {/* Recent Activity */}
+        {/* Recent Activity
         <div className="dashboard-activity">
           <h3>
             <FaHistory /> Recent Activity
@@ -240,7 +239,7 @@ const ContractorDashboard = () => {
             <li>🔄 Updated project schedule</li>
             <li>🆕 New client message received</li>
           </ul>
-        </div>
+        </div> */}
 
         {/* Support & Plans */}
         <div className="dashboard-extras">

@@ -162,6 +162,7 @@ const WorkerDetails = () => {
     const requiredFields = [
       "name",
       "phone",
+      "employee_id",
       "email",
       "aadhaar",
       "address",
@@ -225,8 +226,8 @@ const WorkerDetails = () => {
   };
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 8, mb: 12 }}>
-      <Typography variant="h4" gutterBottom fontWeight="bold">
+    <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
+      <Typography variant="h5" gutterBottom fontWeight="bold">
         Worker Details
       </Typography>
 
@@ -266,7 +267,13 @@ const WorkerDetails = () => {
         <Button
           variant="contained"
           onClick={() => handleOpen()}
-          sx={{ px: 3, py: 1, borderRadius: 1, textTransform: "none", flexShrink: 0 }}
+          sx={{
+            px: 3,
+            py: 1,
+            borderRadius: 1,
+            textTransform: "none",
+            flexShrink: 0,
+          }}
         >
           + Add Worker
         </Button>
@@ -275,42 +282,95 @@ const WorkerDetails = () => {
       {/* --- Table --- */}
       <TableContainer
         component={Paper}
-        sx={{ borderRadius: 3, boxShadow: 3, overflowX: "auto", maxHeight: "70vh" }}
+        sx={{
+          borderRadius: 3,
+          boxShadow: 3,
+          overflowX: "auto",
+          maxHeight: "70vh",
+        }}
       >
         <Table stickyHeader size="small">
           <TableHead>
             <TableRow>
-              <TableCell><b>Profile</b></TableCell>
-              <TableCell><b>Name</b></TableCell>
-              <TableCell><b>Mobile</b></TableCell>
-              <TableCell><b>Email</b></TableCell>
-              <TableCell><b>Aadhaar</b></TableCell>
-              <TableCell><b>Address</b></TableCell>
-              <TableCell><b>City</b></TableCell>
-              <TableCell><b>State</b></TableCell>
-              <TableCell><b>Pincode</b></TableCell>
-              <TableCell><b>Category</b></TableCell>
-              <TableCell><b>Skills</b></TableCell>
-              <TableCell><b>Experience (yrs)</b></TableCell>
-              <TableCell><b>Available</b></TableCell>
-              <TableCell><b>Joining</b></TableCell>
+              <TableCell>
+                <b>Profile</b>
+              </TableCell>
+              <TableCell>
+                <b>Name</b>
+              </TableCell>
+              <TableCell>
+                <b>Worker ID</b>
+              </TableCell>
+              <TableCell>
+                <b>Mobile</b>
+              </TableCell>
+              <TableCell>
+                <b>Email</b>
+              </TableCell>
+              <TableCell>
+                <b>Aadhaar</b>
+              </TableCell>
+              <TableCell>
+                <b>Address</b>
+              </TableCell>
+              <TableCell>
+                <b>City</b>
+              </TableCell>
+              <TableCell>
+                <b>State</b>
+              </TableCell>
+              <TableCell>
+                <b>Pincode</b>
+              </TableCell>
+              <TableCell>
+                <b>Category</b>
+              </TableCell>
+              <TableCell>
+                <b>Skills</b>
+              </TableCell>
+              <TableCell>
+                <b>Experience (yrs)</b>
+              </TableCell>
+              <TableCell>
+                <b>Available</b>
+              </TableCell>
+              <TableCell>
+                <b>Joining</b>
+              </TableCell>
               <TableCell
-                sx={{ position: "sticky", right: 0, backgroundColor: "#f0f0f0", zIndex: 2, minWidth: 120, textAlign: "center" }}
-              ><b>Action</b></TableCell>
+                sx={{
+                  position: "sticky",
+                  right: 0,
+                  backgroundColor: "#f0f0f0",
+                  zIndex: 2,
+                  minWidth: 120,
+                  textAlign: "center",
+                }}
+              >
+                <b>Action</b>
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {filteredWorkers.map((worker, index) => (
               <TableRow
                 key={worker.id}
-                sx={{ backgroundColor: index % 2 === 0 ? "#f9fbff" : "#fff", "&:hover": { backgroundColor: "#e3f2fd" } }}
+                sx={{
+                  backgroundColor: index % 2 === 0 ? "#f9fbff" : "#fff",
+                  "&:hover": { backgroundColor: "#e3f2fd" },
+                }}
               >
                 <TableCell>
                   {worker.photo ? (
                     <img
                       src={`${API_BASE_URL}${worker.photo}`}
                       alt={worker.name}
-                      style={{ width: 35, height: 35, borderRadius: "50%", cursor: "pointer" }}
+                      style={{
+                        width: 35,
+                        height: 35,
+                        borderRadius: "50%",
+                        cursor: "pointer",
+                      }}
                       onClick={() => handleViewImage(worker.photo)}
                     />
                   ) : (
@@ -318,6 +378,7 @@ const WorkerDetails = () => {
                   )}
                 </TableCell>
                 <TableCell>{worker.name}</TableCell>
+                <TableCell>{worker.employee_id}</TableCell>
                 <TableCell>{worker.phone}</TableCell>
                 <TableCell>{worker.email || "-"}</TableCell>
                 <TableCell>{worker.aadhaar || "-"}</TableCell>
@@ -328,17 +389,34 @@ const WorkerDetails = () => {
                 <TableCell>{worker.worker_category}</TableCell>
                 <TableCell>{worker.skills_description}</TableCell>
                 <TableCell>{worker.experience_years}</TableCell>
-                <TableCell>{worker.availability_status ? "Yes" : "No"}</TableCell>
+                <TableCell>
+                  {worker.availability_status ? "Yes" : "No"}
+                </TableCell>
                 <TableCell>{worker.joining}</TableCell>
-                <TableCell sx={{ position: "sticky", right: 0, backgroundColor: "#f0f0f0" }}>
-                  <Stack direction="row" spacing={0.5} justifyContent="center">
-                    <IconButton color="info" onClick={() => handleViewDetails(worker)}>
+                <TableCell
+                  sx={{
+                    position: "sticky",
+                    right: 0,
+                    backgroundColor: "#f0f0f0",
+                  }}
+                >
+                  <Stack direction="row" spacing={0.1} justifyContent="center">
+                    <IconButton
+                      color="info"
+                      onClick={() => handleViewDetails(worker)}
+                    >
                       <Visibility fontSize="small" />
                     </IconButton>
-                    <IconButton color="primary" onClick={() => handleOpen(worker)}>
+                    <IconButton
+                      color="primary"
+                      onClick={() => handleOpen(worker)}
+                    >
                       <Edit fontSize="small" />
                     </IconButton>
-                    <IconButton color="error" onClick={() => handleDelete(worker.id)}>
+                    <IconButton
+                      color="error"
+                      onClick={() => handleDelete(worker.id)}
+                    >
                       <Delete fontSize="small" />
                     </IconButton>
                     <IconButton color="success" href={`tel:${worker.phone}`}>
@@ -353,42 +431,202 @@ const WorkerDetails = () => {
       </TableContainer>
 
       {/* Add/Edit Modal */}
-      <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: 3, p: 1, boxShadow: "0px 8px 24px rgba(0,0,0,0.2)" } }}>
-        <DialogTitle sx={{ fontWeight: "bold", fontSize: "1.3rem", textAlign: "center", pb: 1, borderBottom: "2px solid #1976d2", color: "#0a0f2c" }}>
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        maxWidth="sm"
+        fullWidth
+        PaperProps={{
+          sx: {
+            borderRadius: 3,
+            p: 1,
+            boxShadow: "0px 8px 24px rgba(0,0,0,0.2)",
+          },
+        }}
+      >
+        <DialogTitle
+          sx={{
+            fontWeight: "bold",
+            fontSize: "1.3rem",
+            textAlign: "center",
+            pb: 1,
+            borderBottom: "2px solid #1976d2",
+            color: "#0a0f2c",
+          }}
+        >
           {editWorkerId ? "✏️ Edit Worker" : "➕ Add Worker"}
         </DialogTitle>
         <DialogContent dividers sx={{ mt: 2 }}>
           <Stack spacing={2}>
-            <TextField label="Name" name="name" fullWidth variant="outlined" value={form.name} onChange={handleChange} />
-            <TextField label="Mobile Number" name="phone" fullWidth variant="outlined" value={form.phone} onChange={handleChange} />
-            <TextField label="Email (optional)" name="email" fullWidth variant="outlined" value={form.email} onChange={handleChange} />
-            <TextField label="Aadhaar (optional)" name="aadhaar" fullWidth variant="outlined" value={form.aadhaar} onChange={handleChange} />
-            <TextField label="Address / Gaon" name="address" fullWidth variant="outlined" value={form.address} onChange={handleChange} />
-            <TextField label="City" name="city" fullWidth variant="outlined" value={form.city} onChange={handleChange} />
-            <TextField label="State" name="state" fullWidth variant="outlined" value={form.state} onChange={handleChange} />
-            <TextField label="Pincode" name="pincode" fullWidth variant="outlined" value={form.pincode} onChange={handleChange} />
-            <TextField select label="Worker Category" name="worker_category" fullWidth value={form.worker_category} onChange={handleChange}>
+            <TextField
+              label="Name"
+              name="name"
+              fullWidth
+              variant="outlined"
+              value={form.name}
+              onChange={handleChange}
+            />
+
+            <TextField
+              label="Employee ID"
+              value={viewWorker?.employee_id}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+
+            <TextField
+              label="Mobile Number"
+              name="phone"
+              fullWidth
+              variant="outlined"
+              value={form.phone}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Email (optional)"
+              name="email"
+              fullWidth
+              variant="outlined"
+              value={form.email}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Aadhaar (optional)"
+              name="aadhaar"
+              fullWidth
+              variant="outlined"
+              value={form.aadhaar}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Address / Gaon"
+              name="address"
+              fullWidth
+              variant="outlined"
+              value={form.address}
+              onChange={handleChange}
+            />
+            <TextField
+              label="City"
+              name="city"
+              fullWidth
+              variant="outlined"
+              value={form.city}
+              onChange={handleChange}
+            />
+            <TextField
+              label="State"
+              name="state"
+              fullWidth
+              variant="outlined"
+              value={form.state}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Pincode"
+              name="pincode"
+              fullWidth
+              variant="outlined"
+              value={form.pincode}
+              onChange={handleChange}
+            />
+            <TextField
+              select
+              label="Worker Category"
+              name="worker_category"
+              fullWidth
+              value={form.worker_category}
+              onChange={handleChange}
+            >
               <MenuItem value="Labour">Labour</MenuItem>
               <MenuItem value="Mistri">Mistri</MenuItem>
             </TextField>
-            <TextField label="Skills Description" name="skills_description" fullWidth variant="outlined" value={form.skills_description} onChange={handleChange} />
-            <TextField label="Experience (Years)" name="experience_years" type="number" fullWidth variant="outlined" value={form.experience_years} onChange={handleChange} />
-            <FormControlLabel control={<Checkbox name="availability_status" checked={form.availability_status} onChange={handleChange} />} label="Available" />
-            <TextField label="Joining Date" name="joining" type="date" fullWidth value={form.joining} onChange={handleChange} InputLabelProps={{ shrink: true }} />
+            <TextField
+              label="Skills Description"
+              name="skills_description"
+              fullWidth
+              variant="outlined"
+              value={form.skills_description}
+              onChange={handleChange}
+            />
+            <TextField
+              label="Experience (Years)"
+              name="experience_years"
+              type="number"
+              fullWidth
+              variant="outlined"
+              value={form.experience_years}
+              onChange={handleChange}
+            />
+            <FormControlLabel
+              control={
+                <Checkbox
+                  name="availability_status"
+                  checked={form.availability_status}
+                  onChange={handleChange}
+                />
+              }
+              label="Available"
+            />
+            <TextField
+              label="Joining Date"
+              name="joining"
+              type="date"
+              fullWidth
+              value={form.joining}
+              onChange={handleChange}
+              InputLabelProps={{ shrink: true }}
+            />
             <Button variant="contained" component="label">
               Upload Photo
               <input type="file" name="photo" hidden onChange={handleChange} />
             </Button>
             {previewPhoto ? (
-              <img src={previewPhoto} alt="Preview" style={{ width: 100, height: 100, borderRadius: "10px", marginTop: 10 }} />
+              <img
+                src={previewPhoto}
+                alt="Preview"
+                style={{
+                  width: 100,
+                  height: 100,
+                  borderRadius: "10px",
+                  marginTop: 10,
+                }}
+              />
             ) : form.photo ? (
-              <img src={`${API_BASE_URL}${form.photo}`} alt="Preview" style={{ width: 100, height: 100, borderRadius: "10px", marginTop: 10 }} />
+              <img
+                src={`${API_BASE_URL}${form.photo}`}
+                alt="Preview"
+                style={{
+                  width: 100,
+                  height: 100,
+                  borderRadius: "10px",
+                  marginTop: 10,
+                }}
+              />
             ) : null}
           </Stack>
         </DialogContent>
         <DialogActions sx={{ justifyContent: "flex-end", pr: 2, pb: 2 }}>
-          <Button onClick={handleClose} sx={{ textTransform: "none", borderRadius: 2, px: 3 }}>Cancel</Button>
-          <Button onClick={handleSave} variant="contained" sx={{ textTransform: "none", borderRadius: 2, px: 3, background: "linear-gradient(90deg,#1976d2,#42a5f5)", boxShadow: "0px 4px 12px rgba(25,118,210,0.4)", "&:hover": { background: "linear-gradient(90deg,#1565c0,#1e88e5)" } }}>
+          <Button
+            onClick={handleClose}
+            sx={{ textTransform: "none", borderRadius: 2, px: 3 }}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={handleSave}
+            variant="contained"
+            sx={{
+              textTransform: "none",
+              borderRadius: 2,
+              px: 3,
+              background: "linear-gradient(90deg,#1976d2,#42a5f5)",
+              boxShadow: "0px 4px 12px rgba(25,118,210,0.4)",
+              "&:hover": {
+                background: "linear-gradient(90deg,#1565c0,#1e88e5)",
+              },
+            }}
+          >
             {editWorkerId ? "Update" : "Add"}
           </Button>
         </DialogActions>
@@ -396,35 +634,127 @@ const WorkerDetails = () => {
 
       {/* View Modal */}
       <Dialog open={viewOpen} onClose={handleCloseView} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ textAlign: "center", fontWeight: "bold" }}>{viewWorker?.name} Details</DialogTitle>
+        <DialogTitle sx={{ textAlign: "center", fontWeight: "bold" }}>
+          {viewWorker?.name} Details
+        </DialogTitle>
         <DialogContent dividers>
           <Stack spacing={2}>
             {viewWorker?.photo && (
-              <img src={`${API_BASE_URL}${viewWorker.photo}`} alt="Profile" style={{ width: 100, height: 100, borderRadius: "10px", margin: "0 auto" }} />
+              <img
+                src={`${API_BASE_URL}${viewWorker.photo}`}
+                alt="Profile"
+                style={{
+                  width: 100,
+                  height: 100,
+                  borderRadius: "10px",
+                  margin: "0 auto",
+                }}
+              />
             )}
-            <TextField label="Name" value={viewWorker?.name} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Mobile" value={viewWorker?.phone} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Email" value={viewWorker?.email} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Aadhaar" value={viewWorker?.aadhaar} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Address" value={viewWorker?.address} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="City" value={viewWorker?.city} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="State" value={viewWorker?.state} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Pincode" value={viewWorker?.pincode} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Category" value={viewWorker?.worker_category} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Skills" value={viewWorker?.skills_description} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Experience (yrs)" value={viewWorker?.experience_years} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Available" value={viewWorker?.availability_status ? "Yes" : "No"} fullWidth InputProps={{ readOnly: true }} />
-            <TextField label="Joining" value={viewWorker?.joining} fullWidth InputProps={{ readOnly: true }} />
+            <TextField
+              label="Name"
+              value={viewWorker?.name}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Employee ID"
+              value={viewWorker?.employee_id}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+
+            <TextField
+              label="Mobile"
+              value={viewWorker?.phone}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Email"
+              value={viewWorker?.email}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Aadhaar"
+              value={viewWorker?.aadhaar}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Address"
+              value={viewWorker?.address}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="City"
+              value={viewWorker?.city}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="State"
+              value={viewWorker?.state}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Pincode"
+              value={viewWorker?.pincode}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Category"
+              value={viewWorker?.worker_category}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Skills"
+              value={viewWorker?.skills_description}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Experience (yrs)"
+              value={viewWorker?.experience_years}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Available"
+              value={viewWorker?.availability_status ? "Yes" : "No"}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
+            <TextField
+              label="Joining"
+              value={viewWorker?.joining}
+              fullWidth
+              InputProps={{ readOnly: true }}
+            />
           </Stack>
         </DialogContent>
         <DialogActions sx={{ justifyContent: "center" }}>
-          <Button onClick={handleCloseView} sx={{ textTransform: "none", borderRadius: 2, px: 3 }}>Close</Button>
+          <Button
+            onClick={handleCloseView}
+            sx={{ textTransform: "none", borderRadius: 2, px: 3 }}
+          >
+            Close
+          </Button>
         </DialogActions>
       </Dialog>
 
       {/* Image Dialog */}
       <Dialog open={imageDialogOpen} onClose={handleCloseImageDialog}>
-        <img src={imageUrl} alt="Worker" style={{ maxWidth: 400, maxHeight: 400, borderRadius: 10 }} />
+        <img
+          src={imageUrl}
+          alt="Worker"
+          style={{ maxWidth: 400, maxHeight: 400, borderRadius: 10 }}
+        />
       </Dialog>
     </Container>
   );

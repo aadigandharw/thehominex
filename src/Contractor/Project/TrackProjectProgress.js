@@ -219,7 +219,7 @@ const TrackProjectProgress = () => {
                   color: "#333",
                 }}
               >
-                📍 {project.location}  
+                📍 {project.location}
                 <br />
                 🗓 Start: {project.start_date} | 🎯 Target: {project.target_date}
               </Typography>
@@ -257,7 +257,10 @@ const TrackProjectProgress = () => {
                 direction="row"
                 spacing={1}
                 flexWrap="wrap"
-                sx={{ mb: 1, justifyContent: isMobile ? "center" : "flex-start" }}
+                sx={{
+                  mb: 1,
+                  justifyContent: isMobile ? "center" : "flex-start",
+                }}
               >
                 {mistriWorkers.map((w) => (
                   <Chip
@@ -413,7 +416,9 @@ const TrackProjectProgress = () => {
                 >
                   <Avatar
                     src={
-                      option.photo ? `${API_BASE_URL}${option.photo}` : undefined
+                      option.photo
+                        ? `${API_BASE_URL}${option.photo}`
+                        : undefined
                     }
                   />
                   {option.name}

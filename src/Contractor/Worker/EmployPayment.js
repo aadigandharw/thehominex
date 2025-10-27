@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Container,
   Typography,
@@ -12,6 +12,7 @@ import {
   FormControl,
   InputLabel,
   Select,
+  Stack,
   MenuItem,
   Dialog,
   DialogTitle,
@@ -19,386 +20,383 @@ import {
   DialogActions,
   Grid,
   TextField,
-  IconButton,
+  Avatar,
 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import API from "../../Service/Api";
+import { getWorkers, createPayment, getPayments } from "../../Service/Service";
 
-// Dummy data
-const projects = [
-  { id: 1, name: "Highway Construction" },
-  { id: 2, name: "Bridge Project" },
-];
-
-const employees = [
-  { id: 1, name: "Ramesh", projectId: 1, totalEarned: 20000, remaining: 5000 },
-  { id: 2, name: "Suresh", projectId: 2, totalEarned: 15000, remaining: 2000 },
-];
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 const EmployeePayment = () => {
-  const [selectedProject, setSelectedProject] = useState("");
-  const [selectedEmployee, setSelectedEmployee] = useState("");
-
+  const [workers, setWorkers] = useState([]);
+  const [attendances, setAttendances] = useState([]);
+  const [payments, setPayments] = useState([]);
+  const [searchName, setSearchName] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [openAdd, setOpenAdd] = useState(false);
   const [payRow, setPayRow] = useState(null);
-
-  const [rows, setRows] = useState([
-    { pay_amount: "", payment_to: "", pay_mode: "", upi_check_no: "" },
-  ]);
   const [remark, setRemark] = useState("");
-
-  const [totalPaid, setTotalPaid] = useState(0);
+  const [payAmount, setPayAmount] = useState("");
+  const [paymentTo, setPaymentTo] = useState("");
+  const [payMode, setPayMode] = useState("");
+  const [upiCheckNo, setUpiCheckNo] = useState("");
   const [remaining, setRemaining] = useState(0);
 
-  const filteredEmployees = employees.filter(
-    (emp) =>
-      (selectedProject ? emp.projectId === parseInt(selectedProject) : true) &&
-      (selectedEmployee ? emp.id === parseInt(selectedEmployee) : true)
-  );
+  const token = localStorage.getItem("hominexAccessToken");
 
+  // Fetch workers
+  useEffect(() => {
+    const fetchWorkers = async () => {
+      try {
+        const data = await getWorkers(token);
+        setWorkers(data);
+      } catch (err) {
+        console.error("Error fetching workers:", err);
+      }
+    };
+    fetchWorkers();
+  }, [token]);
+
+  // Fetch attendance
+  useEffect(() => {
+    const fetchAttendance = async () => {
+      try {
+        const res = await API.get(`${API_BASE_URL}/contractor/attendance/`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setAttendances(res.data);
+      } catch (err) {
+        console.error("Error fetching attendance:", err);
+      }
+    };
+    fetchAttendance();
+  }, [token]);
+
+  // Fetch payments
+  useEffect(() => {
+    const fetchPayments = async () => {
+      try {
+        const res = await getPayments(token);
+        setPayments(res);
+      } catch (err) {
+        console.error("Error fetching payments:", err);
+      }
+    };
+    fetchPayments();
+  }, [token]);
+
+  // Filter workers
+  const filteredWorkers = workers.filter((emp) => {
+    const empName = emp.name || emp.employee_details?.name;
+    const empCategory = emp.worker_category || emp.employee_details?.category;
+    const byName = searchName
+      ? empName.toLowerCase().includes(searchName.toLowerCase())
+      : true;
+    const byCategory = selectedCategory
+      ? empCategory === selectedCategory
+      : true;
+    return byName && byCategory;
+  });
+
+  // Totals
+  const getTotals = (emp) => {
+    if (!emp)
+      return { totalEarned: 0, totalAdvance: 0, totalPaid: 0, remainingAmt: 0 };
+    const empId = emp.id || emp.employee_details?.id;
+
+    const empAttendance = attendances.filter((a) => a.employee === empId);
+    const totalEarned = empAttendance.reduce(
+      (sum, rec) => sum + (rec.earning || 0),
+      0
+    );
+    const totalAdvance = empAttendance.reduce(
+      (sum, rec) => sum + (rec.advance || 0),
+      0
+    );
+
+    const empPayments = payments.filter((p) => p.employee === empId);
+    const totalPaid = empPayments.reduce(
+      (sum, rec) => sum + (rec.pay_amount || 0),
+      0
+    );
+
+    const remainingAmt = totalEarned - (totalAdvance + totalPaid);
+    return { totalEarned, totalAdvance, totalPaid, remainingAmt };
+  };
+
+  // Payment dialog
   const handlePayClick = (emp) => {
     setPayRow(emp);
-    setRows([
-      { pay_amount: "", payment_to: "", pay_mode: "", upi_check_no: "" },
-    ]);
+    const { remainingAmt } = getTotals(emp);
+    setRemaining(remainingAmt);
+    setPayAmount("");
+    setPaymentTo("");
+    setPayMode("");
+    setUpiCheckNo("");
     setRemark("");
-    setTotalPaid(0);
-    setRemaining(emp.remaining);
     setOpenAdd(true);
   };
-
   const handleCloseAdd = () => setOpenAdd(false);
 
-  const handleRowChange = (index, e) => {
-    const { name, value } = e.target;
-    const newRows = [...rows];
-    newRows[index][name] = value;
-    setRows(newRows);
-
-    const total = newRows.reduce(
-      (acc, r) => acc + Number(r.pay_amount || 0),
-      0
-    );
-    setTotalPaid(total);
-    setRemaining(payRow.remaining - total);
-  };
-
-  const handleAddRow = () =>
-    setRows([
-      ...rows,
-      { pay_amount: "", payment_to: "", pay_mode: "", upi_check_no: "" },
-    ]);
-  const handleDeleteRow = (index) => {
-    const newRows = rows.filter((_, i) => i !== index);
-    setRows(newRows);
-    const total = newRows.reduce(
-      (acc, r) => acc + Number(r.pay_amount || 0),
-      0
-    );
-    setTotalPaid(total);
-    setRemaining(payRow.remaining - total);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // Live remaining update
+  const handlePayAmountChange = (e) => {
+    const amount = parseFloat(e.target.value) || 0;
+    setPayAmount(amount);
     if (payRow) {
-      payRow.remaining = remaining >= 0 ? remaining : 0;
-      alert(
-        `${payRow.name} has been paid ₹${totalPaid}!\nRemaining: ₹${payRow.remaining}\nRemark: ${remark}`
-      );
+      const { totalEarned, totalAdvance, totalPaid } = getTotals(payRow);
+      setRemaining(totalEarned - (totalAdvance + totalPaid + amount));
     }
-    setOpenAdd(false);
+  };
+
+  // Submit payment
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!payRow) return;
+    try {
+      await createPayment(
+        {
+          employee: payRow.id,
+          pay_amount: parseFloat(payAmount),
+          payment_to: paymentTo,
+          pay_mode: payMode,
+          upi_check_no: upiCheckNo,
+          remark: remark,
+        },
+        token
+      );
+
+      toast.success("Payment Successful!");
+      const res = await getPayments(token);
+      setPayments(res);
+
+      // Reset dialog
+      const { remainingAmt } = getTotals(payRow);
+      setRemaining(remainingAmt);
+      setOpenAdd(false);
+    } catch (err) {
+      console.error("Payment failed:", err);
+      toast.error("Payment Failed!");
+    }
   };
 
   return (
-    <Container maxWidth="md" style={{ marginTop: 50, marginBottom: 120 }}>
-      <Typography variant="h4" gutterBottom>
+    <Container maxWidth="md" sx={{ mt: 3, mb: 6 }}>
+      <Typography variant="h5" gutterBottom textAlign="center">
         💰 Employee Payments
       </Typography>
 
       {/* Filters */}
-      <FormControl fullWidth style={{ marginBottom: 20 }}>
-        <InputLabel>Project</InputLabel>
-        <Select
-          value={selectedProject}
-          onChange={(e) => setSelectedProject(e.target.value)}
-        >
-          <MenuItem value="">All Projects</MenuItem>
-          {projects.map((p) => (
-            <MenuItem key={p.id} value={p.id}>
-              {p.name}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 2 }}>
+        <TextField
+          label="Search Employee"
+          variant="outlined"
+          size="small"
+          fullWidth
+          value={searchName}
+          onChange={(e) => setSearchName(e.target.value)}
+        />
+        <FormControl size="small" sx={{ minWidth: 150 }}>
+          <InputLabel>Category</InputLabel>
+          <Select
+            value={selectedCategory}
+            label="Category"
+            onChange={(e) => setSelectedCategory(e.target.value)}
+          >
+            <MenuItem value="">All</MenuItem>
+            <MenuItem value="Labour">Labour</MenuItem>
+            <MenuItem value="Mistri">Mistri</MenuItem>
+          </Select>
+        </FormControl>
+      </Stack>
 
-      <FormControl fullWidth style={{ marginBottom: 20 }}>
-        <InputLabel>Employee</InputLabel>
-        <Select
-          value={selectedEmployee}
-          onChange={(e) => setSelectedEmployee(e.target.value)}
-        >
-          <MenuItem value="">All Employees</MenuItem>
-          {employees.map((emp) => (
-            <MenuItem key={emp.id} value={emp.id}>
-              {emp.name}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-
-      {/* Payment Table */}
+      {/* Employee Table */}
       <Paper sx={{ overflowX: "auto" }}>
-        <Table stickyHeader>
+        <Table stickyHeader size="small">
           <TableHead>
             <TableRow>
-              <TableCell>Employee</TableCell>
-              <TableCell>Project</TableCell>
-              <TableCell>Total Earned</TableCell>
-              <TableCell>Remaining Amount</TableCell>
+              <TableCell>
+                <b>Profile</b>
+              </TableCell>
+              <TableCell>
+                <b>Employee</b>
+              </TableCell>
+              <TableCell>
+                <b>Category</b>
+              </TableCell>
+              <TableCell>
+                <b>Total Earned</b>
+              </TableCell>
+              <TableCell>
+                <b>Total Advance</b>
+              </TableCell>
+              <TableCell>
+                <b>Total Paid</b>
+              </TableCell>
+              <TableCell>
+                <b>Remaining</b>
+              </TableCell>
               <TableCell
                 sx={{
                   position: "sticky",
                   right: 0,
-                  backgroundColor: "#f0f0f0", // light blue
-                  zIndex: 2, // thoda zIndex jyada rakhna header ke liye
+                  background: "#f8f9fa",
+                  zIndex: 2,
                 }}
               >
-                Action
+                <b>Action</b>
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {filteredEmployees.map((emp) => (
-              <TableRow key={emp.id}>
-                <TableCell>{emp.name}</TableCell>
-                <TableCell>
-                  {projects.find((p) => p.id === emp.projectId)?.name}
-                </TableCell>
-                <TableCell>₹{emp.totalEarned}</TableCell>
-                <TableCell>₹{emp.remaining}</TableCell>
-                <TableCell 
-                 sx={{
-                      width: { xs: 80, sm: 120 }, // mobile (xs) me 80px, normal me 120px
-                      minWidth: 50,
-                      textAlign: "center",
+            {filteredWorkers.map((emp) => {
+              const { totalEarned, totalAdvance, totalPaid, remainingAmt } =
+                getTotals(emp);
+              const empName = emp.name || emp.employee_details?.name;
+              const empCategory =
+                emp.worker_category || emp.employee_details?.category;
+              const empPhoto = emp.photo || emp.employee_details?.photo;
+
+              return (
+                <TableRow key={emp.id}>
+                  <TableCell>
+                    <Avatar
+                      alt={emp.name}
+                      src={`${API_BASE_URL}${emp.photo}`}
+                      sx={{ width: 45, height: 45, mx: "auto" }}
+                    />
+                  </TableCell>
+                  <TableCell>{empName}</TableCell>
+                  <TableCell>{empCategory}</TableCell>
+                  <TableCell>₹{totalEarned}</TableCell>
+                  <TableCell>₹{totalAdvance}</TableCell>
+                  <TableCell>₹{totalPaid}</TableCell>
+                  <TableCell>
+                    <b style={{ color: remainingAmt <= 0 ? "green" : "red" }}>
+                      ₹{remainingAmt}
+                    </b>
+                  </TableCell>
+                  <TableCell
+                    sx={{
                       position: "sticky",
                       right: 0,
-                      backgroundColor: "#f0f0f0",
-                      zIndex: 2,
-                    }}>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    size="small"
-                    onClick={() => handlePayClick(emp)}
-                    
+                      background: "#f8f9fa",
+                      textAlign: "center",
+                    }}
                   >
-                    Pay
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
+                    <Button
+                      variant="contained"
+                      size="small"
+                      onClick={() => handlePayClick(emp)}
+                    >
+                      Pay
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </Paper>
 
-      <Dialog open={openAdd} maxWidth="md" fullWidth>
+      {/* Payment Dialog */}
+      <Dialog open={openAdd} maxWidth="xs" fullWidth>
         <form onSubmit={handleSubmit}>
-          {/* Stylish Title */}
           <DialogTitle
             sx={{
               background: "linear-gradient(90deg, #0a0f2c, #1e2a78)",
               color: "#fff",
               fontWeight: "bold",
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
+              textAlign: "center",
+              py: 1.5,
             }}
           >
             💳 Pay {payRow?.name}
           </DialogTitle>
-
-          {/* Dialog Content */}
-          <DialogContent
-            dividers
-            sx={{
-              maxHeight: "65vh",
-              overflowY: "auto",
-              backgroundColor: "#f9fbff",
-            }}
-          >
-            <Grid container spacing={2}>
-              {rows.map((row, idx) => (
-                <Grid item xs={12} key={idx}>
-                  <Paper
-                    elevation={3}
-                    sx={{
-                      p: 2,
-                      display: "flex",
-                      flexWrap: "wrap",
-                      gap: 2,
-                      borderRadius: 3,
-                      background: "#fff",
-                    }}
-                  >
-                    <TextField
-                      label="Pay Amount"
-                      type="number"
-                      name="pay_amount"
-                      value={row.pay_amount}
-                      onChange={(e) => handleRowChange(idx, e)}
-                      sx={{ flex: "1 1 150px" }}
-                    />
-                    <TextField
-                      label="Payment To"
-                      name="payment_to"
-                      value={row.payment_to}
-                      onChange={(e) => handleRowChange(idx, e)}
-                      sx={{ flex: "1 1 150px" }}
-                    />
-                    <TextField
-                      label="Payment Mode"
-                      name="pay_mode"
-                      value={row.pay_mode}
-                      onChange={(e) => handleRowChange(idx, e)}
-                      sx={{ flex: "1 1 150px" }}
-                    />
-                    <TextField
-                      label="UPI/Cheque No"
-                      name="upi_check_no"
-                      value={row.upi_check_no}
-                      onChange={(e) => handleRowChange(idx, e)}
-                      sx={{ flex: "1 1 150px" }}
-                    />
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteRow(idx)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Paper>
-                </Grid>
-              ))}
-
-              {/* Add Row Button */}
-              <Grid item xs={12} display="flex" justifyContent="center">
-                <Button
-                  variant="outlined"
-                  startIcon={<AddIcon />}
-                  onClick={handleAddRow}
-                >
-                  Add Payment Row
-                </Button>
-              </Grid>
-
-              {/* Summary Section */}
+          <DialogContent dividers sx={{ px: 2, pb: 2 }}>
+            <Grid container spacing={1}>
               <Grid item xs={12}>
-                <Paper
-                  elevation={2}
-                  sx={{
-                    p: 3,
-                    borderRadius: 3,
-                    background: "linear-gradient(135deg,#e3f2fd,#f2f7ff)",
-                  }}
-                >
-                  <Grid container spacing={2} alignItems="stretch">
-                    {/* Remark */}
-                    <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        label="Remark"
-                        multiline
-                        rows={3}
-                        value={remark}
-                        onChange={(e) => setRemark(e.target.value)}
-                      />
-                    </Grid>
-
-                    {/* Stats */}
-                    <Grid item xs={12} md={6}>
-                      <Grid container spacing={2}>
-                        <Grid item xs={12} sm={4}>
-                          <Paper
-                            sx={{ p: 2, textAlign: "center" }}
-                            elevation={1}
-                          >
-                            <Typography
-                              variant="subtitle2"
-                              color="text.secondary"
-                            >
-                              💰 Total Earned
-                            </Typography>
-                            <Typography variant="h6" fontWeight="bold">
-                              ₹{payRow?.totalEarned}
-                            </Typography>
-                          </Paper>
-                        </Grid>
-                        <Grid item xs={12} sm={4}>
-                          <Paper
-                            sx={{ p: 2, textAlign: "center" }}
-                            elevation={1}
-                          >
-                            <Typography
-                              variant="subtitle2"
-                              color="text.secondary"
-                            >
-                              ⏳ Remaining
-                            </Typography>
-                            <Typography
-                              variant="h6"
-                              fontWeight="bold"
-                              color={remaining < 0 ? "error" : "primary"}
-                            >
-                              ₹{remaining}
-                            </Typography>
-                          </Paper>
-                        </Grid>
-                        <Grid item xs={12} sm={4}>
-                          <Paper
-                            sx={{ p: 2, textAlign: "center" }}
-                            elevation={1}
-                          >
-                            <Typography
-                              variant="subtitle2"
-                              color="text.secondary"
-                            >
-                              💵 Total Paid
-                            </Typography>
-                            <Typography
-                              variant="h6"
-                              fontWeight="bold"
-                              color="success.main"
-                            >
-                              ₹{totalPaid}
-                            </Typography>
-                          </Paper>
-                        </Grid>
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                </Paper>
+                <Typography variant="body2">
+                  Total Earned: <b>₹{getTotals(payRow).totalEarned}</b>
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography variant="body2">
+                  Total Advance: <b>₹{getTotals(payRow).totalAdvance}</b>
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography variant="body2">
+                  Total Paid: <b>₹{getTotals(payRow).totalPaid}</b>
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  label="Pay Amount"
+                  type="number"
+                  fullWidth
+                  size="small"
+                  value={payAmount}
+                  onChange={handlePayAmountChange}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  label="Payment To"
+                  fullWidth
+                  size="small"
+                  value={paymentTo}
+                  onChange={(e) => setPaymentTo(e.target.value)}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  label="Payment Mode"
+                  fullWidth
+                  size="small"
+                  value={payMode}
+                  onChange={(e) => setPayMode(e.target.value)}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  label="UPI/Cheque No"
+                  fullWidth
+                  size="small"
+                  value={upiCheckNo}
+                  onChange={(e) => setUpiCheckNo(e.target.value)}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  label="Remark"
+                  fullWidth
+                  multiline
+                  rows={2}
+                  size="small"
+                  value={remark}
+                  onChange={(e) => setRemark(e.target.value)}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <Typography variant="body2">
+                  Remaining Amount: <b>₹{remaining}</b>
+                </Typography>
               </Grid>
             </Grid>
           </DialogContent>
-
-          {/* Actions */}
-          <DialogActions
-            sx={{
-              position: "sticky",
-              bottom: 0,
-              backgroundColor: "#fff",
-              borderTop: "1px solid #ddd",
-              py: 1.5,
-              px: 2,
-              boxShadow: "0 -2px 10px rgba(0,0,0,0.05)",
-            }}
-          >
-            <Button onClick={handleCloseAdd} color="error" variant="outlined">
-              Cancel
+          <DialogActions sx={{ justifyContent: "space-between", px: 2, py: 1 }}>
+            <Button onClick={handleCloseAdd} color="error" size="small">
+              ❌ Cancel
             </Button>
-            <Button type="submit" variant="contained" color="primary">
-              Confirm Payment
+            <Button
+              type="submit"
+              variant="contained"
+              sx={{ background: "#0a0f2c" }}
+              size="small"
+            >
+              ✅ Confirm Payment
             </Button>
           </DialogActions>
         </form>
