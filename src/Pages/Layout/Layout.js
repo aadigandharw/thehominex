@@ -1,11 +1,13 @@
-// src/pages/Layout.jsx
 import React, { useState } from "react";
 import "./Layout.css";
+import axios from "axios";
 
 const Layout = () => {
   const [language, setLanguage] = useState("en");
   const [freeLayoutsLeft, setFreeLayoutsLeft] = useState(3);
   const [generatedLayouts, setGeneratedLayouts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [imageUrl, setImageUrl] = useState(null);
 
   const messages = {
     en: {
@@ -20,19 +22,7 @@ const Layout = () => {
     },
   };
 
-  function generate(e) {
-    e.preventDefault();
-    if (freeLayoutsLeft > 0) {
-      const newLayout = `Layout #${generatedLayouts.length + 1}`;
-      setGeneratedLayouts([...generatedLayouts, newLayout]);
-      alert(messages[language].free(freeLayoutsLeft));
-      setFreeLayoutsLeft(freeLayoutsLeft - 1);
-    } else {
-      alert(messages[language].pay);
-      // Payment logic / modal can be added here later
-    }
-  }
-
+  // 🧠 Text data (English + Hindi)
   const text = {
     en: {
       heading: "🏠 Generate Your Dream Home Layout",
@@ -100,9 +90,7 @@ const Layout = () => {
     },
     hi: {
       heading: "🏠 अपने सपनों का घर बनाएं",
-      subtext:
-        "अपनी जानकारी भरें और हमारा AI आपके लिए परफेक्ट लेआउट बनाएगा।",
-      // Basic
+      subtext: "अपनी जानकारी भरें और हमारा AI आपके लिए परफेक्ट लेआउट बनाएगा।",
       area: "कुल क्षेत्रफल (वर्ग फुट):",
       bedrooms: "कमरों की संख्या:",
       bathrooms: "बाथरूम की संख्या:",
@@ -115,7 +103,6 @@ const Layout = () => {
       budget: "बजट सीमा (₹ में):",
       budgetMin: "न्यूनतम बजट:",
       budgetMax: "अधिकतम बजट:",
-      // Extra
       plotLength: "प्लॉट की लंबाई (फुट):",
       plotWidth: "प्लॉट की चौड़ाई (फुट):",
       orientation: "मुख्य दिशा (उत्तर की ओर):",
@@ -130,7 +117,6 @@ const Layout = () => {
       workRoom: "वर्क-फ्रॉम-होम कमरा:",
       material: "मैटेरियल प्राथमिकता:",
       location: "शहर (वैकल्पिक):",
-      // Misc
       generate: "लेआउट बनाएं 🚀",
       output: "यहाँ आपके जनरेट किए गए लेआउट दिखेंगे...",
       select: "शैली चुनें",
@@ -144,7 +130,11 @@ const Layout = () => {
         rental: "किराये के लिए",
         commercial: "व्यावसायिक",
       },
-      vastuOptions: ["नहीं", "हाँ, दक्षिण दिशा से बचें", "हाँ, उत्तर-पूर्व अनुसार"],
+      vastuOptions: [
+        "नहीं",
+        "हाँ, दक्षिण दिशा से बचें",
+        "हाँ, उत्तर-पूर्व अनुसार",
+      ],
       familyOptions: ["संयुक्त", "एकल"],
       orientationOptions: ["उत्तर", "पूर्व", "दक्षिण", "पश्चिम"],
       roadOptions: ["उत्तर", "पूर्व", "दक्षिण", "पश्चिम"],
@@ -161,9 +151,43 @@ const Layout = () => {
   };
 
   const lang = text[language];
-
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === "en" ? "hi" : "en"));
+  };
+
+  // ✅ Form Submit Function
+  const generate = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    if (freeLayoutsLeft <= 0) {
+      alert(messages[language].pay);
+      return;
+    }
+
+    setLoading(true);
+    setImageUrl(null);
+
+    try {
+      const res = await axios.post(
+        "http://127.0.0.1:8000/api/generate-layout/",
+        data
+      );
+      const image = res.data.image_url;
+      const newLayout = `Layout #${generatedLayouts.length + 1}`;
+
+      setGeneratedLayouts([...generatedLayouts, newLayout]);
+      setFreeLayoutsLeft(freeLayoutsLeft - 1);
+      setImageUrl(image);
+      alert(messages[language].free(freeLayoutsLeft));
+    } catch (err) {
+      console.error(err);
+      alert("Error generating layout. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -181,20 +205,30 @@ const Layout = () => {
           : "💰 All free layouts used. ₹49 per layout."}
       </p>
 
-      <form className="layout-form">
-        
-        {/* Plot Details */}
+      {/* ✅ Form */}
+      <form className="layout-form" onSubmit={generate}>
+        {/* All inputs unchanged */}
         <label>
           {lang.plotLength}
-          <input type="number" placeholder="e.g., 25" required />
+          <input
+            name="plotLength"
+            type="number"
+            placeholder="e.g., 25"
+            required
+          />
         </label>
         <label>
           {lang.plotWidth}
-          <input type="number" placeholder="e.g., 40" required />
+          <input
+            name="plotWidth"
+            type="number"
+            placeholder="e.g., 40"
+            required
+          />
         </label>
         <label>
           {lang.orientation}
-          <select required>
+          <select name="orientation" required>
             {lang.orientationOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -202,7 +236,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.roadSide}
-          <select required>
+          <select name="roadSide" required>
             {lang.roadOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -210,25 +244,28 @@ const Layout = () => {
         </label>
         <label>
           {lang.floors}
-          <input type="number" placeholder="e.g., 2" required />
+          <input name="floors" type="number" placeholder="e.g., 2" required />
         </label>
-
-        {/* Basic Fields */}
         <label>
           {lang.area}
-          <input type="number" placeholder="e.g., 1000" required />
+          <input name="area" type="number" placeholder="e.g., 1000" required />
         </label>
         <label>
           {lang.bedrooms}
-          <input type="number" placeholder="e.g., 2" required />
+          <input name="bedrooms" type="number" placeholder="e.g., 2" required />
         </label>
         <label>
           {lang.bathrooms}
-          <input type="number" placeholder="e.g., 1" required />
+          <input
+            name="bathrooms"
+            type="number"
+            placeholder="e.g., 1"
+            required
+          />
         </label>
         <label>
           {lang.style}
-          <select required>
+          <select name="style" required>
             <option value="">{lang.select}</option>
             <option value="modern">{lang.styles.modern}</option>
             <option value="traditional">{lang.styles.traditional}</option>
@@ -237,7 +274,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.vastu}
-          <select required>
+          <select name="vastu" required>
             {lang.vastuOptions.map((option, i) => (
               <option key={i}>{option}</option>
             ))}
@@ -245,7 +282,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.purpose}
-          <select required>
+          <select name="purpose" required>
             <option value="residential">{lang.purposes.residential}</option>
             <option value="rental">{lang.purposes.rental}</option>
             <option value="commercial">{lang.purposes.commercial}</option>
@@ -253,7 +290,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.family}
-          <select required>
+          <select name="family" required>
             {lang.familyOptions.map((option, i) => (
               <option key={i}>{option}</option>
             ))}
@@ -261,23 +298,21 @@ const Layout = () => {
         </label>
         <label>
           {lang.parking}
-          <select required>
+          <select name="parking" required>
             <option value="yes">Yes</option>
             <option value="no">No</option>
           </select>
         </label>
         <label>
           {lang.elderly}
-          <select required>
+          <select name="elderly" required>
             <option value="yes">Yes</option>
             <option value="no">No</option>
           </select>
         </label>
-
-        {/* Room Preferences */}
         <label>
           {lang.kitchenType}
-          <select required>
+          <select name="kitchenType" required>
             {lang.kitchenOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -285,7 +320,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.livingRoom}
-          <select required>
+          <select name="livingRoom" required>
             {lang.livingOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -293,7 +328,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.balcony}
-          <select required>
+          <select name="balcony" required>
             {lang.balconyOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -301,7 +336,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.garden}
-          <select required>
+          <select name="garden" required>
             {lang.gardenOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -309,7 +344,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.lift}
-          <select required>
+          <select name="lift" required>
             {lang.liftOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -317,7 +352,7 @@ const Layout = () => {
         </label>
         <label>
           {lang.staircase}
-          <select required>
+          <select name="staircase" required>
             {lang.staircaseOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
@@ -325,47 +360,52 @@ const Layout = () => {
         </label>
         <label>
           {lang.workRoom}
-          <select required>
+          <select name="workRoom" required>
             {lang.workRoomOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
           </select>
         </label>
-
-        {/* Material */}
         <label>
           {lang.material}
-          <select required>
+          <select name="material" required>
             {lang.materialOptions.map((opt, i) => (
               <option key={i}>{opt}</option>
             ))}
           </select>
         </label>
-
-        {/* Location */}
         <label>
           {lang.location}
-          <input type="text" placeholder="e.g., Delhi" />
+          <input name="location" type="text" placeholder="e.g., Delhi" />
         </label>
-
-        {/* Budget */}
         <fieldset>
           <legend>{lang.budget}</legend>
           <label>
             {lang.budgetMin}
-            <input type="number" placeholder="e.g., 500000" required />
+            <input
+              name="budgetMin"
+              type="number"
+              placeholder="e.g., 500000"
+              required
+            />
           </label>
           <label>
             {lang.budgetMax}
-            <input type="number" placeholder="e.g., 1500000" required />
+            <input
+              name="budgetMax"
+              type="number"
+              placeholder="e.g., 1500000"
+              required
+            />
           </label>
         </fieldset>
 
-        <button type="submit" onClick={generate}>
-          {lang.generate}
+        <button type="submit" disabled={loading}>
+          {loading ? "⏳ Generating..." : lang.generate}
         </button>
       </form>
 
+      {/* ✅ Output Section */}
       <div className="layout-output">
         <h3>{lang.output}</h3>
         <ul>
@@ -373,6 +413,14 @@ const Layout = () => {
             <li key={idx}>{layout}</li>
           ))}
         </ul>
+
+        {loading && <p>🧠 AI is designing your layout, please wait...</p>}
+        {imageUrl && (
+          <div className="generated-image">
+            <img src={imageUrl} alt="Generated Layout" />
+            <p>✅ Layout successfully generated by Hominex AI</p>
+          </div>
+        )}
       </div>
     </div>
   );

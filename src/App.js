@@ -107,6 +107,8 @@ function MainApp() {
     "/contractor/project-NewProject",
     "/employee/AttendanceList",
     "/employee/PaymentList",
+    "/homespace",
+    "/profile"
   ];
   const shouldHideHeaderFooter = hideHeaderFooterRoutes.includes(
     location.pathname
@@ -219,6 +221,16 @@ function MainApp() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/users/:userId/profile"
+          element={
+            <ChilderLayout>
+              <Profile />
+            </ChilderLayout>
+          }
+        />
+
         <Route
           path="/blog"
           element={

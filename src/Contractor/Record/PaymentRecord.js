@@ -327,7 +327,7 @@ const PaymentRecords = () => {
                 <b>Pending (₹)</b>
               </TableCell>
               <TableCell>
-                <b>Payments Made</b>
+                <b>No. Of  Payments Made</b>
               </TableCell>
               <TableCell
                 sx={{
@@ -363,7 +363,7 @@ const PaymentRecords = () => {
                     0
                   )}
                 </TableCell>
-                <TableCell>{emp.payment_count}</TableCell>
+                <TableCell>{emp.payment_count}-Times</TableCell>
                 <TableCell
                   sx={{
                     position: "sticky",

@@ -80,6 +80,17 @@
   background: #0056b3;
 }
 
+.profile-image {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0a0f2c;
+  box-shadow: 0 0 10px rgba(10, 15, 44, 0.3);
+  margin-right: 15px;
+}
+
+
 /* 📱 Responsive Styling for Employee ID Mini Box */
 @media (max-width: 768px) {
   .employee-id-mini-box {

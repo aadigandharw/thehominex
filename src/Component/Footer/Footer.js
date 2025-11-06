@@ -12,10 +12,10 @@ const Footer = () => {
           <p>Design your dream home with AI</p>
 
           {/* 🔥 Brand or App Icons Section */}
-          <div className="footer-brand-icons">
+          {/* <div className="footer-brand-icons">
             <FaApple />
             <FaGooglePlay />
-          </div>
+          </div> */}
         </div>
 
         <div className="footer-links">

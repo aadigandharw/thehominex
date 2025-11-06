@@ -21,6 +21,69 @@
   /* margin-top: 70px; header ki height jitna ya usse thoda zyada */
 }
 
+/* 🔹 Dashboard Services Section */
+.dashboard-services {
+  margin-bottom: 30px;
+}
+
+.services-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 🔹 Service Card (Premium style) */
+.service-card {
+  flex: 1;
+  min-width: 240px;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  background: #e6f0ff;
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* 🔹 Make the whole card clickable */
+.link-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* 🔹 Service Icon */
+.service-icon {
+  font-size: 2rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+/* 🔹 Title */
+.service-card h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #0a0f2c;
+}
+
+/* 🔹 Description */
+.service-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+
 /* Profile Section */
 .dashboard-profile {
   display: flex;
@@ -193,6 +256,17 @@
 .support-btn:hover {
   background-color: #1e2455;
 }
+
+.profile-image {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0a0f2c;
+  box-shadow: 0 0 10px rgba(10, 15, 44, 0.3);
+  margin-right: 15px;
+}
+
 
 /* Responsive */
 @media (max-width: 768px) {

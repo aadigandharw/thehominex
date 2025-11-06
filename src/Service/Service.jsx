@@ -461,3 +461,133 @@ export const deleteLabour = async (id, token) => {
     throw err.response?.data || { error: "Failed to delete labour record" };
   }
 };
+
+
+
+// =========Home Space Crud For Post And Comment ==============================
+// ------------------- Get all Posts -------------------
+export const getAllPosts = async (token) => {
+  try {
+    const response = await API.get(`${API_BASE_URL}/posts/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch posts" };
+  }
+};
+
+// ------------------- Get Single Post by ID -------------------
+export const getPostById = async (id, token) => {
+  try {
+    const response = await API.get(`${API_BASE_URL}/posts/${id}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch post details" };
+  }
+};
+
+// ------------------- Create New Post -------------------
+export const createPost = async (data, token) => {
+  try {
+    const response = await API.post(`${API_BASE_URL}/posts/`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data", // image upload allowed
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to create post" };
+  }
+};
+
+// ------------------- Update Post (Full) -------------------
+export const updatePost = async (id, data, token) => {
+  try {
+    const response = await API.put(`${API_BASE_URL}/posts/${id}/`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to update post" };
+  }
+};
+
+// ------------------- Partial Update Post -------------------
+export const partialUpdatePost = async (id, data, token) => {
+  try {
+    const response = await API.patch(`${API_BASE_URL}/posts/${id}/`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to partially update post" };
+  }
+};
+
+// ------------------- Delete Post -------------------
+export const deletePost = async (id, token) => {
+  try {
+    const response = await API.delete(`${API_BASE_URL}/posts/${id}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to delete post" };
+  }
+};
+
+// ------------------- Like / Unlike a Post -------------------
+export const likePost = async (id, token) => {
+  try {
+    const response = await API.patch(`${API_BASE_URL}/posts/${id}/like/`, null, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to like/unlike post" };
+  }
+};
+
+// ------------------- Get Comments for a Post -------------------
+export const getComments = async (postId, token) => {
+  try {
+    const response = await API.get(
+      `${API_BASE_URL}/posts/${postId}/comments/`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch comments" };
+  }
+};
+
+// ------------------- Create Comment for a Post -------------------
+export const createComment = async (postId, data, token) => {
+  try {
+    const response = await API.post(
+      `${API_BASE_URL}/posts/${postId}/comments/`,
+      data,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to create comment" };
+  }
+};

@@ -1,5 +1,5 @@
 /* ===================== HEADER WRAPPER ===================== */
-.header {
+.hominex-header {
   background-color: #0a0f2c;
   display: flex;
   align-items: center;
@@ -17,7 +17,7 @@
 }
 
 /* ===================== LOGO ===================== */
-.logo {
+.hominex-logo {
   color: #00d9ff;
   font-size: 1.5rem;
   font-weight: bold;
@@ -27,7 +27,7 @@
   margin-right: 90px;
 }
 
-.logo-img {
+.hominex-logo-img {
   height: 50px;
   width: auto;
   margin-right: 2px;
@@ -36,20 +36,20 @@
 }
 
 /* ===================== NAVBAR ===================== */
-.nav-links {
+.hominex-nav-links {
   display: flex;
   align-items: center;
   gap: 35px;
   transition: all 0.3s ease-in-out;
 }
 
-.nav-item {
+.hominex-nav-item {
   display: flex;
   align-items: center;
   margin-right: 15px;
 }
 
-.nav-item a {
+.hominex-nav-item a {
   color: white;
   text-decoration: none;
   font-size: 1rem;
@@ -60,19 +60,19 @@
   transition: all 0.3s ease;
 }
 
-.nav-item i {
+.hominex-nav-item i {
   margin-right: 6px;
   color: white;
   transition: color 0.3s ease;
 }
 
-.nav-item a:hover {
+.hominex-nav-item a:hover {
   color: #00d9ff;
   background-color: rgba(255,255,255,0.1);
   transform: translateX(4px);
 }
 
-.nav-item a:hover i {
+.hominex-nav-item a:hover i {
   color: #00d9ff;
 }
 
@@ -99,7 +99,7 @@
 }
 
 /* ===================== LOGIN BUTTON ===================== */
-.login-btn {
+.hominex-login-btn {
   background-color: transparent;
   color: white;
   padding: 8px 16px;
@@ -113,23 +113,23 @@
   transition: all 0.3s ease;
 }
 
-.login-btn:hover {
+.hominex-login-btn:hover {
   background-color: #00d9ff;
   color: #0a0f2c;
   transform: scale(1.05);
 }
 
-.user-icon {
+.hominex-user-icon {
   font-size: 22px;
   margin-left: 6px;
 }
 
 /* ===================== DESKTOP / MOBILE ===================== */
-.desktop-login { display: flex; align-items: center; margin-left: auto; }
-.mobile-login { display: none; width: 100%; justify-content: center; padding-top: 10px; }
+.hominex-desktop-login { display: flex; align-items: center; margin-left: auto; }
+.hominex-mobile-login { display: none; width: 100%; justify-content: center; padding-top: 10px; }
 
 /* ===================== HAMBURGER ===================== */
-.hamburger {
+.hominex-hamburger {
   display: none;
   font-size: 24px;
   color: white;
@@ -137,22 +137,22 @@
   transition: color 0.3s ease;
 }
 
-.hamburger:hover { color: #00d9ff; }
+.hominex-hamburger:hover { color: #00d9ff; }
 
-/* ===================== MOBILE + TABLET: 1024px AND BELOW ===================== */
+/* ===================== MOBILE + TABLET ===================== */
 @media (max-width: 1024px) {
-  .header {
-    height: 75px;          /* bada header */
-    padding: 10px 20px;    /* mobile/tablet friendly padding */
+  .hominex-header {
+    height: 75px;
+    padding: 10px 20px;
   }
 
-  .logo-img {
-    height: 60px;          /* bada logo */
+  .hominex-logo-img {
+    height: 60px;
   }
 
-  .nav-links {
+  .hominex-nav-links {
     position: absolute;
-    top: 75px;             /* header height ke barabar */
+    top: 75px;
     left: 0;
     width: 100%;
     flex-direction: column;
@@ -166,31 +166,31 @@
     z-index: 999;
   }
 
-  .nav-links.active {
+  .hominex-nav-links.active {
     max-height: 500px;
     padding: 15px 0;
     border-top: 1px solid rgba(255,255,255,0.1);
   }
 
-  .nav-item { width: 100%; justify-content: center; margin-right: 0; }
+  .hominex-nav-item { width: 100%; justify-content: center; margin-right: 0; }
 
-  .mobile-login { display: flex; }
-  .desktop-login { display: none; }
-  .hamburger { display: block; }
+  .hominex-mobile-login { display: flex; }
+  .hominex-desktop-login { display: none; }
+  .hominex-hamburger { display: block; }
 
-  .login-btn {
+  .hominex-login-btn {
     width: 90%;
-    padding: 10px 0;       /* button bada */
+    padding: 10px 0;
     font-size: 1rem;
   }
 }
 
-/* ===================== DESKTOP: ≥ 1025px ===================== */
+/* ===================== DESKTOP ===================== */
 @media (min-width: 1025px) {
-  .header { height: 70px; padding: 0 40px; }
-  .logo-img { height: 50px; }
+  .hominex-header { height: 70px; padding: 0 40px; }
+  .hominex-logo-img { height: 50px; }
 
-  .nav-links {
+  .hominex-nav-links {
     position: relative;
     top: auto;
     left: auto;
@@ -203,8 +203,8 @@
     padding: 0;
   }
 
-  .nav-item { width: auto; margin-right: 15px; justify-content: flex-start; }
-  .mobile-login { display: none; }
-  .desktop-login { display: flex; }
-  .hamburger { display: none; }
+  .hominex-nav-item { width: auto; margin-right: 15px; justify-content: flex-start; }
+  .hominex-mobile-login { display: none; }
+  .hominex-desktop-login { display: flex; }
+  .hominex-hamburger { display: none; }
 }

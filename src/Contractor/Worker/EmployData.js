@@ -162,7 +162,6 @@ const WorkerDetails = () => {
     const requiredFields = [
       "name",
       "phone",
-      "employee_id",
       "email",
       "aadhaar",
       "address",
@@ -467,12 +466,6 @@ const WorkerDetails = () => {
               onChange={handleChange}
             />
 
-            <TextField
-              label="Employee ID"
-              value={viewWorker?.employee_id}
-              fullWidth
-              InputProps={{ readOnly: true }}
-            />
 
             <TextField
               label="Mobile Number"

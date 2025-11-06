@@ -1,4 +1,4 @@
-import React, { useEffect, useContext } from "react";
+import React, { useEffect, useContext, useState } from "react";
 import "./ContractorDashboard.css";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -17,33 +17,52 @@ import {
 } from "react-icons/fa";
 import { RoleContext } from "../../context/RoleContext";
 import { toast } from "react-toastify";
+import axios from "axios";
+
+const BASE_URL = "http://127.0.0.1:8000";
+
 const ContractorDashboard = () => {
   const navigate = useNavigate();
   const { role } = useContext(RoleContext);
+  const [userPhoto, setUserPhoto] = useState(null);
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("hominexUser"));
     if (!user) navigate("/login");
     else if (user?.name) localStorage.setItem("username", user.name);
+    fetchUserPhoto();
   }, [navigate]);
 
+  const token = localStorage.getItem("hominexAccessToken");
   const user = JSON.parse(localStorage.getItem("hominexUser"));
 
+  // ✅ Fetch Profile Photo from backend
+  const fetchUserPhoto = async () => {
+    try {
+      const res = await axios.get(`${BASE_URL}/user/photo/`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.data?.profile_image) {
+        setUserPhoto(`${BASE_URL}${res.data.profile_image}`);
+      }
+    } catch (err) {
+      console.error("Error fetching profile photo:", err);
+    }
+  };
+
   const handleLogout = () => {
-    // ✅ Remove all keys stored during login
     localStorage.removeItem("hominexAccessToken");
     localStorage.removeItem("hominexRefreshToken");
     localStorage.removeItem("hominexUser");
     localStorage.removeItem("hominexLoggedIn");
-    localStorage.removeItem("userRole"); // agar tu role bhi store kar raha hai
+    localStorage.removeItem("userRole");
     localStorage.removeItem("username");
     localStorage.removeItem("hominexRoleChosen");
 
-    // ✅ Show toast message
     toast.info("You have logged out successfully 👋", {
       position: "top-center",
       autoClose: 2500,
-      theme: "colored", // Hominex theme
+      theme: "colored",
     });
 
     setTimeout(() => {
@@ -61,9 +80,13 @@ const ContractorDashboard = () => {
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
-        {/* Profile */}
+        {/* ===== PROFILE SECTION ===== */}
         <div className="dashboard-profile">
-          <FaUserCircle className="profile-icon" />
+          {userPhoto ? (
+            <img src={userPhoto} alt="Profile" className="profile-image" />
+          ) : (
+            <FaUserCircle className="profile-icon" />
+          )}
           <div>
             <h2>{user?.name}</h2>
             <p>{user?.email || "user@hominest.in"}</p>
@@ -71,35 +94,33 @@ const ContractorDashboard = () => {
           </div>
         </div>
 
-        {/* Welcome */}
+        {/* ===== WELCOME ===== */}
         <motion.h1
           className="dashboard-welcome"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-        style={{marginTop:-5}}>
+          style={{ marginTop: -5 }}
+        >
           Welcome back, {user?.name} 👷
         </motion.h1>
-        <p className="dashboard-subtext" style={{marginTop:-30}}>
-          Manage your projects, workersAttendance , and AutoCalculated WorkerPayment efficiently with Hominex.
+        <p className="dashboard-subtext" style={{ marginTop: -30 }}>
+          Manage your projects, workersAttendance, and AutoCalculated
+          WorkerPayment efficiently with Hominex.
         </p>
 
-        {/* Actions */}
+        {/* ===== ACTIONS ===== */}
         <div className="dashboard-actions">
           <Link to="/" className="dashboard-btn">
             🏠 Home
           </Link>
-          {/* <Link to="/projects" className="dashboard-btn">
-            📁 My Projects
-          </Link>
-          <Link to="/layout" className="dashboard-btn">
-            🛠 View Layouts
-          </Link> */}
           <Link to="/profile" className="dashboard-btn">
             👤 View Profile
           </Link>
 
-          {/* ✅ Switch / Update Role */}
+          <Link to="/homespace" className="dashboard-btn">
+            🌍 Homespace
+          </Link>
           <button
             className="dashboard-btn switch-role-btn"
             onClick={handleSwitchRole}
@@ -108,38 +129,12 @@ const ContractorDashboard = () => {
             <FaExchangeAlt style={{ marginRight: "6px" }} />
             Switch Role
           </button>
-
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>
             🚪 Logout
           </button>
         </div>
 
-        {/* Stats
-        <div className="dashboard-stats">
-          <div className="stat-card">
-            <FaProjectDiagram className="stat-icon" />
-            <h4>Active Projects</h4>
-            <p>12</p>
-          </div>
-          <div className="stat-card">
-            <FaClipboardCheck className="stat-icon" />
-            <h4>Completed Projects</h4>
-            <p>8</p>
-          </div>
-          <div className="stat-card">
-            <FaMoneyBillWave className="stat-icon" />
-            <h4>Total Earnings</h4>
-            <p>₹1,20,000</p>
-          </div>
-
-          <div className="stat-card">
-            <FaUser className="stat-icon" />
-            <h4>Total Employ</h4>
-            <p>₹20</p>
-          </div>
-        </div> */}
-
-        {/* Contractor Services / Features */}
+        {/* ===== SERVICES ===== */}
         <div className="dashboard-services">
           <h3>🛠 Hominex Contractor Services</h3>
           <div className="services-grid">
@@ -162,7 +157,7 @@ const ContractorDashboard = () => {
               to="/contractor/project-NewProject"
               className="service-card link-card"
             >
-              <FaProjectDiagram className="service-icon" /> {/* New Icon */}
+              <FaProjectDiagram className="service-icon" />
               <h4>Add Project</h4>
               <p>
                 Create a new project, assign workers, and track tasks easily.
@@ -206,8 +201,8 @@ const ContractorDashboard = () => {
               to="/contractor/employ-payment"
               className="service-card link-card"
             >
-              <FaMoneyCheckAlt className="service-icon" /> {/* Icon updated */}
-              <h4>Employee Payment</h4> {/* Text updated */}
+              <FaMoneyCheckAlt className="service-icon" />
+              <h4>Employee Payment</h4>
               <p>
                 Pay your workers project-wise and track remaining amounts
                 easily.
@@ -218,9 +213,8 @@ const ContractorDashboard = () => {
               to="/contractor/payment-record"
               className="service-card link-card"
             >
-              <FaFileInvoiceDollar className="service-icon" />{" "}
-              {/* Updated icon */}
-              <h4>Payment Records</h4> {/* Updated text */}
+              <FaFileInvoiceDollar className="service-icon" />
+              <h4>Payment Records</h4>
               <p>
                 View and manage all payment records with edit, print, and
                 tracking features.
@@ -229,19 +223,7 @@ const ContractorDashboard = () => {
           </div>
         </div>
 
-        {/* Recent Activity
-        <div className="dashboard-activity">
-          <h3>
-            <FaHistory /> Recent Activity
-          </h3>
-          <ul>
-            <li>✅ Bid placed on 2BHK Renovation</li>
-            <li>🔄 Updated project schedule</li>
-            <li>🆕 New client message received</li>
-          </ul>
-        </div> */}
-
-        {/* Support & Plans */}
+        {/* ===== SUPPORT & PLANS ===== */}
         <div className="dashboard-extras">
           <div className="plan-box">
             <h4>🔥 Current Plan: Free Tier</h4>

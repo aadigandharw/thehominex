@@ -1,4 +1,3 @@
-// src/pages/contractor/AttendanceRecord.jsx
 import React, { useState, useEffect } from "react";
 import {
   Container,
@@ -25,53 +24,93 @@ import axios from "axios";
 const API_BASE_URL = "http://127.0.0.1:8000";
 
 const AttendanceRecord = () => {
+  const [employeeId, setEmployeeId] = useState("");
   const [employeeHistory, setEmployeeHistory] = useState([]);
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
   const [viewOpen, setViewOpen] = useState(false);
-  const [selectedEmployee, setSelectedEmployee] = useState(null);
 
   const token = localStorage.getItem("hominexAccessToken");
 
+  // ✅ STEP 1: Fetch Employee ID (Labour/Mistri)
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchEmployeeId = async () => {
+      try {
+        const res = await axios.get(`${API_BASE_URL}/labour-mistri/`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.data && res.data.employee_id) {
+          setEmployeeId(res.data.employee_id);
+        } else {
+          console.warn("Employee ID not found in response");
+          setLoading(false);
+        }
+      } catch (err) {
+        console.error("Error fetching employee ID:", err);
+        setLoading(false);
+      }
+    };
+    fetchEmployeeId();
+  }, [token]);
+
+  // ✅ STEP 2: Fetch Attendance Records once employeeId is available
+  useEffect(() => {
+    if (!employeeId) return;
+
+    const fetchAttendance = async () => {
       try {
         const res = await axios.get(
-          `${API_BASE_URL}/contractor/employee-attendance/`,
+          `${API_BASE_URL}/contractor/attendance-by-employee/?employee_id=${employeeId}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        const data = res.data;
 
-        // assuming backend sends only the logged-in employee's records
-        if (data.length > 0) {
+        const data = res.data;
+        if (Array.isArray(data) && data.length > 0) {
           const emp = {
             name: data[0].employee_details?.name || "N/A",
-            worker_category: data[0].employee_details?.category || "N/A",
-            photo: data[0].employee_details?.photo || "/media/default-avatar.png",
+            category: data[0].employee_details?.category || "N/A",
+            photo:
+              data[0].employee_details?.photo || "/media/default-avatar.png",
             total_days: data.length,
-            present_days: data.filter((r) => r.attendance_type === "Present").length,
-            half_days: data.filter((r) => r.attendance_type === "Half Day").length,
-            absent_days: data.filter((r) => r.attendance_type === "Absent").length,
-            total_overtime: data.reduce((acc, r) => acc + (r.overtime || 0), 0),
-            total_advance: data.reduce((acc, r) => acc + (r.advance || 0), 0),
-            total_earning: data.reduce((acc, r) => acc + (r.earning || 0), 0),
+            present_days: data.filter((r) => r.attendance_type === "Present")
+              .length,
+            half_days: data.filter((r) => r.attendance_type === "Half Day")
+              .length,
+            absent_days: data.filter((r) => r.attendance_type === "Absent")
+              .length,
+            total_overtime: data.reduce(
+              (acc, r) => acc + (r.overtime || 0),
+              0
+            ),
+            total_advance: data.reduce(
+              (acc, r) => acc + (r.advance || 0),
+              0
+            ),
+            total_earning: data.reduce(
+              (acc, r) => acc + (r.earning || 0),
+              0
+            ),
             history: data,
           };
           setSelectedEmployee(emp);
           setEmployeeHistory(emp.history);
+        } else {
+          setSelectedEmployee(null);
         }
       } catch (err) {
-        console.error(err);
+        console.error("Error fetching attendance:", err);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchData();
-  }, [token]);
+    fetchAttendance();
+  }, [employeeId, token]);
 
   const handleViewOpen = () => setViewOpen(true);
   const handleViewClose = () => setViewOpen(false);
 
+  // ✅ Print Function
   const handlePrint = () => {
     if (!selectedEmployee) return;
     const printContent = document.getElementById("historyPrintSection").innerHTML;
@@ -100,6 +139,7 @@ const AttendanceRecord = () => {
     newWin.close();
   };
 
+  // ✅ Loading Spinner
   if (loading)
     return (
       <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "80vh" }}>
@@ -107,15 +147,17 @@ const AttendanceRecord = () => {
       </Box>
     );
 
+  // ✅ No Record Found
   if (!selectedEmployee)
     return (
       <Container maxWidth="md" sx={{ mt: 5 }}>
         <Typography variant="h6" align="center">
-          No attendance records found.
+          No attendance records found for your Employee ID.
         </Typography>
       </Container>
     );
 
+  // ✅ Final UI
   return (
     <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
       <Typography variant="h5" gutterBottom>
@@ -131,22 +173,28 @@ const AttendanceRecord = () => {
               sx={{ width: 80, height: 80, mx: "auto", mb: 1 }}
             />
             <Typography variant="h6">{selectedEmployee.name}</Typography>
-            <Typography color="text.secondary">{selectedEmployee.worker_category}</Typography>
+            <Typography color="text.secondary">
+              {selectedEmployee.category}
+            </Typography>
           </Grid>
+
           <Grid item xs={6}><b>Total Days:</b> {selectedEmployee.total_days}</Grid>
-          <Grid item xs={2} color="green"><b>Present:</b> {selectedEmployee.present_days}</Grid>
-          <Grid item xs={2} color="orange"><b>Half Day:</b> {selectedEmployee.half_days}</Grid>
-          <Grid item xs={2} color="red"><b>Absent:</b> {selectedEmployee.absent_days}</Grid>
+          <Grid item xs={2} ><b>Present:</b> {selectedEmployee.present_days}</Grid>
+          <Grid item xs={2} ><b>Half Day:</b> {selectedEmployee.half_days}</Grid>
+          <Grid item xs={2} ><b>Absent:</b> {selectedEmployee.absent_days}</Grid>
           <Grid item xs={6}><b>Overtime:</b> ₹{selectedEmployee.total_overtime}</Grid>
           <Grid item xs={6}><b>Advance:</b> ₹{selectedEmployee.total_advance}</Grid>
           <Grid item xs={12}><b>Total Earning:</b> ₹{selectedEmployee.total_earning}</Grid>
         </Grid>
+
         <Box textAlign="center" mt={2}>
-          <Button variant="contained" onClick={handleViewOpen}>View History</Button>
+          <Button variant="contained" onClick={handleViewOpen}>
+            View History
+          </Button>
         </Box>
       </Paper>
 
-      {/* History Modal */}
+      {/* ✅ History Modal */}
       <Dialog open={viewOpen} onClose={handleViewClose} maxWidth="md" fullWidth>
         <DialogTitle>👷 My Attendance History</DialogTitle>
         <DialogContent sx={{ maxHeight: "70vh", overflowY: "auto" }}>
@@ -178,7 +226,9 @@ const AttendanceRecord = () => {
           </Box>
         </DialogContent>
         <DialogActions>
-          <Button variant="contained" onClick={handlePrint}>Print</Button>
+          <Button variant="contained" onClick={handlePrint}>
+            Print
+          </Button>
           <Button onClick={handleViewClose}>Close</Button>
         </DialogActions>
       </Dialog>

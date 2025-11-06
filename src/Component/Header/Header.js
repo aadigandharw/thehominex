@@ -26,47 +26,46 @@ const Header = () => {
     }
   };
 
-  // Function to close hamburger menu (passed to MoreDropdown)
   const closeAllMenus = () => {
     setMenuOpen(false);
   };
 
   return (
-    <header className="header">
+    <header className="hominex-header">
       {/* Logo */}
-      <div className="logo" onClick={handleDashboardRedirect}>
-        <img src="/HeaderLogo.png" alt="Hominest Logo" className="logo-img" />
-        <span className="logo-text" style={{ marginLeft: -10 }}>Hominex</span>
+      <div className="hominex-logo" onClick={handleDashboardRedirect}>
+        <img src="/HeaderLogo.png" alt="Hominex Logo" className="hominex-logo-img" />
+        <span className="hominex-logo-text" style={{ marginLeft: -10 }}>Hominex</span>
       </div>
 
       {/* Hamburger for mobile */}
-      <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+      <div className="hominex-hamburger" onClick={() => setMenuOpen(!menuOpen)}>
         <i className={menuOpen ? "fas fa-times" : "fas fa-bars"}></i>
       </div>
 
       {/* Navbar Links */}
-      <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <div className="nav-item">
+      <div className={`hominex-nav-links ${menuOpen ? "active" : ""}`}>
+        <div className="hominex-nav-item">
           <Link to="/" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-home"></i> Home
           </Link>
         </div>
-        <div className="nav-item">
+        <div className="hominex-nav-item">
           <Link to="/about" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-info-circle"></i> About
           </Link>
         </div>
-        <div className="nav-item">
+        <div className="hominex-nav-item">
           <Link to="/layout" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-ruler-combined"></i> LayoutGenerator
           </Link>
         </div>
-        <div className="nav-item">
+        <div className="hominex-nav-item">
           <Link to="/homespace" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-users"></i> Homespace
           </Link>
         </div>
-        <div className="nav-item">
+        <div className="hominex-nav-item">
           <Link to="/founder" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-user-tie"></i> Founder
           </Link>
@@ -76,27 +75,27 @@ const Header = () => {
         <MoreDropdown onItemClick={closeAllMenus} />
 
         {/* Mobile Login / Dashboard */}
-        <div className="mobile-login">
+        <div className="hominex-mobile-login">
           <button
             onClick={() => {
               if (isLoggedIn) handleDashboardRedirect();
               else navigate("/login");
               setMenuOpen(false);
             }}
-            className="login-btn"
+            className="hominex-login-btn"
           >
-            {isLoggedIn ? <UserOutlined className="user-icon" /> : "Login"}
+            {isLoggedIn ? <UserOutlined className="hominex-user-icon" /> : "Login"}
           </button>
         </div>
       </div>
 
       {/* Desktop Login / Dashboard */}
-      <div className="desktop-login">
+      <div className="hominex-desktop-login">
         <button
           onClick={isLoggedIn ? handleDashboardRedirect : () => navigate("/login")}
-          className="login-btn"
+          className="hominex-login-btn"
         >
-          {isLoggedIn ? <UserOutlined className="user-icon" /> : "Login"}
+          {isLoggedIn ? <UserOutlined className="hominex-user-icon" /> : "Login"}
         </button>
       </div>
     </header>
