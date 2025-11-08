@@ -165,7 +165,7 @@ const ContractorDashboard = () => {
             </Link>
 
             <Link
-              to="/contractor/hominexcalculator"
+              to="/hominexcalculator"
               className="service-card link-card"
             >
               <FaCalculator className="service-icon" />

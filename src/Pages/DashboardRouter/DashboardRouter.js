@@ -8,6 +8,7 @@ import ShopkeeperDashboard from "../Dashboard/ShopkeeperDashboard";
 import PainterDashboard from "../Dashboard/PainterDashboard";
 import ElectricianDashboard from "../Dashboard/ElectricianDashboard";
 import LabourDashboard from "../Dashboard/LabourDashboard";
+import DreamerDashboard from "../Dashboard/DreamerDashboard";
 
 const DashboardRouter = () => {
   const { role, setRole } = useContext(RoleContext);
@@ -44,6 +45,8 @@ const DashboardRouter = () => {
       return <ElectricianDashboard />;
     case "labour":
       return <LabourDashboard />;
+    case "dreamer":
+      return <DreamerDashboard/>
     default:
       return <div>⚠️ Role not found!</div>;
   }

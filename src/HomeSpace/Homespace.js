@@ -30,12 +30,18 @@ export default function Homespace() {
   const [posts, setPosts] = useState([]);
   const [allPosts, setAllPosts] = useState([]); // ✅ for filtering
   const [loading, setLoading] = useState(false);
-  const [comments, setComments] = useState([]);
-  const [newComment, setNewComment] = useState("");
-  const [showCommentModal, setShowCommentModal] = useState(false);
+
   const [selectedPost, setSelectedPost] = useState(null);
   const [showShareModal, setShowShareModal] = useState(false);
   const [sharePost, setSharePost] = useState(null);
+
+  // ===== Comment Modal States =====
+  const [commentModal, setCommentModal] = useState(null);
+  const [modalComments, setModalComments] = useState([]);
+  const [modalNewComment, setModalNewComment] = useState("");
+  const [comments, setComments] = useState([]);
+  const [newComment, setNewComment] = useState("");
+  const [showCommentModal, setShowCommentModal] = useState(false);
 
   const filters = [
     "All",
@@ -123,18 +129,6 @@ export default function Homespace() {
     }
   };
 
-  // ✅ Open comments modal
-  const openComments = async (post) => {
-    setSelectedPost(post);
-    setShowCommentModal(true);
-    try {
-      const res = await authAxios.get(`/posts/${post.id}/comments/`);
-      setComments(res.data);
-    } catch (err) {
-      console.error("Error fetching comments:", err);
-    }
-  };
-
   // ✅ Submit new comment
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
@@ -145,6 +139,32 @@ export default function Homespace() {
       });
       setComments((prev) => [...prev, res.data]);
       setNewComment("");
+    } catch (err) {
+      console.error("Error adding comment:", err);
+    }
+  };
+
+  // ✅ Open comment modal
+  const handleOpenCommentModal = async (post) => {
+    setCommentModal(post);
+    try {
+      const res = await authAxios.get(`/posts/${post.id}/comments/`);
+      setModalComments(res.data);
+    } catch (err) {
+      console.error("Error fetching comments:", err);
+    }
+  };
+
+  // ✅ Add comment inside modal
+  const handleAddModalComment = async (e) => {
+    e.preventDefault();
+    if (!modalNewComment.trim() || !commentModal) return;
+    try {
+      const res = await authAxios.post(`/posts/${commentModal.id}/comments/`, {
+        text: modalNewComment,
+      });
+      setModalComments((prev) => [...prev, res.data]);
+      setModalNewComment("");
     } catch (err) {
       console.error("Error adding comment:", err);
     }
@@ -315,7 +335,7 @@ export default function Homespace() {
 
               <div
                 className="hs-meta-item"
-                onClick={() => openComments(post)}
+                onClick={() => handleOpenCommentModal(post)}
                 style={{ cursor: "pointer" }}
               >
                 <FaComments size={25} /> {post.comments_count || 0}
@@ -493,12 +513,73 @@ export default function Homespace() {
 
             <div className="search-results">
               {searchQuery ? (
-                <p className="search-hint">
-                  Showing results for <strong>“{searchQuery}”</strong>
-                </p>
+                <>
+                  <p className="search-hint">
+                    Showing results for <strong>“{searchQuery}”</strong>
+                  </p>
+
+                  {/* ✅ Filtered results */}
+                  <div className="search-result-list">
+                    {allPosts
+                      .filter((p) => {
+                        const q = searchQuery.toLowerCase();
+                        return (
+                          (p.text && p.text.toLowerCase().includes(q)) ||
+                          (p.user_name &&
+                            p.user_name.toLowerCase().includes(q)) ||
+                          (p.user_role && p.user_role.toLowerCase().includes(q))
+                        );
+                      })
+                      .slice(0, 10) // Optional: show top 10
+                      .map((post) => (
+                        <div
+                          key={post.id}
+                          className="search-result-item"
+                          onClick={() => {
+                            setShowSearch(false);
+                            navigate(`/users/${post.user_id}/profile`);
+                          }}
+                        >
+                          <img
+                            src={
+                              post.image ||
+                              post.user_image ||
+                              "/images/default-avatar.png"
+                            }
+                            alt="post"
+                            className="search-result-img"
+                          />
+                          <div className="search-result-info">
+                            <h4>{post.user_name}</h4>
+                            <p className="small-muted">
+                              {post.user_role || "User"}
+                            </p>
+                            <p className="truncate">
+                              {post.text.length > 60
+                                ? post.text.slice(0, 60) + "..."
+                                : post.text}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+
+                    {allPosts.filter((p) => {
+                      const q = searchQuery.toLowerCase();
+                      return (
+                        (p.text && p.text.toLowerCase().includes(q)) ||
+                        (p.user_name &&
+                          p.user_name.toLowerCase().includes(q)) ||
+                        (p.user_role && p.user_role.toLowerCase().includes(q))
+                      );
+                    }).length === 0 && (
+                      <p className="no-results">No matching posts found 😕</p>
+                    )}
+                  </div>
+                </>
               ) : (
                 <p className="search-hint">Start typing to search...</p>
               )}
+
               <div className="suggestions">
                 <p>
                   🏡 Popular: “Modern Layouts”, “Affordable Homes”,
@@ -634,6 +715,77 @@ export default function Homespace() {
                 Download with Hominex Watermark
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== COMMENT MODAL ===== */}
+      {commentModal && (
+        <div
+          className="comment-modal-overlay"
+          onClick={() => setCommentModal(null)}
+        >
+          <div className="comment-box" onClick={(e) => e.stopPropagation()}>
+            <div className="comment-header">
+              <div className="comment-profile">
+                <img
+                  src={commentModal.user_image || "/images/default-avatar.png"}
+                  alt="avatar"
+                  className="comment-avatar"
+                />
+                <div>
+                  <h4>{commentModal.user_name || "User"}</h4>
+                  <p className="small-muted" style={{ marginTop: -20 }}>
+                    {commentModal.user_role || "User"}
+                  </p>
+                </div>
+              </div>
+              <button
+                className="close-btn"
+                onClick={() => setCommentModal(null)}
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            <div className="comment-body">
+              {modalComments.length === 0 ? (
+                <p className="no-comments">No comments yet. Be first!</p>
+              ) : (
+                modalComments.map((c) => (
+                  <div key={c.id} className="comment-item">
+                    <img
+                      src={
+                        c.user_image
+                          ? `${API_BASE}${c.user_image}`
+                          : "/images/default-avatar.png"
+                      }
+                      alt="avatar"
+                      className="comment-avatar-small"
+                    />
+                    <div className="comment-content">
+                      <strong>{c.user_name}</strong>
+                      <p>{c.text}</p>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <form
+              onSubmit={handleAddModalComment}
+              className="comment-input-wrap"
+            >
+              <input
+                type="text"
+                placeholder="Write a comment..."
+                value={modalNewComment}
+                onChange={(e) => setModalNewComment(e.target.value)}
+              />
+              <button type="submit" className="send-btn">
+                <FaPaperPlane />
+              </button>
+            </form>
           </div>
         </div>
       )}

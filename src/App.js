@@ -78,6 +78,10 @@ import HominexCalculator from "../src/HominexCalcutaor/HominexCalculator";
 import LabourMistriAttendanceView from "../src/LabourMistri/AttendanceRecord/AttendanceListView";
 import LabourMistriPaymentView from "../src/LabourMistri/PaymentRecord/PaymentListView";
 
+
+// DreamerDashboard 
+import DreamerDashboard from ".././src/Pages/Dashboard/DreamerDashboard";
+
 // ✅ ProtectedRoute wrapper
 function ProtectedRoute({ children }) {
   const navigate = useNavigate();
@@ -403,7 +407,7 @@ function MainApp() {
 
         {/* ContractorCalculator */}
         <Route
-          path="/contractor/hominexcalculator"
+          path="/hominexcalculator"
           element={
             <ProtectedRoute>
               <ChilderLayout>
@@ -475,6 +479,18 @@ function MainApp() {
             <ProtectedRoute>
               <ChilderLayout>
                 <LabourMistriPaymentView />
+              </ChilderLayout>
+            </ProtectedRoute>
+          }
+        />
+
+
+        <Route
+          path="/dreamerDashboard"
+          element={
+            <ProtectedRoute>
+              <ChilderLayout>
+                <DreamerDashboard />
               </ChilderLayout>
             </ProtectedRoute>
           }

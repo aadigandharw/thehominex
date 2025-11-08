@@ -146,10 +146,10 @@ const HomeOwnerDashboard = () => {
               <p>Generate custom home designs with AI precision.</p>
             </Link>
 
-            <Link to="/calculator" className="service-card link-card">
+            <Link to="/hominexcalculator" className="service-card link-card">
               <FaCalculator className="service-icon" />
-              <h4>Estimate Calculator</h4>
-              <p>Get transparent cost breakdowns for your layouts.</p>
+              <h4>Hominex Calculator</h4>
+              <p>Get transparent cost breakdowns for your layouts. Calculate Everything With The Healp Of AI.</p>
             </Link>
 
             <Link to="/preview-3d" className="service-card link-card">
@@ -164,11 +164,11 @@ const HomeOwnerDashboard = () => {
               <p>Save, manage, and revisit all your generated layouts.</p>
             </Link>
 
-            <Link to="/smart-tools" className="service-card link-card">
+            {/* <Link to="/smart-tools" className="service-card link-card">
               <FaTools className="service-icon" />
               <h4>Smart Calculators</h4>
               <p>Access tools for cost, area, labour, and materials.</p>
-            </Link>
+            </Link> */}
 
             <Link to="/exploreLayout" className="service-card link-card">
               <FaLightbulb className="service-icon" />
@@ -181,12 +181,12 @@ const HomeOwnerDashboard = () => {
               <h4>Download Reports</h4>
               <p>Export layouts and costs in PDF for offline reference.</p>
             </Link>
-
+{/* 
             <Link to="/support" className="service-card link-card">
               <FaHeadset className="service-icon" />
               <h4>Contact Support</h4>
               <p>Get expert help from the Hominex support team.</p>
-            </Link>
+            </Link> */}
           </div>
         </div>
 

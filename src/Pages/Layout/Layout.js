@@ -192,7 +192,7 @@ const Layout = () => {
 
   return (
     <div className="layout-container">
-      <button className="lang-toggle" onClick={toggleLanguage}>
+      <button className="lang-toggle edit-profile-btn" onClick={toggleLanguage}>
         {lang.toggle}
       </button>
 

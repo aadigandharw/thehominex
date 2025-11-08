@@ -47,6 +47,20 @@ const Profile = () => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [sharePost, setSharePost] = useState(null);
 
+  // Resume Stats
+  // ===== Resume States =====
+  const [showResumeModal, setShowResumeModal] = useState(false);
+  const [isEditingResume, setIsEditingResume] = useState(false);
+  const [resume, setResume] = useState({
+    profession: "",
+    experience: "",
+    education: "",
+    projects: "",
+    skills: "",
+    awards: "",
+    languages: "",
+  });
+
   const isOwnProfile = !userId;
 
   // ✅ Fetch profile
@@ -122,6 +136,36 @@ const Profile = () => {
       setUser(res.data);
     } catch (err) {
       console.error("Image upload error:", err);
+    }
+  };
+
+  // ✅ Fetch Resume (Backend Integration)
+  useEffect(() => {
+    const fetchResume = async () => {
+      try {
+        const url = userId
+          ? `${BASE_URL}/resume/${userId}/`
+          : `${BASE_URL}/resume/`;
+        const res = await axios.get(url, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        setResume(res.data);
+      } catch (err) {
+        console.error("Error fetching resume:", err);
+      }
+    };
+    fetchResume();
+  }, [userId, token]);
+
+  // ✅ Save Resume
+  const handleSaveResume = async () => {
+    try {
+      await axios.patch(`${BASE_URL}/resume/`, resume, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setIsEditingResume(false);
+    } catch (err) {
+      console.error("Error saving resume:", err);
     }
   };
 
@@ -305,6 +349,14 @@ const Profile = () => {
                 )}
               </button>
             )}
+
+            <button
+              className="edit-profile-btn"
+              style={{ marginLeft: 10 }}
+              onClick={() => setShowResumeModal(true)}
+            >
+              View Resume
+            </button>
           </div>
         </div>
 
@@ -617,6 +669,115 @@ const Profile = () => {
               >
                 Download with Hominex Watermark
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== RESUME MODAL ===== */}
+      {showResumeModal && (
+        <div className="resume-modal-overlay">
+          <div className="resume-modal professional-resume">
+            <div className="resume-modal-header">
+              <h3>Professional Resume</h3>
+              <button
+                className="close-btn"
+                onClick={() => {
+                  setShowResumeModal(false);
+                  setIsEditingResume(false);
+                }}
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            <div className="resume-modal-body">
+              <h2 className="resume-name">{user.name}</h2>
+
+              {!isEditingResume ? (
+                <>
+                  <p className="resume-tagline">
+                    {resume.profession || "Your Profession"}
+                  </p>
+
+                  {[
+                    ["EXPERIENCE", resume.experience],
+                    ["EDUCATION", resume.education],
+                    ["PROJECTS", resume.projects],
+                    ["SKILLS", resume.skills],
+                    ["AWARDS", resume.awards],
+                    ["LANGUAGES", resume.languages],
+                  ].map(([title, value]) => (
+                    <div key={title} className="resume-section-block">
+                      <h4>{title}</h4>
+                      <p>{value || "Not added yet"}</p>
+                    </div>
+                  ))}
+
+                  {isOwnProfile && (
+                    <div className="resume-edit-footer">
+                      <button
+                        className="edit-resume-btn"
+                        onClick={() => setIsEditingResume(true)}
+                      >
+                        <FaEdit /> Edit Resume
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="resume-edit-form">
+                    {[
+                      "profession",
+                      "experience",
+                      "education",
+                      "projects",
+                      "skills",
+                      "awards",
+                      "languages",
+                    ].map((field) => (
+                      <div key={field}>
+                        <label>
+                          {field.charAt(0).toUpperCase() + field.slice(1)}
+                        </label>
+                        {field === "profession" || field === "languages" ? (
+                          <input
+                            type="text"
+                            value={resume[field] || ""}
+                            onChange={(e) =>
+                              setResume({ ...resume, [field]: e.target.value })
+                            }
+                          />
+                        ) : (
+                          <textarea
+                            rows="3"
+                            value={resume[field] || ""}
+                            onChange={(e) =>
+                              setResume({ ...resume, [field]: e.target.value })
+                            }
+                          />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="resume-edit-footer">
+                    <button
+                      className="save-resume-btn"
+                      onClick={handleSaveResume}
+                    >
+                      <FaSave /> Save
+                    </button>
+                    <button
+                      className="cancel-btn"
+                      onClick={() => setIsEditingResume(false)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
