@@ -1,5 +1,6 @@
 import API from "./Api";  // ✅ Centralized Api instance with auto-refresh
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://hominex-be-1.onrender.com";
+
 
 // --- Login User ---
 export const loginUser = async (data) => {
@@ -589,5 +590,185 @@ export const createComment = async (postId, data, token) => {
     return response.data;
   } catch (err) {
     throw err.response?.data || { error: "Failed to create comment" };
+  }
+};
+
+
+// ===================== USER PROFILE API =======================
+
+// --- Get Own Profile / Another User Profile ---
+export const getProfile = async (userId, token) => {
+  try {
+    const url = userId
+      ? `${API_BASE_URL}/users/${userId}/profile/`
+      : `${API_BASE_URL}/profile/`;
+
+    const res = await API.get(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch profile" };
+  }
+};
+
+// --- Update Profile (PATCH with FormData) ---
+export const updateProfile = async (formData, token) => {
+  try {
+    const res = await API.patch(`${API_BASE_URL}/profile/`, formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to update profile" };
+  }
+};
+
+// ===================== USER POSTS =======================
+
+// Get all posts of user
+export const getUserPosts = async (userId, token) => {
+  try {
+    const url = userId
+      ? `${API_BASE_URL}/user/${userId}/posts/`
+      : `${API_BASE_URL}/user/posts/`;
+
+    const res = await API.get(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch posts" };
+  }
+};
+
+// Update a post caption
+export const updatePostCaption = async (postId, data, token) => {
+  try {
+    const res = await API.patch(
+      `${API_BASE_URL}/posts/${postId}/`,
+      data,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to save post" };
+  }
+};
+
+// Delete a post
+export const removePost = async (postId, token) => {
+  try {
+    const res = await API.delete(`${API_BASE_URL}/posts/${postId}/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to delete post" };
+  }
+};
+
+// ===================== COMMENTS APIs =======================
+
+// Get comments
+export const getPostComments = async (postId, token) => {
+  try {
+    const res = await API.get(
+      `${API_BASE_URL}/posts/${postId}/comments/`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch comments" };
+  }
+};
+
+// Create new comment
+export const addPostComment = async (postId, data, token) => {
+  try {
+    const res = await API.post(
+      `${API_BASE_URL}/posts/${postId}/comments/`,
+      data,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to add comment" };
+  }
+};
+
+// ===================== RESUME APIs =======================
+
+// Fetch resume
+export const getResume = async (userId, token) => {
+  try {
+    const url = userId
+      ? `${API_BASE_URL}/resume/${userId}/`
+      : `${API_BASE_URL}/resume/`;
+
+    const res = await API.get(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch resume" };
+  }
+};
+
+// Save resume
+export const updateResume = async (data, token) => {
+  try {
+    const res = await API.patch(`${API_BASE_URL}/resume/`, data, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to save resume" };
+  }
+};
+
+// ===================== LABOUR / PAYMENT FOR EMPLOYEE SELF PANEL =====================
+
+// 1. Fetch employee self ID (labour/mistri self-profile)
+export const getEmployeeSelfId = async (token) => {
+  try {
+    const res = await API.get(`${API_BASE_URL}/labour-mistri/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch employee ID" };
+  }
+};
+
+// 2. Get attendance by employeeId
+export const getAttendanceByEmployee = async (employeeId, token) => {
+  try {
+    const res = await API.get(
+      `${API_BASE_URL}/contractor/attendance-by-employee/?employee_id=${employeeId}`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch attendance data" };
+  }
+};
+
+// 3. Get payment history by employeeId
+export const getPaymentByEmployee = async (employeeId, token) => {
+  try {
+    const res = await API.get(
+      `${API_BASE_URL}/contractor/payment-by-employee/?employee_id=${employeeId}`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    return res.data;
+  } catch (err) {
+    throw err.response?.data || { error: "Failed to fetch payment history" };
   }
 };

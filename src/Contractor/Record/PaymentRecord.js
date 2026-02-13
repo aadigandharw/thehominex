@@ -30,6 +30,13 @@ import {
 import { Visibility, Article } from "@mui/icons-material";
 import axios from "axios";
 
+// ⭐ SERVICE IMPORTS
+import {
+  getPayments,
+  partialUpdatePayment,
+  deletePayment,
+} from "../../Service/Service";
+
 const API_BASE_URL = "http://127.0.0.1:8000";
 
 const PaymentRecords = () => {
@@ -47,7 +54,7 @@ const PaymentRecords = () => {
   const [searchText, setSearchText] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
 
-  // Edit payment states
+  // Edit states
   const [editOpen, setEditOpen] = useState(false);
   const [editingPayment, setEditingPayment] = useState(null);
   const [editingIndex, setEditingIndex] = useState(null);
@@ -57,7 +64,9 @@ const PaymentRecords = () => {
 
   const token = localStorage.getItem("hominexAccessToken");
 
-  // Fetch all data
+  // ----------------------------------------------------------------
+  // LOAD ALL DATA USING SERVICES
+  // ----------------------------------------------------------------
   useEffect(() => {
     const fetchAll = async () => {
       try {
@@ -68,14 +77,12 @@ const PaymentRecords = () => {
           axios.get(`${API_BASE_URL}/contractor/attendance/`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get(`${API_BASE_URL}/contractor/payments/`, {
-            headers: { Authorization: `Bearer ${token}` },
-          }),
+          getPayments(token),
         ]);
 
         setEmployees(empRes.data);
         setAttendance(attRes.data);
-        setPayments(payRes.data);
+        setPayments(payRes);
 
         const empMap = {};
         empRes.data.forEach((emp) => {
@@ -98,12 +105,12 @@ const PaymentRecords = () => {
           }
         });
 
-        payRes.data.forEach((p) => {
+        payRes.forEach((p) => {
           if (empMap[p.employee]) {
             empMap[p.employee].total_paid += p.pay_amount || 0;
             empMap[p.employee].payment_count += 1;
             empMap[p.employee].history.push({
-              id: p.id, // required for edit/delete
+              id: p.id,
               date: p.payment_date,
               amount: p.pay_amount,
               mode: p.pay_mode,
@@ -125,12 +132,12 @@ const PaymentRecords = () => {
     fetchAll();
   }, [token]);
 
-  // Filter based on search/category
+  // ----------------------------------------------------------------
+  // SEARCH + FILTER
+  // ----------------------------------------------------------------
   useEffect(() => {
     const filtered = summary.filter((emp) => {
-      const matchName = emp.name
-        .toLowerCase()
-        .includes(searchText.toLowerCase());
+      const matchName = emp.name.toLowerCase().includes(searchText.toLowerCase());
       const matchCategory = categoryFilter
         ? emp.worker_category === categoryFilter
         : true;
@@ -139,60 +146,58 @@ const PaymentRecords = () => {
     setFilteredSummary(filtered);
   }, [searchText, categoryFilter, summary]);
 
-  // View & History Handlers
+  // ----------------------------------------------------------------
+  // VIEW & HISTORY
+  // ----------------------------------------------------------------
   const handleViewOpen = (emp) => {
     setSelectedEmployee(emp);
     setViewOpen(true);
   };
-  const handleViewClose = () => {
-    setViewOpen(false);
-    setSelectedEmployee(null);
-  };
+
   const handleHistoryOpen = (emp) => {
     setSelectedEmployee(emp);
     setHistoryOpen(true);
   };
-  const handleHistoryClose = () => {
-    setSelectedEmployee(null);
-    setHistoryOpen(false);
-  };
 
-  // Print
+  const handleViewClose = () => setViewOpen(false);
+  const handleHistoryClose = () => setHistoryOpen(false);
+
+  // ----------------------------------------------------------------
+  // PRINT
+  // ----------------------------------------------------------------
   const handlePrint = () => {
     if (!selectedEmployee) return;
-    const printContent = document.getElementById(
-      "paymentPrintSection"
-    ).innerHTML;
+
+    const printContent = document.getElementById("paymentPrintSection").innerHTML;
     const newWin = window.open("", "_blank", "width=900,height=700");
+
     newWin.document.write(`
-    <html>
-      <head>
-        <title>Payment History - ${selectedEmployee.name}</title>
-        <style>
-          body { font-family: Arial, sans-serif; margin: 20px; }
-          table { border-collapse: collapse; width: 100%; }
-          th, td { border: 1px solid #000; padding: 8px; text-align: center; }
-          th { background: #f2f2f2; }
-          h2 { text-align: center; }
+      <html>
+        <head>
+          <title>Payment History - ${selectedEmployee.name}</title>
+          <style>
+            body { font-family: Arial; margin: 20px; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #000; padding: 8px; text-align: center; }
+            th { background: #f2f2f2; }
+            img, .MuiAvatar-root { display: none !important; }
+            .action-col, .action-col * { display: none !important; }
+          </style>
+        </head>
+        <body>
+          <h2 style="text-align:center">Payment History - ${selectedEmployee.name}</h2>
+          ${printContent}
+        </body>
+      </html>
+    `);
 
-          /* Hide avatars/images in print */
-          img, .MuiAvatar-root { display: none !important; }
-
-          /* Hide Action column in print */
-          .action-col, .action-col * { display: none !important; }
-        </style>
-      </head>
-      <body>
-        <h2>Payment History - ${selectedEmployee.name}</h2>
-        ${printContent}
-      </body>
-    </html>
-  `);
     newWin.document.close();
     newWin.print();
   };
 
-  // Edit & Delete Handlers
+  // ----------------------------------------------------------------
+  // EDIT PAYMENT
+  // ----------------------------------------------------------------
   const handleEditPayment = (payment, index) => {
     setEditingPayment(payment);
     setEditingIndex(index);
@@ -202,25 +207,10 @@ const PaymentRecords = () => {
     setEditOpen(true);
   };
 
-  const handleDeletePayment = (payment, index) => {
-    if (!window.confirm("Are you sure you want to delete this payment?"))
-      return;
-
-    const updatedHistory = [...selectedEmployee.history];
-    updatedHistory.splice(index, 1);
-    setSelectedEmployee({ ...selectedEmployee, history: updatedHistory });
-
-    axios
-      .delete(`${API_BASE_URL}/contractor/payments/${payment.id}/`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      .then(() => console.log("Payment deleted"))
-      .catch((err) => console.error(err));
-  };
-
-  const handleEditSave = () => {
+  const handleEditSave = async () => {
     if (!editingPayment) return;
 
+    // Update UI instantly
     const updatedHistory = [...selectedEmployee.history];
     updatedHistory[editingIndex] = {
       ...editingPayment,
@@ -228,24 +218,46 @@ const PaymentRecords = () => {
       mode: editMode,
       remarks: editRemarks,
     };
-    setSelectedEmployee({ ...selectedEmployee, history: updatedHistory });
+
+    setSelectedEmployee({
+      ...selectedEmployee,
+      history: updatedHistory,
+    });
+
     setEditOpen(false);
 
-    axios
-      .patch(
-        `${API_BASE_URL}/contractor/payments/${editingPayment.id}/`,
-        {
-          ...editingPayment,
-          pay_amount: parseFloat(editAmount),
-          pay_mode: editMode,
-          remark: editRemarks,
-        },
-        { headers: { Authorization: `Bearer ${token}` } }
-      )
-      .then((res) => console.log("Payment updated", res.data))
-      .catch((err) => console.error(err));
+    // Call SERVICE
+    partialUpdatePayment(
+      editingPayment.id,
+      {
+        pay_amount: parseFloat(editAmount),
+        pay_mode: editMode,
+        remark: editRemarks,
+      },
+      token
+    ).catch((err) => console.error(err));
   };
 
+  // ----------------------------------------------------------------
+  // DELETE PAYMENT
+  // ----------------------------------------------------------------
+  const handleDeletePayment = async (payment, index) => {
+    if (!window.confirm("Are you sure you want to delete this payment?")) return;
+
+    const updatedHistory = [...selectedEmployee.history];
+    updatedHistory.splice(index, 1);
+
+    setSelectedEmployee({
+      ...selectedEmployee,
+      history: updatedHistory,
+    });
+
+    deletePayment(payment.id, token).catch((err) => console.error(err));
+  };
+
+  // ----------------------------------------------------------------
+  // LOADING STATE
+  // ----------------------------------------------------------------
   if (loading)
     return (
       <Box
@@ -260,25 +272,19 @@ const PaymentRecords = () => {
       </Box>
     );
 
+  // ----------------------------------------------------------------
+  // RENDER
+  // ----------------------------------------------------------------
   return (
-    <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }} >
+    <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
       <Typography variant="h5" gutterBottom>
         Payment Records
       </Typography>
 
       {/* Search + Filter */}
-      <Box
-        sx={{
-          display: "flex",
-          gap: 2,
-          mb: 2,
-          flexWrap: "wrap",
-          alignItems: "center",
-        }}
-      >
+      <Box sx={{ display: "flex", gap: 2, mb: 2, flexWrap: "wrap" }}>
         <TextField
           label="Search Employee"
-          variant="outlined"
           size="small"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
@@ -287,7 +293,6 @@ const PaymentRecords = () => {
           <InputLabel>Category</InputLabel>
           <Select
             value={categoryFilter}
-            label="Category"
             onChange={(e) => setCategoryFilter(e.target.value)}
           >
             <MenuItem value="">All</MenuItem>
@@ -302,53 +307,26 @@ const PaymentRecords = () => {
         <Table stickyHeader size="small">
           <TableHead>
             <TableRow>
-              <TableCell>
-                <b>Profile</b>
-              </TableCell>
-              <TableCell>
-                <b>Employee</b>
-              </TableCell>
-              <TableCell>
-                <b>Category</b>
-              </TableCell>
-              <TableCell>
-                <b>Total Attendance</b>
-              </TableCell>
-              <TableCell>
-                <b>Total Earning (₹)</b>
-              </TableCell>
-              <TableCell>
-                <b>Total Paid (₹)</b>
-              </TableCell>
-              <TableCell>
-                <b>Advance (₹)</b>
-              </TableCell>
-              <TableCell>
-                <b>Pending (₹)</b>
-              </TableCell>
-              <TableCell>
-                <b>No. Of  Payments Made</b>
-              </TableCell>
-              <TableCell
-                sx={{
-                  position: "sticky",
-                  right: 0,
-                  backgroundColor: "#f0f0f0",
-                }}
-              >
+              <TableCell><b>Profile</b></TableCell>
+              <TableCell><b>Employee</b></TableCell>
+              <TableCell><b>Category</b></TableCell>
+              <TableCell><b>Total Attendance</b></TableCell>
+              <TableCell><b>Total Earning (₹)</b></TableCell>
+              <TableCell><b>Total Paid (₹)</b></TableCell>
+              <TableCell><b>Advance (₹)</b></TableCell>
+              <TableCell><b>Pending (₹)</b></TableCell>
+              <TableCell><b>No. of Payments</b></TableCell>
+              <TableCell sx={{ position: "sticky", right: 0, background: "#f0f0f0" }}>
                 <b>Action</b>
               </TableCell>
             </TableRow>
           </TableHead>
+
           <TableBody>
             {filteredSummary.map((emp) => (
               <TableRow key={emp.id}>
                 <TableCell>
-                  <Avatar
-                    src={`${API_BASE_URL}${emp.photo}`}
-                    alt={emp.name}
-                    sx={{ mx: "auto" }}
-                  />
+                  <Avatar src={`${API_BASE_URL}${emp.photo}`} sx={{ mx: "auto" }} />
                 </TableCell>
                 <TableCell>{emp.name}</TableCell>
                 <TableCell>{emp.worker_category}</TableCell>
@@ -356,34 +334,20 @@ const PaymentRecords = () => {
                 <TableCell>₹{emp.total_earning}</TableCell>
                 <TableCell>₹{emp.total_paid}</TableCell>
                 <TableCell>₹{emp.advance_total}</TableCell>
-                <TableCell color="red">
-                  ₹
-                  {Math.max(
-                    emp.total_earning - emp.total_paid - emp.advance_total,
-                    0
-                  )}
+                <TableCell>
+                  ₹{Math.max(emp.total_earning - emp.total_paid - emp.advance_total, 0)}
                 </TableCell>
                 <TableCell>{emp.payment_count}-Times</TableCell>
+
                 <TableCell
-                  sx={{
-                    position: "sticky",
-                    right: 0,
-                    backgroundColor: "#f0f0f0",
-                  }}
+                  sx={{ position: "sticky", right: 0, background: "#f0f0f0" }}
                 >
-                  <Stack direction="row" justifyContent="center" spacing={1}>
-                    <IconButton
-                      color="info"
-                      size="small"
-                      onClick={() => handleViewOpen(emp)}
-                    >
+                  <Stack direction="row" spacing={1}>
+                    <IconButton color="info" onClick={() => handleViewOpen(emp)}>
                       <Visibility fontSize="small" />
                     </IconButton>
-                    <IconButton
-                      color="secondary"
-                      size="small"
-                      onClick={() => handleHistoryOpen(emp)}
-                    >
+
+                    <IconButton color="secondary" onClick={() => handleHistoryOpen(emp)}>
                       <Article fontSize="small" />
                     </IconButton>
                   </Stack>
@@ -394,7 +358,7 @@ const PaymentRecords = () => {
         </Table>
       </TableContainer>
 
-      {/* View Modal */}
+      {/* VIEW MODAL */}
       <Dialog open={viewOpen} onClose={handleViewClose} maxWidth="sm" fullWidth>
         <DialogTitle>👷 Employee Overview</DialogTitle>
         <DialogContent>
@@ -402,36 +366,23 @@ const PaymentRecords = () => {
             <Box sx={{ textAlign: "center", mt: 2 }}>
               <Avatar
                 src={`${API_BASE_URL}${selectedEmployee.photo}`}
-                alt={selectedEmployee.name}
                 sx={{ width: 80, height: 80, mx: "auto", mb: 2 }}
               />
+
               <Typography variant="h6">{selectedEmployee.name}</Typography>
-              <Typography color="text.secondary">
-                {selectedEmployee.worker_category}
-              </Typography>
+              <Typography color="text.secondary">{selectedEmployee.worker_category}</Typography>
+
               <Grid container spacing={2} sx={{ mt: 2 }}>
-                <Grid item xs={6}>
-                  <Typography>
-                    <b>Total Earning:</b> ₹{selectedEmployee.total_earning}
-                  </Typography>
-                </Grid>
-                <Grid item xs={6}>
-                  <Typography>
-                    <b>Total Paid:</b> ₹{selectedEmployee.total_paid}
-                  </Typography>
-                </Grid>
-                <Grid item xs={6}>
-                  <Typography>
-                    <b>Advance:</b> ₹{selectedEmployee.advance_total}
-                  </Typography>
-                </Grid>
+                <Grid item xs={6}><Typography><b>Total Earning:</b> ₹{selectedEmployee.total_earning}</Typography></Grid>
+                <Grid item xs={6}><Typography><b>Total Paid:</b> ₹{selectedEmployee.total_paid}</Typography></Grid>
+                <Grid item xs={6}><Typography><b>Advance:</b> ₹{selectedEmployee.advance_total}</Typography></Grid>
                 <Grid item xs={6}>
                   <Typography color="red">
                     <b>Pending:</b> ₹
                     {Math.max(
                       selectedEmployee.total_earning -
-                        selectedEmployee.total_paid -
-                        selectedEmployee.advance_total,
+                      selectedEmployee.total_paid -
+                      selectedEmployee.advance_total,
                       0
                     )}
                   </Typography>
@@ -440,45 +391,30 @@ const PaymentRecords = () => {
             </Box>
           )}
         </DialogContent>
+
         <DialogActions>
           <Button onClick={handleViewClose}>Close</Button>
         </DialogActions>
       </Dialog>
 
-      {/* Payment History Modal */}
-      <Dialog
-        open={historyOpen}
-        onClose={handleHistoryClose}
-        maxWidth="md"
-        fullWidth
-      >
+      {/* PAYMENT HISTORY MODAL */}
+      <Dialog open={historyOpen} onClose={handleHistoryClose} maxWidth="md" fullWidth>
         <DialogTitle>💰 Payment History</DialogTitle>
+
         <DialogContent sx={{ maxHeight: "70vh", overflowY: "auto" }}>
           {selectedEmployee && (
             <Box id="paymentPrintSection" sx={{ mt: 1 }}>
-              {/* Grid Header */}
-
-              {/* Payment Table */}
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell>
-                      <b>Date</b>
-                    </TableCell>
-                    <TableCell>
-                      <b>Amount (₹)</b>
-                    </TableCell>
-                    <TableCell>
-                      <b>Mode</b>
-                    </TableCell>
-                    <TableCell>
-                      <b>Remarks</b>
-                    </TableCell>
-                    <TableCell className="action-col">
-                      <b>Action</b>
-                    </TableCell>
+                    <TableCell><b>Date</b></TableCell>
+                    <TableCell><b>Amount (₹)</b></TableCell>
+                    <TableCell><b>Mode</b></TableCell>
+                    <TableCell><b>Remarks</b></TableCell>
+                    <TableCell className="action-col"><b>Action</b></TableCell>
                   </TableRow>
                 </TableHead>
+
                 <TableBody>
                   {selectedEmployee.history.map((p, idx) => (
                     <TableRow key={idx}>
@@ -486,27 +422,11 @@ const PaymentRecords = () => {
                       <TableCell>₹{p.amount}</TableCell>
                       <TableCell>{p.mode}</TableCell>
                       <TableCell>{p.remarks}</TableCell>
+
                       <TableCell className="action-col">
-                        <Stack
-                          direction="row"
-                          spacing={0.5}
-                          justifyContent="center"
-                        >
-                          <Button
-                            size="small"
-                            variant="outlined"
-                            onClick={() => handleEditPayment(p, idx)}
-                          >
-                            Edit
-                          </Button>
-                          <Button
-                            size="small"
-                            variant="outlined"
-                            color="error"
-                            onClick={() => handleDeletePayment(p, idx)}
-                          >
-                            Delete
-                          </Button>
+                        <Stack direction="row" spacing={1}>
+                          <Button size="small" variant="outlined" onClick={() => handleEditPayment(p, idx)}>Edit</Button>
+                          <Button size="small" variant="outlined" color="error" onClick={() => handleDeletePayment(p, idx)}>Delete</Button>
                         </Stack>
                       </TableCell>
                     </TableRow>
@@ -516,53 +436,46 @@ const PaymentRecords = () => {
             </Box>
           )}
         </DialogContent>
+
         <DialogActions>
-          <Button variant="contained" onClick={handlePrint}>
-            Print
-          </Button>
+          <Button variant="contained" onClick={handlePrint}>Print</Button>
           <Button onClick={handleHistoryClose}>Close</Button>
         </DialogActions>
       </Dialog>
 
-      {/* Edit Payment Dialog */}
-      <Dialog
-        open={editOpen}
-        onClose={() => setEditOpen(false)}
-        maxWidth="sm"
-        fullWidth
-      >
+      {/* EDIT PAYMENT MODAL */}
+      <Dialog open={editOpen} onClose={() => setEditOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>Edit Payment</DialogTitle>
+
         <DialogContent>
-          <Stack spacing={2} sx={{ mt: 1 }}>
+          <Stack spacing={2} sx={{ mt: 2 }}>
             <TextField
               label="Amount"
               type="number"
+              size="small"
               value={editAmount}
               onChange={(e) => setEditAmount(e.target.value)}
-              fullWidth
-              size="small"
             />
+
             <TextField
               label="Mode"
+              size="small"
               value={editMode}
               onChange={(e) => setEditMode(e.target.value)}
-              fullWidth
-              size="small"
             />
+
             <TextField
               label="Remarks"
+              size="small"
               value={editRemarks}
               onChange={(e) => setEditRemarks(e.target.value)}
-              fullWidth
-              size="small"
             />
           </Stack>
         </DialogContent>
+
         <DialogActions>
           <Button onClick={() => setEditOpen(false)}>Cancel</Button>
-          <Button variant="contained" onClick={handleEditSave}>
-            Save
-          </Button>
+          <Button variant="contained" onClick={handleEditSave}>Save</Button>
         </DialogActions>
       </Dialog>
     </Container>

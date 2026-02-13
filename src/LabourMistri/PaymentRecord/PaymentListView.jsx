@@ -6,7 +6,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Dialog,
@@ -19,7 +18,12 @@ import {
   CircularProgress,
   Grid,
 } from "@mui/material";
-import axios from "axios";
+
+import {
+  getEmployeeSelfId,
+  getAttendanceByEmployee,
+  getPaymentByEmployee,
+} from "../../Service/Service";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -32,62 +36,47 @@ const EmployeePaymentRecord = () => {
 
   const token = localStorage.getItem("hominexAccessToken");
 
-  // ✅ Fetch Employee ID
+  // 1️⃣ FETCH EMPLOYEE SELF ID
   useEffect(() => {
     const fetchEmployeeId = async () => {
       try {
-        const res = await axios.get(`${API_BASE_URL}/labour-mistri/`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.data && res.data.employee_id) {
-          setEmployeeId(res.data.employee_id);
+        const res = await getEmployeeSelfId(token);
+
+        if (res && res.employee_id) {
+          setEmployeeId(res.employee_id);
         } else {
           setLoading(false);
         }
       } catch (err) {
-        console.error("Error fetching employee ID:", err);
+        console.error("Employee ID fetch error:", err);
         setLoading(false);
       }
     };
+
     fetchEmployeeId();
   }, [token]);
 
-  // ✅ Fetch Attendance + Payment Data
+  // 2️⃣ FETCH ATTENDANCE + PAYMENT DATA
   useEffect(() => {
     if (!employeeId) return;
 
     const fetchData = async () => {
       try {
-        const [attendanceRes, paymentRes] = await Promise.all([
-          axios.get(
-            `${API_BASE_URL}/contractor/attendance-by-employee/?employee_id=${employeeId}`,
-            { headers: { Authorization: `Bearer ${token}` } }
-          ),
-          axios.get(
-            `${API_BASE_URL}/contractor/payment-by-employee/?employee_id=${employeeId}`,
-            { headers: { Authorization: `Bearer ${token}` } }
-          ),
-        ]);
+        const attendanceData = await getAttendanceByEmployee(employeeId, token);
+        const paymentData = await getPaymentByEmployee(employeeId, token);
 
-        const attendanceData = attendanceRes.data;
-        const paymentData = paymentRes.data;
-
-        // ✅ Total earnings from attendance
         const totalEarnings = Array.isArray(attendanceData)
-          ? attendanceData.reduce((acc, a) => acc + (a.earning || 0), 0)
+          ? attendanceData.reduce((a, b) => a + (b.earning || 0), 0)
           : 0;
 
-        // ✅ Total advance from attendance
         const totalAdvance = Array.isArray(attendanceData)
-          ? attendanceData.reduce((acc, a) => acc + (a.advance || 0), 0)
+          ? attendanceData.reduce((a, b) => a + (b.advance || 0), 0)
           : 0;
 
-        // ✅ Total paid from payments
         const totalPaid = Array.isArray(paymentData)
-          ? paymentData.reduce((acc, p) => acc + (p.pay_amount || 0), 0)
+          ? paymentData.reduce((a, b) => a + (b.pay_amount || 0), 0)
           : 0;
 
-        // ✅ Remaining = Earnings - (Paid + Advance)
         const remaining = totalEarnings - (totalPaid + totalAdvance);
 
         if (Array.isArray(paymentData) && paymentData.length > 0) {
@@ -96,32 +85,37 @@ const EmployeePaymentRecord = () => {
               paymentData[0].employee_details?.name ||
               attendanceData[0]?.employee_details?.name ||
               "N/A",
+
             worker_category:
               paymentData[0].employee_details?.worker_category ||
               attendanceData[0]?.employee_details?.category ||
               "N/A",
+
             photo:
               paymentData[0].employee_details?.photo ||
               attendanceData[0]?.employee_details?.photo ||
               "/media/default-avatar.png",
+
             total_paid: totalPaid,
             total_advance: totalAdvance,
             total_earnings: totalEarnings,
             remaining: remaining < 0 ? 0 : remaining,
-            payment_count: paymentData.length,
+
             latest_payment:
               paymentData.sort(
                 (a, b) => new Date(b.payment_date) - new Date(a.payment_date)
               )[0]?.payment_date || "N/A",
+
             history: paymentData,
           };
+
           setEmployeeDetails(emp);
           setPaymentHistory(emp.history);
         } else {
           setEmployeeDetails(null);
         }
       } catch (err) {
-        console.error("Error fetching data:", err);
+        console.error("Fetch error:", err);
       } finally {
         setLoading(false);
       }
@@ -135,10 +129,12 @@ const EmployeePaymentRecord = () => {
 
   const handlePrint = () => {
     if (!employeeDetails) return;
-    const printContent = document.getElementById(
-      "paymentPrintSection"
-    ).innerHTML;
+
+    const printContent =
+      document.getElementById("paymentPrintSection").innerHTML;
+
     const newWin = window.open("", "_blank", "width=900,height=700");
+
     newWin.document.write(`
       <html>
         <head>
@@ -157,8 +153,8 @@ const EmployeePaymentRecord = () => {
         </body>
       </html>
     `);
+
     newWin.document.close();
-    newWin.focus();
     newWin.print();
     newWin.close();
   };
@@ -209,15 +205,19 @@ const EmployeePaymentRecord = () => {
           <Grid item xs={6}>
             <b>Total Earnings:</b> ₹{employeeDetails.total_earnings}
           </Grid>
+
           <Grid item xs={6}>
             <b>Total Paid:</b> ₹{employeeDetails.total_paid}
           </Grid>
+
           <Grid item xs={6}>
             <b>Total Advance:</b> ₹{employeeDetails.total_advance}
           </Grid>
+
           <Grid item xs={12}>
             <b>Remaining Amount:</b> ₹{employeeDetails.remaining}
           </Grid>
+
           <Grid item xs={12}>
             <b>Last Payment Date:</b> {employeeDetails.latest_payment}
           </Grid>
@@ -230,8 +230,10 @@ const EmployeePaymentRecord = () => {
         </Box>
       </Paper>
 
+      {/* HISTORY MODAL */}
       <Dialog open={viewOpen} onClose={handleViewClose} maxWidth="md" fullWidth>
         <DialogTitle>💰 My Payment History</DialogTitle>
+
         <DialogContent sx={{ maxHeight: "70vh", overflowY: "auto" }}>
           <Box id="paymentPrintSection">
             <Table size="small" sx={{ width: "100%" }}>
@@ -243,6 +245,7 @@ const EmployeePaymentRecord = () => {
                   <TableCell>Remarks</TableCell>
                 </TableRow>
               </TableHead>
+
               <TableBody>
                 {paymentHistory.map((p, idx) => (
                   <TableRow key={idx}>
@@ -256,6 +259,7 @@ const EmployeePaymentRecord = () => {
             </Table>
           </Box>
         </DialogContent>
+
         <DialogActions>
           <Button variant="contained" onClick={handlePrint}>
             Print

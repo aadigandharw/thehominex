@@ -43,7 +43,7 @@ const DashboardRouter = () => {
       return <PainterDashboard />;
     case "electrician":
       return <ElectricianDashboard />;
-    case "labour":
+    case "labour/mistri":
       return <LabourDashboard />;
     case "dreamer":
       return <DreamerDashboard/>

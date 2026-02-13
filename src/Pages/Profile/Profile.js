@@ -16,21 +16,37 @@ import {
   FaTimes,
   FaShare,
 } from "react-icons/fa";
-import axios from "axios";
+
 import { useParams } from "react-router-dom";
+
+// ⭐ Import ALL profile services
+import {
+  getProfile,
+  updateProfile,
+  getUserPosts,
+  updatePostCaption,
+  removePost,
+  getPostComments,
+  addPostComment,
+  getResume,
+  updateResume,
+} from "../../Service/Service";
 
 const BASE_URL = "http://127.0.0.1:8000";
 
 const Profile = () => {
   const token = localStorage.getItem("hominexAccessToken");
   const { userId } = useParams();
+
   const [user, setUser] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const [imageFile, setImageFile] = useState(null);
+
   const [bio, setBio] = useState("");
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
+
   const [posts, setPosts] = useState([]);
 
   // Modals
@@ -48,9 +64,9 @@ const Profile = () => {
   const [sharePost, setSharePost] = useState(null);
 
   // Resume Stats
-  // ===== Resume States =====
   const [showResumeModal, setShowResumeModal] = useState(false);
   const [isEditingResume, setIsEditingResume] = useState(false);
+
   const [resume, setResume] = useState({
     profession: "",
     experience: "",
@@ -63,113 +79,105 @@ const Profile = () => {
 
   const isOwnProfile = !userId;
 
-  // ✅ Fetch profile
+  // =========================================================
+  // FETCH PROFILE
+  // =========================================================
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchProfileData = async () => {
       try {
-        const url = userId
-          ? `${BASE_URL}/users/${userId}/profile/`
-          : `${BASE_URL}/profile/`;
-        const res = await axios.get(url, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
+        const res = await getProfile(userId, token);
 
-        const imgPath = res.data.profile_image
-          ? res.data.profile_image.startsWith("http")
-            ? res.data.profile_image
-            : `${BASE_URL}${res.data.profile_image}`
+        const imgPath = res.profile_image
+          ? res.profile_image.startsWith("http")
+            ? res.profile_image
+            : `${BASE_URL}${res.profile_image}`
           : null;
 
-        setUser(res.data);
+        setUser(res);
         setProfileImage(imgPath);
-        setBio(res.data.bio || "");
-        setAddress(res.data.address || "");
-        setPhone(res.data.phone_no || "");
+        setBio(res.bio || "");
+        setAddress(res.address || "");
+        setPhone(res.phone_no || "");
       } catch (err) {
         console.error("Error fetching profile:", err);
       }
     };
-    fetchProfile();
+    fetchProfileData();
   }, [token, userId]);
 
-  // ✅ Fetch user's posts
+  // =========================================================
+  // FETCH USER POSTS
+  // =========================================================
   useEffect(() => {
-    const fetchPosts = async () => {
+    const loadPosts = async () => {
       if (!user) return;
       try {
-        const url = userId
-          ? `${BASE_URL}/user/${userId}/posts/`
-          : `${BASE_URL}/user/posts/`;
-        const res = await axios.get(url, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
-        setPosts(res.data);
+        const res = await getUserPosts(userId, token);
+        setPosts(res);
       } catch (err) {
         console.error("Error fetching posts:", err);
       }
     };
-    fetchPosts();
+    loadPosts();
   }, [user, userId, token]);
 
-  // ✅ Image upload
+  // =========================================================
+  // IMAGE UPLOAD
+  // =========================================================
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     setImageFile(file);
+
     const reader = new FileReader();
     reader.onloadend = () => setProfileImage(reader.result);
     reader.readAsDataURL(file);
 
     const formData = new FormData();
     formData.append("profile_image", file);
+
     try {
-      const res = await axios.patch(`${BASE_URL}/profile/`, formData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "multipart/form-data",
-        },
-      });
-      const imgPath = res.data.profile_image.startsWith("http")
-        ? res.data.profile_image
-        : `${BASE_URL}${res.data.profile_image}`;
+      const res = await updateProfile(formData, token);
+      const imgPath = res.profile_image.startsWith("http")
+        ? res.profile_image
+        : `${BASE_URL}${res.profile_image}`;
       setProfileImage(imgPath);
-      setUser(res.data);
+      setUser(res);
     } catch (err) {
       console.error("Image upload error:", err);
     }
   };
 
-  // ✅ Fetch Resume (Backend Integration)
+  // =========================================================
+  // FETCH RESUME
+  // =========================================================
   useEffect(() => {
-    const fetchResume = async () => {
+    const loadResume = async () => {
       try {
-        const url = userId
-          ? `${BASE_URL}/resume/${userId}/`
-          : `${BASE_URL}/resume/`;
-        const res = await axios.get(url, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
-        setResume(res.data);
+        const res = await getResume(userId, token);
+        setResume(res);
       } catch (err) {
         console.error("Error fetching resume:", err);
       }
     };
-    fetchResume();
+    loadResume();
   }, [userId, token]);
 
-  // ✅ Save Resume
+  // =========================================================
+  // SAVE RESUME
+  // =========================================================
   const handleSaveResume = async () => {
     try {
-      await axios.patch(`${BASE_URL}/resume/`, resume, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await updateResume(resume, token);
       setIsEditingResume(false);
     } catch (err) {
       console.error("Error saving resume:", err);
     }
   };
 
-  // ✅ Save profile
+  // =========================================================
+  // SAVE PROFILE
+  // =========================================================
   const handleSave = async () => {
     try {
       const formData = new FormData();
@@ -178,13 +186,9 @@ const Profile = () => {
       formData.append("phone_no", phone);
       if (imageFile) formData.append("profile_image", imageFile);
 
-      const res = await axios.patch(`${BASE_URL}/profile/`, formData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "multipart/form-data",
-        },
-      });
-      setUser(res.data);
+      const res = await updateProfile(formData, token);
+
+      setUser(res);
       setIsEditing(false);
       setImageFile(null);
     } catch (err) {
@@ -192,37 +196,39 @@ const Profile = () => {
     }
   };
 
-  // ✅ Edit Post Caption
+  // =========================================================
+  // EDIT POST
+  // =========================================================
   const handleEditPost = (post) => {
     setEditedCaption(post.text || "");
     setIsEditingPost(true);
   };
 
   const handleSavePost = async () => {
-    if (!selectedPost) return;
     try {
-      const res = await axios.patch(
-        `${BASE_URL}/posts/${selectedPost.id}/`,
+      const res = await updatePostCaption(
+        selectedPost.id,
         { text: editedCaption },
-        { headers: { Authorization: `Bearer ${token}` } }
+        token
       );
-      setSelectedPost(res.data);
-      setPosts((prev) =>
-        prev.map((p) => (p.id === selectedPost.id ? res.data : p))
-      );
+
+      setSelectedPost(res);
+      setPosts((prev) => prev.map((p) => (p.id === selectedPost.id ? res : p)));
       setIsEditingPost(false);
     } catch (err) {
       console.error("Error saving post:", err);
     }
   };
 
-  // ✅ Delete Post
+  // =========================================================
+  // DELETE POST
+  // =========================================================
   const handleDeletePost = async (id) => {
     if (!window.confirm("Are you sure you want to delete this post?")) return;
+
     try {
-      await axios.delete(`${BASE_URL}/posts/${id}/`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await removePost(id, token);
+
       setPosts(posts.filter((p) => p.id !== id));
       setSelectedPost(null);
     } catch (err) {
@@ -230,14 +236,14 @@ const Profile = () => {
     }
   };
 
-  // ✅ Comment Modal Functions
+  // =========================================================
+  // COMMENTS
+  // =========================================================
   const handleOpenComments = async (post) => {
     setCommentModal(post);
     try {
-      const res = await axios.get(`${BASE_URL}/posts/${post.id}/comments/`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      setComments(res.data);
+      const res = await getPostComments(post.id, token);
+      setComments(res);
     } catch (err) {
       console.error("Error loading comments:", err);
     }
@@ -245,20 +251,23 @@ const Profile = () => {
 
   const handleAddComment = async () => {
     if (!newComment.trim() || !commentModal) return;
+
     try {
-      const res = await axios.post(
-        `${BASE_URL}/posts/${commentModal.id}/comments/`,
+      const res = await addPostComment(
+        commentModal.id,
         { text: newComment },
-        { headers: { Authorization: `Bearer ${token}` } }
+        token
       );
-      setComments([...comments, res.data]);
+      setComments([...comments, res]);
       setNewComment("");
     } catch (err) {
       console.error("Error adding comment:", err);
     }
   };
 
-  // Share Post
+  // =========================================================
+  // SHARE WATERMARK (same code)
+  // =========================================================
   const downloadWithWatermark = async (imageUrl) => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -270,8 +279,6 @@ const Profile = () => {
       canvas.width = img.width;
       canvas.height = img.height;
       ctx.drawImage(img, 0, 0);
-
-      // Add watermark
       ctx.font = "bold 36px Poppins";
       ctx.fillStyle = "rgba(255,255,255,0.8)";
       ctx.textAlign = "right";
@@ -284,6 +291,9 @@ const Profile = () => {
     };
   };
 
+  // =========================================================
+  // LOADING STATE
+  // =========================================================
   if (!user)
     return (
       <div className="profile-page">
@@ -291,6 +301,9 @@ const Profile = () => {
       </div>
     );
 
+  // =========================================================
+  // UI (FULL SAME AS YOURS)
+  // =========================================================
   return (
     <div className="profile-page">
       <div className="profile-container">

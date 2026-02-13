@@ -28,7 +28,13 @@ import {
   MenuItem,
 } from "@mui/material";
 import { Visibility, Article } from "@mui/icons-material";
-import axios from "axios";
+
+// ⭐ Import attendance services
+import {
+  getAttendance,
+  PartialupdateAttendance,
+  deleteAttendance,
+} from "../../Service/Service";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -50,21 +56,24 @@ const AttendanceRecord = () => {
   const [editOvertime, setEditOvertime] = useState(0);
   const [editAdvance, setEditAdvance] = useState(0);
   const [editEarning, setEditEarning] = useState(0);
+  const [editRemark, setEditRemark] = useState("");
+
 
   const token = localStorage.getItem("hominexAccessToken");
 
+  // --------------------------------------------------------------------
+  // LOAD ALL ATTENDANCE DATA (from service.js)
+  // --------------------------------------------------------------------
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get(`${API_BASE_URL}/contractor/attendance/`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const data = await getAttendance(token);
 
-        const data = res.data;
         const employeeMap = {};
 
         data.forEach((record) => {
           const empId = record.employee;
+
           if (!employeeMap[empId]) {
             employeeMap[empId] = {
               employee_id: empId,
@@ -84,6 +93,7 @@ const AttendanceRecord = () => {
           }
 
           const emp = employeeMap[empId];
+
           emp.total_days += 1;
           if (record.attendance_type === "Present") emp.present_days += 1;
           else if (record.attendance_type === "Half Day") emp.half_days += 1;
@@ -95,18 +105,18 @@ const AttendanceRecord = () => {
 
           emp.history.push({
             id: record.id,
-            date: record.date || "N/A",
+            date: record.date,
             attendance_type: record.attendance_type,
-            overtime: record.overtime || 0,
-            advance: record.advance || 0,
-            earning: record.earning || 0,
-            remark: record.remark || "",   // ✅ add this
+            overtime: record.overtime,
+            advance: record.advance,
+            earning: record.earning,
+            remark: record.remark,
           });
         });
 
         setSummary(Object.values(employeeMap));
       } catch (err) {
-        console.error(err);
+        console.error("Error loading attendance:", err);
       } finally {
         setLoading(false);
       }
@@ -115,26 +125,30 @@ const AttendanceRecord = () => {
     fetchData();
   }, [token]);
 
+  // --------------------------------------------------------------------
+  // VIEW & HISTORY HANDLERS
+  // --------------------------------------------------------------------
   const handleViewOpen = (emp) => {
     setSelectedEmployee(emp);
     setViewOpen(true);
   };
-  const handleViewClose = () => {
-    setViewOpen(false);
-    setSelectedEmployee(null);
-  };
+
   const handleHistoryOpen = (emp) => {
     setSelectedEmployee(emp);
     setEmployeeHistory(emp.history || []);
     setHistoryOpen(true);
   };
+
+  const handleViewClose = () => setViewOpen(false);
   const handleHistoryClose = () => {
     setHistoryOpen(false);
-    setSelectedEmployee(null);
     setEmployeeHistory([]);
+    setSelectedEmployee(null);
   };
 
-  // Edit functions
+  // --------------------------------------------------------------------
+  // EDIT HANDLERS
+  // --------------------------------------------------------------------
   const handleEdit = (record, index) => {
     setEditingRecord(record);
     setEditingIndex(index);
@@ -142,56 +156,62 @@ const AttendanceRecord = () => {
     setEditOvertime(record.overtime);
     setEditAdvance(record.advance);
     setEditEarning(record.earning);
+    setEditRemark(record.remark || "");
     setEditOpen(true);
   };
 
+
   const handleEditSave = async () => {
     if (!editingRecord) return;
-    try {
-      const updated = {
-        attendance_type: editAttendance,
-        overtime: parseFloat(editOvertime),
-        advance: parseFloat(editAdvance),
-        earning: parseFloat(editEarning),
-      };
 
-      await axios.patch(
-        `${API_BASE_URL}/contractor/attendance/${editingRecord.id}/`,
-        updated,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+    const updated = {
+      attendance_type: editAttendance,
+      overtime: parseFloat(editOvertime),
+      advance: parseFloat(editAdvance),
+      earning: parseFloat(editEarning),
+      remark: editRemark,   // ⭐ NEW
+    };
+
+    try {
+      await PartialupdateAttendance(editingRecord.id, updated, token);
 
       const updatedHistory = [...employeeHistory];
       updatedHistory[editingIndex] = { ...editingRecord, ...updated };
       setEmployeeHistory(updatedHistory);
+
       setEditOpen(false);
     } catch (err) {
-      console.error(err);
+      console.error("Error updating:", err);
     }
   };
 
+  // --------------------------------------------------------------------
+  // DELETE HANDLER
+  // --------------------------------------------------------------------
   const handleDelete = async (record, index) => {
     if (!window.confirm("Are you sure you want to delete this record?")) return;
+
     try {
-      await axios.delete(
-        `${API_BASE_URL}/contractor/attendance/${record.id}/`,
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
-      const updatedHistory = [...employeeHistory];
-      updatedHistory.splice(index, 1);
-      setEmployeeHistory(updatedHistory);
+      await deleteAttendance(record.id, token);
+
+      const updated = [...employeeHistory];
+      updated.splice(index, 1);
+      setEmployeeHistory(updated);
     } catch (err) {
-      console.error(err);
+      console.error("Delete error:", err);
     }
   };
 
+  // --------------------------------------------------------------------
+  // PRINT
+  // --------------------------------------------------------------------
   const handlePrint = () => {
     if (!selectedEmployee) return;
+
     const printContent = document.getElementById(
       "historyPrintSection"
     ).innerHTML;
+
     const newWin = window.open("", "_blank", "width=900,height=700");
     newWin.document.write(`
       <html>
@@ -201,23 +221,24 @@ const AttendanceRecord = () => {
             table { border-collapse: collapse; width: 100%; }
             th, td { border: 1px solid #000; padding: 8px; text-align: center; }
             th { background-color: #f2f2f2; }
-            body { font-family: Arial, sans-serif; margin: 20px; }
-            h2 { text-align: center; }
-            .action-col { display: none !important; } /* 👈 Hide Action in print */
+            body { font-family: Arial; margin: 20px; }
+            .action-col { display: none !important; }
           </style>
         </head>
         <body>
-          <h2>Attendance History - ${selectedEmployee.name}</h2>
+          <h2 style="text-align:center">Attendance History - ${selectedEmployee.name}</h2>
           ${printContent}
         </body>
       </html>
     `);
+
     newWin.document.close();
-    newWin.focus();
     newWin.print();
-    newWin.close();
   };
 
+  // --------------------------------------------------------------------
+  // FILTER EMPLOYEES
+  // --------------------------------------------------------------------
   const displayedEmployees = summary.filter((emp) => {
     return (
       emp.name.toLowerCase().includes(search.toLowerCase()) &&
@@ -225,41 +246,48 @@ const AttendanceRecord = () => {
     );
   });
 
+  // --------------------------------------------------------------------
+  // LOADING
+  // --------------------------------------------------------------------
   if (loading)
     return (
       <Box
         sx={{
           display: "flex",
+          height: "80vh",
           justifyContent: "center",
           alignItems: "center",
-          height: "80vh",
         }}
       >
         <CircularProgress />
       </Box>
     );
 
+  // --------------------------------------------------------------------
+  // UI RENDER
+  // --------------------------------------------------------------------
   return (
     <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
       <Typography variant="h5" gutterBottom>
         Employee Attendance Summary
       </Typography>
 
+      {/* Search + Filter */}
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 2 }}>
         <TextField
           label="Search Employee"
-          variant="outlined"
           size="small"
           fullWidth
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
+
         <FormControl size="small" sx={{ minWidth: 150 }}>
           <InputLabel>Category</InputLabel>
           <Select
             value={categoryFilter}
-            label="Category"
             onChange={(e) => setCategoryFilter(e.target.value)}
+            label="Category"
           >
             <MenuItem value="">All</MenuItem>
             <MenuItem value="Labour">Labour</MenuItem>
@@ -268,124 +296,104 @@ const AttendanceRecord = () => {
         </FormControl>
       </Stack>
 
-      <TableContainer
-        component={Paper}
-        sx={{ maxHeight: "75vh", overflow: "auto" }}
-      >
-        <Box sx={{ minWidth: 1100 }}>
-          <Table
-            stickyHeader
-            size="small"
-            sx={{ "& th, & td": { textAlign: "center" } }}
-          >
-            <TableHead>
+      {/* Table */}
+      <TableContainer component={Paper} sx={{ maxHeight: "75vh" }}>
+        <Table stickyHeader size="small">
+          <TableHead>
+            <TableRow>
+              <TableCell>
+                <b>Photo</b>
+              </TableCell>
+              <TableCell>
+                <b>Employee</b>
+              </TableCell>
+              <TableCell>
+                <b>Category</b>
+              </TableCell>
+              <TableCell>
+                <b>Total Days</b>
+              </TableCell>
+              <TableCell>
+                <b>Present</b>
+              </TableCell>
+              <TableCell>
+                <b>Half Day</b>
+              </TableCell>
+              <TableCell>
+                <b>Absent</b>
+              </TableCell>
+              <TableCell>
+                <b>Overtime (₹)</b>
+              </TableCell>
+              <TableCell>
+                <b>Advance (₹)</b>
+              </TableCell>
+              <TableCell>
+                <b>Total Earning (₹)</b>
+              </TableCell>
+              <TableCell
+                sx={{ position: "sticky", right: 0, background: "#f0f0f0" }}
+              >
+                <b>Action</b>
+              </TableCell>
+            </TableRow>
+          </TableHead>
+
+          <TableBody>
+            {displayedEmployees.length === 0 ? (
               <TableRow>
-                <TableCell>
-                  <b>Photo</b>
-                </TableCell>
-                <TableCell>
-                  <b>Employee</b>
-                </TableCell>
-                <TableCell>
-                  <b>Category</b>
-                </TableCell>
-                <TableCell>
-                  <b>Total Days</b>
-                </TableCell>
-                <TableCell>
-                  <b>Present</b>
-                </TableCell>
-                <TableCell>
-                  <b>Half Day</b>
-                </TableCell>
-                <TableCell>
-                  <b>Absent</b>
-                </TableCell>
-                <TableCell>
-                  <b>Overtime (₹)</b>
-                </TableCell>
-                <TableCell>
-                  <b>Advance (₹)</b>
-                </TableCell>
-                <TableCell>
-                  <b>Total Earning (₹)</b>
-                </TableCell>
-                <TableCell
-                  sx={{
-                    position: "sticky",
-                    right: 0,
-                    backgroundColor: "#f0f0f0",
-                  }}
-                >
-                  <b>Action</b>
+                <TableCell colSpan={11} align="center">
+                  No data found
                 </TableCell>
               </TableRow>
-            </TableHead>
-            <TableBody>
-              {displayedEmployees.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={11} align="center">
-                    No data found
+            ) : (
+              displayedEmployees.map((emp, idx) => (
+                <TableRow key={emp.employee_id}>
+                  <TableCell>
+                    <Avatar
+                      src={`${API_BASE_URL}${emp.photo}`}
+                      sx={{ mx: "auto" }}
+                    />
+                  </TableCell>
+
+                  <TableCell>{emp.name}</TableCell>
+                  <TableCell>{emp.worker_category}</TableCell>
+                  <TableCell>{emp.total_days}</TableCell>
+                  <TableCell>{emp.present_days}</TableCell>
+                  <TableCell>{emp.half_days}</TableCell>
+                  <TableCell>{emp.absent_days}</TableCell>
+                  <TableCell>{emp.total_overtime}</TableCell>
+                  <TableCell>₹{emp.total_advance}</TableCell>
+                  <TableCell>₹{emp.total_earning}</TableCell>
+
+                  {/* ACTION */}
+                  <TableCell
+                    sx={{ position: "sticky", right: 0, background: "#f0f0f0" }}
+                  >
+                    <Stack direction="row" spacing={1}>
+                      <IconButton
+                        color="info"
+                        onClick={() => handleViewOpen(emp)}
+                      >
+                        <Visibility fontSize="small" />
+                      </IconButton>
+
+                      <IconButton
+                        color="secondary"
+                        onClick={() => handleHistoryOpen(emp)}
+                      >
+                        <Article fontSize="small" />
+                      </IconButton>
+                    </Stack>
                   </TableCell>
                 </TableRow>
-              ) : (
-                displayedEmployees.map((emp, i) => (
-                  <TableRow
-                    key={emp.employee_id}
-                    sx={{ backgroundColor: i % 2 === 0 ? "#fafafa" : "#fff" }}
-                  >
-                    <TableCell>
-                      <Avatar
-                        alt={emp.name}
-                        src={`${API_BASE_URL}${emp.photo}`}
-                        sx={{ width: 45, height: 45, mx: "auto" }}
-                      />
-                    </TableCell>
-                    <TableCell>{emp.name}</TableCell>
-                    <TableCell>{emp.worker_category}</TableCell>
-                    <TableCell>{emp.total_days}</TableCell>
-                    <TableCell>{emp.present_days}</TableCell>
-                    <TableCell>{emp.half_days}</TableCell>
-                    <TableCell>{emp.absent_days}</TableCell>
-                    <TableCell>{emp.total_overtime}</TableCell>
-                    <TableCell>₹{emp.total_advance}</TableCell>
-                    <TableCell>₹{emp.total_earning}</TableCell>
-                    <TableCell
-                      sx={{
-                        position: "sticky",
-                        right: 0,
-                        backgroundColor: "#f0f0f0",
-                      }}
-                    >
-                      <Stack
-                        direction="row"
-                        justifyContent="center"
-                        spacing={0.5}
-                      >
-                        <IconButton
-                          color="info"
-                          size="small"
-                          onClick={() => handleViewOpen(emp)}
-                        >
-                          <Visibility fontSize="small" />
-                        </IconButton>
-                        <IconButton
-                          color="secondary"
-                          size="small"
-                          onClick={() => handleHistoryOpen(emp)}
-                        >
-                          <Article fontSize="small" />
-                        </IconButton>
-                      </Stack>
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </Box>
+              ))
+            )}
+          </TableBody>
+        </Table>
       </TableContainer>
 
+      {/* VIEW MODAL */}
       {/* View Modal */}
       <Dialog open={viewOpen} onClose={handleViewClose} maxWidth="sm" fullWidth>
         <DialogTitle>👷 Employee Details</DialogTitle>
@@ -404,36 +412,43 @@ const AttendanceRecord = () => {
                     {selectedEmployee.worker_category}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={6}>
                   <Typography>
                     <b>Total Days:</b> {selectedEmployee.total_days}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={4}>
                   <Typography color="green">
                     <b>Present:</b> {selectedEmployee.present_days}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={4}>
                   <Typography color="orange">
                     <b>Half Day:</b> {selectedEmployee.half_days}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={4}>
                   <Typography color="red">
                     <b>Absent:</b> {selectedEmployee.absent_days}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={6}>
                   <Typography>
                     <b>Overtime:</b> ₹{selectedEmployee.total_overtime}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={6}>
                   <Typography>
                     <b>Advance:</b> ₹{selectedEmployee.total_advance}
                   </Typography>
                 </Grid>
+
                 <Grid item xs={12}>
                   <Typography variant="h6">
                     <b>Total Earning:</b> ₹{selectedEmployee.total_earning}
@@ -443,34 +458,51 @@ const AttendanceRecord = () => {
             </Box>
           )}
         </DialogContent>
+
         <DialogActions>
           <Button onClick={handleViewClose}>Close</Button>
         </DialogActions>
       </Dialog>
 
-      {/* History Modal */}
+      {/* HISTORY MODAL */}
       <Dialog
         open={historyOpen}
         onClose={handleHistoryClose}
-        maxWidth="md"
         fullWidth
+        maxWidth="md"
       >
-        <DialogTitle>👷 Employee Attendance History</DialogTitle>
+        <DialogTitle>📅 Attendance History</DialogTitle>
+
         <DialogContent sx={{ maxHeight: "70vh", overflowY: "auto" }}>
           {selectedEmployee && (
             <Box id="historyPrintSection">
-              <Table size="small" sx={{ width: "100%" }}>
+              <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell>Date</TableCell>
-                    <TableCell>Attendance</TableCell>
-                    <TableCell>Overtime (₹)</TableCell>
-                    <TableCell>Advance (₹)</TableCell>
-                    <TableCell>Earning (₹)</TableCell>
-                    <TableCell>Remarks</TableCell>
-                    <TableCell className="action-col">Action</TableCell>
+                    <TableCell>
+                      <b>Date</b>
+                    </TableCell>
+                    <TableCell>
+                      <b>Attendance</b>
+                    </TableCell>
+                    <TableCell>
+                      <b>Overtime (₹)</b>
+                    </TableCell>
+                    <TableCell>
+                      <b>Advance (₹)</b>
+                    </TableCell>
+                    <TableCell>
+                      <b>Earning (₹)</b>
+                    </TableCell>
+                    <TableCell>
+                      <b>Remarks</b>
+                    </TableCell>
+                    <TableCell className="action-col">
+                      <b>Action</b>
+                    </TableCell>
                   </TableRow>
                 </TableHead>
+
                 <TableBody>
                   {employeeHistory.map((h, idx) => (
                     <TableRow key={idx}>
@@ -480,12 +512,9 @@ const AttendanceRecord = () => {
                       <TableCell>₹{h.advance}</TableCell>
                       <TableCell>₹{h.earning}</TableCell>
                       <TableCell>{h.remark}</TableCell>
+
                       <TableCell className="action-col">
-                        <Stack
-                          direction="row"
-                          spacing={0.5}
-                          justifyContent="center"
-                        >
+                        <Stack direction="row" spacing={1}>
                           <Button
                             size="small"
                             variant="outlined"
@@ -493,6 +522,7 @@ const AttendanceRecord = () => {
                           >
                             Edit
                           </Button>
+
                           <Button
                             size="small"
                             variant="outlined"
@@ -510,25 +540,28 @@ const AttendanceRecord = () => {
             </Box>
           )}
         </DialogContent>
+
         <DialogActions>
-          <Button variant="contained" onClick={handlePrint}>
+          <Button onClick={handlePrint} variant="contained">
             Print
           </Button>
           <Button onClick={handleHistoryClose}>Close</Button>
         </DialogActions>
       </Dialog>
 
-      {/* Edit Modal */}
+      {/* EDIT MODAL */}
       <Dialog
         open={editOpen}
         onClose={() => setEditOpen(false)}
-        maxWidth="sm"
         fullWidth
+        maxWidth="sm"
       >
         <DialogTitle>Edit Attendance</DialogTitle>
+
         <DialogContent>
           <Stack spacing={2} sx={{ mt: 1 }}>
-            <FormControl fullWidth size="small">
+            {/* Attendance Type */}
+            <FormControl size="small" fullWidth>
               <InputLabel>Attendance Type</InputLabel>
               <Select
                 value={editAttendance}
@@ -540,37 +573,54 @@ const AttendanceRecord = () => {
                 <MenuItem value="Absent">Absent</MenuItem>
               </Select>
             </FormControl>
+
+            {/* Overtime */}
             <TextField
               label="Overtime (₹)"
               type="number"
               size="small"
+              fullWidth
               value={editOvertime}
               onChange={(e) => setEditOvertime(e.target.value)}
-              fullWidth
             />
+
+            {/* Advance */}
             <TextField
               label="Advance (₹)"
               type="number"
               size="small"
+              fullWidth
               value={editAdvance}
               onChange={(e) => setEditAdvance(e.target.value)}
-              fullWidth
             />
+
+            {/* Earning */}
             <TextField
               label="Earning (₹)"
               type="number"
               size="small"
+              fullWidth
               value={editEarning}
               onChange={(e) => setEditEarning(e.target.value)}
+            />
+
+            {/* NEW: Remark */}
+            <TextField
+              label="Remark"
+              size="small"
               fullWidth
+              value={editRemark}
+              onChange={(e) => setEditRemark(e.target.value)}
+              placeholder="Add or update remark..."
             />
           </Stack>
         </DialogContent>
+
         <DialogActions>
+          <Button onClick={() => setEditOpen(false)}>Cancel</Button>
           <Button variant="contained" onClick={handleEditSave}>
             Save
           </Button>
-          <Button onClick={() => setEditOpen(false)}>Cancel</Button>
         </DialogActions>
       </Dialog>
     </Container>
