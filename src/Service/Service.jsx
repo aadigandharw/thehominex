@@ -1,6 +1,6 @@
 import API from "./Api";  // ✅ Centralized Api instance with auto-refresh
 const API_BASE_URL = "https://hominex-be-1.onrender.com";
-
+// const API_BASE_URL = "http://127.0.0.1:8000";
 
 // --- Login User ---
 export const loginUser = async (data) => {
