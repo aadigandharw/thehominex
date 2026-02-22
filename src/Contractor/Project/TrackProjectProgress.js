@@ -26,7 +26,8 @@ import EditIcon from "@mui/icons-material/Edit";
 import { getProjects, updateProject, getWorkers } from "../../Service/Service";
 import { useNavigate } from "react-router-dom";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+// const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://hominex-be-1.onrender.com";
 
 const TrackProjectProgress = () => {
   const [projects, setProjects] = useState([]);

@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import MoreDropdown from "./MoreDropdown";
 import { UserOutlined } from "@ant-design/icons";
 
+
 const Header = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [role, setRole] = useState(null);
@@ -55,12 +56,12 @@ const Header = () => {
             <i className="fas fa-info-circle"></i> About
           </Link>
         </div>
-        <div className="hominex-nav-item">
+        {/* <div className="hominex-nav-item">
           <Link to="/layout" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-ruler-combined"></i> LayoutGenerator
           </Link>
-        </div>
-        <div className="hominex-nav-item">
+        </div> */}
+        {/* <div className="hominex-nav-item">
           <Link to="/homespace" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-users"></i> Homespace
           </Link>
@@ -69,6 +70,24 @@ const Header = () => {
           <Link to="/founder" onClick={() => setMenuOpen(false)}>
             <i className="fas fa-user-tie"></i> Founder
           </Link>
+        </div> */}
+        <div className="hominex-nav-item">
+          <Link to="/howitworks" style={{ color: "white" }}>
+                    <i className="fas fa-cogs"></i> How It Works
+          </Link>
+        </div>
+
+        <div className="hominex-nav-item">
+        <Link to="/features" style={{ color: "white" }}>
+          <i className="fas fa-star"></i> Features
+        </Link>
+        </div>
+
+        <div className="hominex-nav-item">
+        <Link to="/feedBack" style={{ color: "white" }}>
+          <i className="fas fa-paper-plane"></i>
+          FeedBack
+        </Link>
         </div>
 
         {/* More Dropdown */}

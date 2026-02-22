@@ -11,10 +11,10 @@ import { RoleContext } from "../../context/RoleContext";
 import { setUserRole, updateUserRole } from "../../Service/Service"; // ✅ import APIs
 
 const roles = [
-  { id: "homeowner", label: "Homeowner", desc: "Generate layouts, hire workers & manage your dream home.", icon: <Home size={36} className="role-icon" /> },
+  // { id: "homeowner", label: "Homeowner", desc: "Generate layouts, hire workers & manage your dream home.", icon: <Home size={36} className="role-icon" /> },
   { id: "contractor", label: "Contractor", desc: "Manage contracts, projects & connect with homeowners.", icon: <Hammer size={36} className="role-icon" /> },
   { id: "labour/mistri", label: "Labour / Mistri", desc: "Find work opportunities & manage daily tasks.", icon: <HardHat size={36} className="role-icon" /> },
-  { id: "dreamer", label: "Dreamer", desc: "Imagine, explore & enjoy the HomeSpace world without limits.", icon: <Moon size={36} className="role-icon" /> },
+  // { id: "dreamer", label: "Dreamer", desc: "Imagine, explore & enjoy the HomeSpace world without limits.", icon: <Moon size={36} className="role-icon" /> },
   // { id: "shopkeeper", label: "Shopkeeper", desc: "Sell construction materials directly to homeowners.", icon: <ShoppingBag size={36} className="role-icon" /> },
   // { id: "painter", label: "Painter", desc: "Get painting jobs & connect with clients easily.", icon: <Paintbrush size={36} className="role-icon" /> },
   // { id: "electrician", label: "Electrician", desc: "Offer electrical services & grow your network.", icon: <Zap size={36} className="role-icon" /> },

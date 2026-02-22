@@ -17,7 +17,8 @@ import { getWorkers, createProject } from "../../Service/Service"; // API functi
 import { toast } from "react-toastify"; // optional for better messages
 import { useNavigate } from "react-router-dom";
 
-const API_BASE_URL = "http://127.0.0.1:8000"; // adjust if different
+// const API_BASE_URL = "http://127.0.0.1:8000"; // adjust if different
+const API_BASE_URL = "https://hominex-be-1.onrender.com";
 
 const AddNewProject = ({ onSaved }) => {
   const [project, setProject] = useState({

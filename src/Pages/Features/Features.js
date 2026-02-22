@@ -3,52 +3,52 @@ import "./Features.css";
 
 const featuresData = [
   {
-    icon: "fas fa-drafting-compass",
-    title: "Auto-Generated Layouts",
+    icon: "fas fa-folder-plus",
+    title: "Project Management",
     description:
-      "Generate complete home layouts just by entering your plot size or preferences using AI.",
+      "Create and manage multiple construction projects with complete site details in one place.",
   },
   {
-    icon: "fas fa-brain",
-    title: "AI-Powered Design",
+    icon: "fas fa-users",
+    title: "Labour & Mistri Management",
     description:
-      "Get layouts designed by artificial intelligence trained to maximize space, comfort & aesthetics.",
+      "Add workers, assign them to projects, and maintain organized digital records.",
+  },
+  {
+    icon: "fas fa-calendar-check",
+    title: "Daily Attendance Tracking",
+    description:
+      "Mark and monitor daily attendance easily without maintaining paper registers.",
   },
   {
     icon: "fas fa-rupee-sign",
-    title: "Affordable Planning",
+    title: "Wage & Payment Management",
     description:
-      "No more expensive architects. The Hominex makes smart home planning affordable for everyone.",
+      "Calculate wages automatically and track payment history with full transparency.",
+  },
+  {
+    icon: "fas fa-chart-line",
+    title: "Project Progress Monitoring",
+    description:
+      "Track work progress and manage site activities efficiently.",
+  },
+  {
+    icon: "fas fa-calculator",
+    title: "Material & Cost Calculator",
+    description:
+      "Estimate materials, costs, and site expenses using built-in calculation tools.",
   },
   {
     icon: "fas fa-mobile-alt",
     title: "Mobile Friendly",
     description:
-      "Use our platform seamlessly from any device — phone, tablet, or desktop.",
+      "Access your contractor dashboard anytime from mobile, tablet, or desktop.",
   },
   {
-    icon: "fas fa-share-alt",
-    title: "Share with Builders",
+    icon: "fas fa-database",
+    title: "Secure Record Keeping",
     description:
-      "Export and share your AI-generated layout directly with your builder or architect.",
-  },
-  {
-    icon: "fas fa-comments",
-    title: "ChatGPT Assistance",
-    description:
-      "Ask ChatGPT directly within The Hominex for layout changes, suggestions, or help.",
-  },
-  {
-    icon: "fas fa-clock",
-    title: "Time Efficient",
-    description:
-      "Save weeks of consultation time by generating and iterating your home layout in minutes.",
-  },
-  {
-    icon: "fas fa-cloud-upload-alt",
-    title: "Cloud Storage",
-    description:
-      "All your generated layouts are saved securely so you can revisit or edit anytime.",
+      "All attendance, payments, and project data are stored securely for future reference.",
   },
 ];
 
@@ -56,7 +56,7 @@ const Features = () => {
   return (
     <div className="features-section">
       <div className="features-container">
-        <h2 className="features-title">Features that Power Hominex</h2>
+        <h2 className="features-title">Powerful Tools for Modern Contractors</h2>
         <p className="features-subtitle">
           Explore how  Hominex is revolutionizing home layout generation with AI.
         </p>

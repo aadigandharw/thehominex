@@ -13,7 +13,8 @@ import { RoleContext } from "../../context/RoleContext";
 import axios from "axios";
 import { toast } from "react-toastify";
 
-const BASE_URL = "http://127.0.0.1:8000";
+// const BASE_URL = "http://127.0.0.1:8000";
+const BASE_URL = "https://hominex-be-1.onrender.com";
 
 const LabourDashboard = () => {
   const navigate = useNavigate();
@@ -198,20 +199,20 @@ const LabourDashboard = () => {
           <Link to="/" className="dashboard-btn">
             🏠 Home
           </Link>
-          <Link to="/profile" className="dashboard-btn">
+          {/* <Link to="/profile" className="dashboard-btn">
             👤 View Profile
-          </Link>
+          </Link> */}
 
-          <Link to="/homespace" className="dashboard-btn">
+          {/* <Link to="/homespace" className="dashboard-btn">
             🌍 Homespace
-          </Link>
-          <button
+          </Link> */}
+          {/* <button
             className="dashboard-btn switch-role-btn"
             onClick={handleSwitchRole}
           >
             <FaExchangeAlt style={{ marginRight: "6px" }} />
             Switch Role
-          </button>
+          </button> */}
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>
             🚪 Logout
           </button>
@@ -238,7 +239,7 @@ const LabourDashboard = () => {
         </div>
 
         {/* ===== Support ===== */}
-        <div className="dashboard-extras">
+        {/* <div className="dashboard-extras">
           <div className="plan-box">
             <h4>🔥 Current Plan: Free Tier</h4>
             <p>Upgrade to access premium work, priority tasks & analytics.</p>
@@ -265,7 +266,7 @@ const LabourDashboard = () => {
               </Link>
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

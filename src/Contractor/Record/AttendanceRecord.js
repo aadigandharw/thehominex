@@ -36,7 +36,8 @@ import {
   deleteAttendance,
 } from "../../Service/Service";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+// const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://hominex-be-1.onrender.com";
 
 const AttendanceRecord = () => {
   const [summary, setSummary] = useState([]);

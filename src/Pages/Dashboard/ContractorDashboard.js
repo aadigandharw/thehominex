@@ -114,21 +114,21 @@ const ContractorDashboard = () => {
           <Link to="/" className="dashboard-btn">
             🏠 Home
           </Link>
-          <Link to="/profile" className="dashboard-btn">
+          {/* <Link to="/profile" className="dashboard-btn">
             👤 View Profile
-          </Link>
+          </Link> */}
 
-          <Link to="/homespace" className="dashboard-btn">
+          {/* <Link to="/homespace" className="dashboard-btn">
             🌍 Homespace
-          </Link>
-          <button
+          </Link> */}
+          {/* <button
             className="dashboard-btn switch-role-btn"
             onClick={handleSwitchRole}
             title="Switch Role (Premium)"
           >
             <FaExchangeAlt style={{ marginRight: "6px" }} />
             Switch Role
-          </button>
+          </button> */}
           <button className="dashboard-btn logout-btn" onClick={handleLogout}>
             🚪 Logout
           </button>
@@ -224,7 +224,7 @@ const ContractorDashboard = () => {
         </div>
 
         {/* ===== SUPPORT & PLANS ===== */}
-        <div className="dashboard-extras">
+        {/* <div className="dashboard-extras">
           <div className="plan-box">
             <h4>🔥 Current Plan: Free Tier</h4>
             <p>
@@ -254,7 +254,7 @@ const ContractorDashboard = () => {
               </Link>
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

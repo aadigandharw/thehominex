@@ -32,7 +32,8 @@ import {
   deleteWorker,
 } from "../../Service/Service";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+// const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://hominex-be-1.onrender.com";
 
 const WorkerDetails = () => {
   const [workers, setWorkers] = useState([]);
@@ -155,15 +156,13 @@ const WorkerDetails = () => {
     setPreviewPhoto("");
   };
 
-  const handleSave = async () => {
+const handleSave = async () => {
+  try {
     const token = localStorage.getItem("hominexAccessToken");
 
-    // --- Required field validation ---
     const requiredFields = [
       "name",
       "phone",
-      "email",
-      "aadhaar",
       "address",
       "city",
       "state",
@@ -173,25 +172,41 @@ const WorkerDetails = () => {
       "experience_years",
       "joining",
     ];
+
     for (let field of requiredFields) {
-      if (!form[field]) return; // If any field empty, do nothing
+      if (!form[field]) {
+        alert(`${field} is required`);
+        return;
+      }
     }
 
     const formData = new FormData();
     for (const key in form) {
       if (key === "photo") {
-        if (form.photo instanceof File) formData.append("photo", form.photo);
+        if (form.photo instanceof File) {
+          formData.append("photo", form.photo);
+        }
       } else {
         formData.append(key, form[key]);
       }
     }
 
-    if (editWorkerId) await updateWorker(editWorkerId, formData, token);
-    else await createWorker(formData, token);
+    if (editWorkerId)
+      await updateWorker(editWorkerId, formData, token);
+    else
+      await createWorker(formData, token);
 
     fetchWorkers();
     handleClose();
-  };
+
+  } catch (error) {
+    console.log("FULL ERROR:", error);
+    console.log("ERROR RESPONSE:", error?.response);
+    console.log("ERROR DATA:", error?.response?.data);
+
+    alert(JSON.stringify(error?.response?.data || error));
+  }
+};
 
   const handleDelete = async (id) => {
     const token = localStorage.getItem("hominexAccessToken");

@@ -24,19 +24,19 @@ const Footer = () => {
             <Link to="/about">About Us</Link>
             <Link to="/howitworks">How It Works</Link>
             <Link to="/testimonials">Testimonials</Link>
-            <Link to="/pricing">Pricing</Link>
+            {/* <Link to="/pricing">Pricing</Link> */}
           </div>
           <div className="footer-column">
             <h4>Support</h4>
             <Link to="/contact">Contact</Link>
-            <Link to="/support">Help Center</Link>
+            {/* <Link to="/support">Help Center</Link> */}
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms">Terms of Service</Link>
           </div>
           <div className="footer-column">
             <h4>Explore</h4>
             <Link to="/coming-soon">Explore Layouts</Link>
-            <Link to="/layout">Generate</Link>
+            {/* <Link to="/layout">Generate</Link> */}
             <Link to="/login">Login</Link>
             <Link to="/signup">Signup</Link>
           </div>
@@ -44,9 +44,9 @@ const Footer = () => {
             <h4>Follow Us</h4>
             <div className="social-icons">
               <a href="#"><FaFacebookF /></a>
-              <a href="#"><FaTwitter /></a>
-              <a href="#"><FaInstagram /></a>
-              <a href="#"><FaLinkedinIn /></a>
+              <a href="https://x.com/thehominex"><FaTwitter /></a>
+              <a href="https://www.instagram.com/hominex.ig?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><FaInstagram /></a>
+              <a href="https://www.linkedin.com/company/108126959/admin/"><FaLinkedinIn /></a>
             </div>
           </div>
         </div>

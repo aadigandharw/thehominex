@@ -26,7 +26,7 @@ import HowItWorks from "./Pages/HowItWorks/HowItWorks";
 import Testimonials from "./Pages/Testimonials/Testimonials";
 import Features from "./Pages/Features/Features";
 import Founder from "./Pages/Founder/Founder";
-import LayoutPage from "./Pages/Layout/Layout";
+// import LayoutPage from "./Pages/Layout/Layout";
 import Login from "./Pages/Login/Login";
 import Signup from "./Pages/Signup/Signup";
 import Profile from "./Pages/Profile/Profile";
@@ -205,7 +205,7 @@ function MainApp() {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/layout"
           element={
             <ProtectedRoute>
@@ -214,7 +214,7 @@ function MainApp() {
               </ChilderLayout>
             </ProtectedRoute>
           }
-        />
+        /> */}
         <Route
           path="/profile"
           element={
