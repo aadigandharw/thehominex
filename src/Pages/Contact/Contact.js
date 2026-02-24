@@ -4,7 +4,7 @@ import "./Contact.css";
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
+    phone: "",
     message: "",
   });
 
@@ -23,7 +23,9 @@ const Contact = () => {
   const validate = () => {
     let temp = {};
     temp.name = formData.name.trim() ? "" : "Name is required";
-    temp.email = /\S+@\S+\.\S+/.test(formData.email) ? "" : "Valid email required";
+    temp.phone = /^[6-9]\d{9}$/.test(formData.phone)
+      ? ""
+      : "Valid 10-digit phone number required";
     temp.message = formData.message.trim() ? "" : "Message is required";
     setErrors(temp);
     return Object.values(temp).every((x) => x === "");
@@ -37,7 +39,9 @@ const Contact = () => {
 
     try {
       const form = new FormData();
-      Object.entries(formData).forEach(([key, value]) => form.append(key, value));
+      Object.entries(formData).forEach(([key, value]) =>
+        form.append(key, value)
+      );
 
       const response = await fetch(scriptURL, {
         method: "POST",
@@ -45,8 +49,8 @@ const Contact = () => {
       });
 
       if (response.ok) {
-        alert("Thank you for reaching out! We’ll connect with you soon.");
-        setFormData({ name: "", email: "", message: "" });
+        alert("Thank you! I will personally connect with you soon.");
+        setFormData({ name: "", phone: "", message: "" });
         setErrors({});
       } else {
         alert("Something went wrong. Please try again.");
@@ -61,27 +65,51 @@ const Contact = () => {
   return (
     <div className="contact">
       <h2>
-        Contact <span>Hominex</span>
+        Work With <span>Hominex</span>
       </h2>
+
       <p>
-        For <strong>partnerships, investments, or collaborations</strong>, get in touch with us.  
-        We’re always open to building the future together.
+        Are you a <strong>Contractor or Site Manager</strong> looking to manage
+        labour, attendance, and payments digitally?
+        <br />
+        I’m building Hominex specifically for professionals like you.
       </p>
 
       <div className="contact-content">
-        <div className="contact-map">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.5017015745098!2d81.60810437495678!3d21.25159948008811!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28dd860cf3c217%3A0x493efc4d076691fb!2sYashviTech%20IT%20Solution!5e0!3m2!1sen!2sin!4v1753686810483!5m2!1sen!2sin"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="map"
-          ></iframe>
+        {/* LEFT SIDE - DIRECT CONTACT INFO */}
+        <div className="contact-info">
+          <h3>📞 Direct Contact</h3>
+          <p>
+            <strong>Founder:</strong> Aditya Gandharv
+          </p>
+          <p>
+            <strong>Email:</strong> aadigandharw22@gmail.com
+          </p>
+          <p>
+            {/* <strong>Working Hours:</strong> Mon–Sat | 9 AM – 7 PM */}
+          </p>
+
+          <a
+            href="https://wa.me/919691472034"
+            target="_blank"
+            rel="noreferrer"
+            className="whatsapp-btn"
+          >
+            Chat on WhatsApp
+          </a>
+
+          <div className="founder-note">
+            <p>
+              You’re not contacting a big company.
+              <br />
+              You’re directly connecting with the founder building this tool
+              for contractors.
+            </p>
+            <span>— Aditya Gandharv</span>
+          </div>
         </div>
 
+        {/* RIGHT SIDE - FORM */}
         <form className="contact-form" onSubmit={handleSubmit}>
           <input
             type="text"
@@ -89,46 +117,31 @@ const Contact = () => {
             placeholder="Your Name"
             value={formData.name}
             onChange={handleChange}
-            required
           />
           {errors.name && <span className="error">{errors.name}</span>}
 
           <input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            value={formData.email}
+            type="tel"
+            name="phone"
+            placeholder="Your Phone Number"
+            value={formData.phone}
             onChange={handleChange}
-            required
           />
-          {errors.email && <span className="error">{errors.email}</span>}
+          {errors.phone && <span className="error">{errors.phone}</span>}
 
           <textarea
             name="message"
-            placeholder="Your Message"
+            placeholder="Tell me about your site or requirement..."
             rows="5"
             value={formData.message}
             onChange={handleChange}
-            required
           ></textarea>
           {errors.message && <span className="error">{errors.message}</span>}
 
           <button type="submit" disabled={submitting}>
-            {submitting ? "Sending..." : "Send Message"}
+            {submitting ? "Sending..." : "Request Call Back"}
           </button>
         </form>
-      </div>
-
-      <div className="socials">
-        <a href="https://www.linkedin.com/company/108126959/admin/dashboard/" target="_blank" rel="noreferrer">
-          <i className="fab fa-linkedin-in"></i>
-        </a>
-        <a href="https://www.instagram.com/hominex.ig/" target="_blank" rel="noreferrer">
-          <i className="fab fa-instagram"></i>
-        </a>
-        <a href="https://x.com/thehominex" target="_blank" rel="noreferrer">
-          <i className="fab fa-x-twitter"></i>
-        </a>
       </div>
     </div>
   );

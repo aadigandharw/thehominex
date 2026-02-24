@@ -78,8 +78,7 @@ import HominexCalculator from "../src/HominexCalcutaor/HominexCalculator";
 import LabourMistriAttendanceView from "../src/LabourMistri/AttendanceRecord/AttendanceListView";
 import LabourMistriPaymentView from "../src/LabourMistri/PaymentRecord/PaymentListView";
 
-
-// DreamerDashboard 
+// DreamerDashboard
 import DreamerDashboard from ".././src/Pages/Dashboard/DreamerDashboard";
 
 // ✅ ProtectedRoute wrapper
@@ -112,10 +111,10 @@ function MainApp() {
     "/employee/AttendanceList",
     "/employee/PaymentList",
     "/homespace",
-    "/profile"
+    "/profile",
   ];
   const shouldHideHeaderFooter = hideHeaderFooterRoutes.includes(
-    location.pathname
+    location.pathname,
   );
 
   return (
@@ -127,7 +126,7 @@ function MainApp() {
 
       <Routes>
         {/* ✅ Normal Pages with ChilderLayout */}
-        <Route
+        {/* <Route
           path="/"
           element={
             <ProtectedRoute>
@@ -135,6 +134,15 @@ function MainApp() {
                 <Home />
               </ChilderLayout>
             </ProtectedRoute>
+          }
+        /> */}
+
+        <Route
+          path="/"
+          element={
+            <ChilderLayout>
+              <Home />
+            </ChilderLayout>
           }
         />
         <Route
@@ -148,51 +156,49 @@ function MainApp() {
         <Route
           path="/about"
           element={
-            <ProtectedRoute>
               <ChilderLayout>
                 <About />
               </ChilderLayout>
-            </ProtectedRoute>
           }
         />
         <Route
           path="/contact"
           element={
-            <ProtectedRoute>
+            
               <ChilderLayout>
                 <Contact />
               </ChilderLayout>
-            </ProtectedRoute>
+            
           }
         />
         <Route
           path="/howitworks"
           element={
-            <ProtectedRoute>
+            
               <ChilderLayout>
                 <HowItWorks />
               </ChilderLayout>
-            </ProtectedRoute>
+            
           }
         />
         <Route
           path="/testimonials"
           element={
-            <ProtectedRoute>
+          
               <ChilderLayout>
                 <Testimonials />
               </ChilderLayout>
-            </ProtectedRoute>
+            
           }
         />
         <Route
           path="/features"
           element={
-            <ProtectedRoute>
+            
               <ChilderLayout>
                 <Features />
               </ChilderLayout>
-            </ProtectedRoute>
+          
           }
         />
         <Route
@@ -294,21 +300,20 @@ function MainApp() {
         <Route
           path="/privacy-policy"
           element={
-            <ProtectedRoute>
+            
               <ChilderLayout>
                 <PrivacyPolicy />
               </ChilderLayout>
-            </ProtectedRoute>
           }
         />
         <Route
           path="/terms"
           element={
-            <ProtectedRoute>
+            
               <ChilderLayout>
                 <TermsAndConditions />
               </ChilderLayout>
-            </ProtectedRoute>
+            
           }
         />
         <Route
@@ -354,11 +359,11 @@ function MainApp() {
         <Route
           path="/feedBack"
           element={
-            <ProtectedRoute>
+            
               <ChilderLayout>
                 <FeedBack />
               </ChilderLayout>
-            </ProtectedRoute>
+            
           }
         />
 
@@ -483,7 +488,6 @@ function MainApp() {
             </ProtectedRoute>
           }
         />
-
 
         <Route
           path="/dreamerDashboard"

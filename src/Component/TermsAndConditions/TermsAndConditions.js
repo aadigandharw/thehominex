@@ -5,61 +5,84 @@ const TermsAndConditions = () => {
   return (
     <div className="terms-container">
       <h1>Terms and Conditions</h1>
-      <p>Last updated: July 31, 2025</p>
+      <p>Last updated: February 24, 2026</p>
 
       <section>
         <h2>1. Acceptance of Terms</h2>
         <p>
-          By accessing and using the Hominex platform, you accept and agree to be bound by the terms and provision of this agreement.
+          By accessing and using the Hominex platform, you agree to comply
+          with and be bound by these Terms and Conditions.
         </p>
       </section>
 
       <section>
-        <h2>2. Use of Our Services</h2>
+        <h2>2. Nature of Service</h2>
         <p>
-          Our AI-generated home layouts are for informational and inspiration purposes only. We do not guarantee their architectural accuracy for construction use.
+          Hominex is a contractor management platform designed to help manage
+          projects, labour records, attendance, payments, and related site
+          operations. The platform is intended as a management assistance tool
+          and does not replace professional legal, financial, or engineering advice.
         </p>
       </section>
 
       <section>
         <h2>3. User Responsibilities</h2>
         <p>
-          You are responsible for maintaining the confidentiality of your login credentials and ensuring all activities under your account comply with these terms.
+          Users are responsible for the accuracy of the data entered into
+          the system, including project details, attendance records, and
+          payment information. Users must maintain confidentiality of
+          their login credentials.
         </p>
       </section>
 
       <section>
-        <h2>4. Intellectual Property</h2>
+        <h2>4. Data & Records</h2>
         <p>
-          All content on Hominex, including AI logic, design templates, and media, is the property of Hominex and may not be copied or reused without permission.
+          Hominex stores project and labour data as entered by users.
+          We are not responsible for incorrect entries, miscalculations,
+          or disputes arising from user-provided data.
         </p>
       </section>
 
       <section>
-        <h2>5. Termination</h2>
+        <h2>5. Intellectual Property</h2>
         <p>
-          We reserve the right to suspend or terminate access to our services if a user violates any of these terms or engages in unlawful activity.
+          All software, branding, and platform design elements are the
+          intellectual property of Hominex and may not be copied,
+          distributed, or reused without permission.
         </p>
       </section>
 
       <section>
         <h2>6. Limitation of Liability</h2>
         <p>
-          Hominex is not liable for any construction errors, data loss, or other consequences arising from the use of its layout suggestions.
+          Hominex is not liable for financial loss, wage disputes,
+          project delays, or data inaccuracies resulting from misuse
+          of the platform or incorrect data entry.
         </p>
       </section>
 
       <section>
-        <h2>7. Governing Law</h2>
+        <h2>7. Termination</h2>
         <p>
-          These terms are governed by the laws of India. Any disputes shall be handled under Indian legal jurisdiction.
+          We reserve the right to suspend or terminate accounts that
+          violate these terms or engage in unlawful activity.
         </p>
       </section>
 
       <section>
-        <h2>8. Changes to Terms</h2>
+        <h2>8. Governing Law</h2>
         <p>
-          Hominex reserves the right to update or change these terms at any time. Continued use of the platform constitutes acceptance of those changes.
+          These terms are governed by the laws of India. Any disputes
+          shall fall under Indian jurisdiction.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Changes to Terms</h2>
+        <p>
+          Hominex may update these terms from time to time.
+          Continued use of the platform indicates acceptance of the updated terms.
         </p>
       </section>
     </div>

@@ -7,74 +7,76 @@ const PrivacyPolicy = () => {
     <div className="privacy-policy">
       <div className="container">
         <h1>Privacy Policy</h1>
-        <p>Last updated: July 31, 2025</p>
+        <p>Last updated: February 24, 2026</p>
 
         <section>
           <h2>1. Introduction</h2>
           <p>
             Welcome to Hominex. This Privacy Policy explains how we collect,
-            use, and protect your personal information when you use our
-            platform.
+            use, and protect information when you use our contractor
+            management platform.
           </p>
         </section>
 
         <section>
           <h2>2. What Information We Collect</h2>
           <ul>
-            <li>User contact info (name, email, WhatsApp number, etc.)</li>
-            <li>Usage data (pages visited, features used)</li>
-            <li>Generated layout preferences and inputs</li>
+            <li>User information (name, email, contact number)</li>
+            <li>Project details added by contractors</li>
+            <li>Labour and attendance records</li>
+            <li>Payment and wage data entered into the system</li>
+            <li>Basic usage data for improving system performance</li>
           </ul>
         </section>
 
         <section>
           <h2>3. How We Use Your Information</h2>
           <ul>
-            <li>To improve user experience</li>
-            <li>To generate personalized home layouts</li>
-            <li>To contact users for updates or support</li>
+            <li>To manage projects, labour, and payments efficiently</li>
+            <li>To improve platform functionality and performance</li>
+            <li>To provide support and system updates</li>
           </ul>
         </section>
 
         <section>
-          <h2>4. Sharing of Information</h2>
+          <h2>4. Data Sharing</h2>
           <p>
-            We do not sell or rent your data. We may share information only
-            with service providers (e.g., for WhatsApp bot or cloud hosting)
-            under strict confidentiality agreements.
+            We do not sell or rent your data. Information may be processed
+            through secure hosting and database providers strictly for
+            operational purposes.
           </p>
         </section>
 
         <section>
-          <h2>5. Your Data Rights</h2>
+          <h2>5. Data Security</h2>
           <p>
-            You have the right to access, update, or delete your personal
-            information. Contact us via our support email to request changes.
+            We implement reasonable security measures to protect project,
+            attendance, and payment records from unauthorized access.
           </p>
         </section>
 
         <section>
-          <h2>6. Security</h2>
+          <h2>6. Your Rights</h2>
           <p>
-            We use modern encryption and secure practices to protect your data
-            against unauthorized access.
+            Users may request access, correction, or deletion of their account
+            information by contacting support.
           </p>
         </section>
 
         <section>
-          <h2>7. Changes to Policy</h2>
+          <h2>7. Policy Updates</h2>
           <p>
-            We may update this policy from time to time. Any major changes will
-            be informed via our platform or email.
+            This policy may be updated as Hominex evolves. Any major updates
+            will be reflected on this page.
           </p>
         </section>
 
         <section>
-          <h2>8. Contact Us</h2>
+          <h2>8. Contact</h2>
           <p>
-            For any questions regarding privacy, please contact us at:
+            For privacy-related questions, contact:
             <br />
-            <strong>support@hominex.in</strong>
+            <strong>aadigandharw22@gmail.com</strong>
           </p>
         </section>
       </div>
