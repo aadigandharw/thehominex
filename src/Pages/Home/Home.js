@@ -1,9 +1,18 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Home.css";
 import videoBg from "./../../assets/home-bg.mp4";
 import { Link } from "react-router-dom";
 
 const Home = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const loggedIn = localStorage.getItem("hominexLoggedIn");
+    if (loggedIn === "true") {
+      setIsLoggedIn(true);
+    }
+  }, []);
+
   return (
     <div className="home">
       {/* Background Video */}
@@ -18,27 +27,39 @@ const Home = () => {
       <div className="overlay" />
 
       {/* Content */}
-
       <div className="home-content">
+
+        {/* Company Name */}
         <h1 className="home-title">
           Welcome to <span>Hominex</span>
         </h1>
 
+        <h2 style={{ fontWeight: "600", marginBottom: "20px" }}>
+          Digital Labour & Wage Manager for Contractors
+        </h2>
+
         <p className="home-subtitle">
-          A smart <b>Contractor Management Tool</b> designed to simplify your
-          daily site work. Manage labour, track attendance, calculate materials,
-          handle payments, and monitor project progress — all in one powerful
-          dashboard.
+          Track daily labour attendance, automatically calculate wages,
+          manage advances & balances — all in one simple dashboard.
+          No more notebook confusion. No more payment mistakes.
         </p>
 
-        <Link to="/exploreLayout">
-          <button className="home-btn">🚀 Explore Layout</button>
-        </Link>
-        
+        {/* Conditional Button */}
+        {!isLoggedIn ? (
+          <Link to="/login">
+            <button className="home-btn">Login / Register Free</button>
+          </Link>
+        ) : (
+          <Link to="/dashboard-router">
+            <button className="home-btn">Go to Dashboard</button>
+          </Link>
+        )}
+
         <p className="homespace-text">
-          Built for modern <b>Thekedaar & Site Managers</b> who want to digitize
-          their work and grow faster.
+          Built for <b>Thekedaar & Site Managers</b> who want to manage
+          labour work faster and more accurately.
         </p>
+
       </div>
     </div>
   );
