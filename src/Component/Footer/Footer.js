@@ -45,9 +45,9 @@ const Footer = () => {
             <h4>Follow Us</h4>
             <div className="social-icons">
               <a href="#"><FaFacebookF /></a>
-              <a href="https://x.com/thehominex"><FaTwitter /></a>
-              <a href="https://www.instagram.com/hominex.ig?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><FaInstagram /></a>
-              <a href="https://www.linkedin.com/company/thehominex/"><FaLinkedinIn /></a>
+              <a href="https://x.com/thehominex" target="_blank" rel="noopener noreferrer"><FaTwitter /></a>
+              <a href="https://www.instagram.com/hominex.ig?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><FaInstagram /></a>
+              <a href="https://www.linkedin.com/company/thehominex/" target="_blank" rel="noopener noreferrer"><FaLinkedinIn /></a>
             </div>
           </div>
         </div>
