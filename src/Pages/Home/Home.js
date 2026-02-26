@@ -7,15 +7,23 @@ const Home = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    const loggedIn = localStorage.getItem("hominexLoggedIn");
-    if (loggedIn === "true") {
-      setIsLoggedIn(true);
-    }
+    const checkLoginStatus = () => {
+      const loggedIn = localStorage.getItem("hominexLoggedIn");
+      setIsLoggedIn(loggedIn === "true");
+    };
+
+    checkLoginStatus();
+
+    // 👇 Important: jab login ho aur user wapas aaye
+    window.addEventListener("storage", checkLoginStatus);
+
+    return () => {
+      window.removeEventListener("storage", checkLoginStatus);
+    };
   }, []);
 
   return (
     <div className="home">
-      {/* Background Video */}
       <video
         className="video-bg"
         src={videoBg}
@@ -26,40 +34,40 @@ const Home = () => {
       />
       <div className="overlay" />
 
-      {/* Content */}
       <div className="home-content">
-
-        {/* Company Name */}
         <h1 className="home-title">
-          Welcome to <span>Hominex</span>
+          Manage Labour Attendance & Wages Without Notebooks
         </h1>
 
-        <h2 style={{ fontWeight: "600", marginBottom: "20px" }}>
-          Digital Labour & Wage Manager for Contractors
+        <h2 className="home-subheading">
+          Smart Digital Site Register for Indian Contractors
         </h2>
 
         <p className="home-subtitle">
-          Track daily labour attendance, automatically calculate wages,
-          manage advances & balances — all in one simple dashboard.
-          No more notebook confusion. No more payment mistakes.
+          Track daily labour attendance, auto-calculate wages, manage advances &
+          balances — all in one powerful dashboard. Eliminate payment disputes.
+          Stop register confusion.
         </p>
 
-        {/* Conditional Button */}
-        {!isLoggedIn ? (
-          <Link to="/login">
-            <button className="home-btn">Login / Register Free</button>
+        {/* 🔥 CONDITIONAL BUTTON */}
+        {isLoggedIn ? (
+          <Link to="/dashboard-router">
+            <button className="home-btn">
+              Go To Dashboard
+            </button>
           </Link>
         ) : (
-          <Link to="/dashboard-router">
-            <button className="home-btn">Go to Dashboard</button>
+          <Link to="/login">
+            <button className="home-btn">
+              Start Free Contractor Account
+            </button>
           </Link>
         )}
 
         <p className="homespace-text">
-          Built for <b>Thekedaar & Site Managers</b> who want to manage
-          labour work faster and more accurately.
+          Built for <b>Thekedaar, Site Managers & Small Builders</b> across
+          India.
         </p>
-
       </div>
     </div>
   );

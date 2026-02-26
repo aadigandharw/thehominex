@@ -1,131 +1,128 @@
-/* Wrapper */
+/* ===== RESET FIX ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ===== WRAPPER ===== */
 .home {
   position: relative;
-  height: 100vh;
   width: 100%;
-  overflow: hidden;
+  min-height: 100vh; /* height se better */
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
   font-family: 'Poppins', sans-serif;
   color: white;
+  padding: 0 20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.home-title {
-  font-size: 3.5rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.home-title span {
-  color: #00d9ff;
-}
-
-/* Video Background */
+/* ===== VIDEO ===== */
 .video-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0;
+  width: 100%;      /* 100vw hata diya */
   height: 100%;
   object-fit: cover;
   z-index: -2;
 }
 
-/* Dark overlay with gradient */
+/* ===== OVERLAY ===== */
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, rgba(10, 15, 44, 0.6), rgba(10, 15, 44, 0.9));
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 15, 44, 0.65),
+    rgba(10, 15, 44, 0.92)
+  );
   z-index: -1;
 }
 
-/* Content */
+/* ===== CONTENT WRAPPER ===== */
 .home-content {
   max-width: 900px;
-  padding: 20px;
-  animation: fadeIn 1.5s ease-in-out;
+  width: 100%;
+  z-index: 2;
 }
 
-/* Title */
+/* ===== HEADING ===== */
 .home-title {
-  font-size: 3.2rem;
-  font-weight: 700;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
   margin-bottom: 20px;
 }
-.home-title span {
+
+/* ===== SUB HEADING ===== */
+.home-subheading {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 20px;
   color: #00d9ff;
 }
 
-/* Subtitle */
+/* ===== DESCRIPTION ===== */
 .home-subtitle {
-  font-size: 1.2rem;
-  margin-bottom: 30px;
-  line-height: 1.6;
-  opacity: 0.9;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  opacity: 0.92;
 }
 
-/* Button */
+/* ===== BUTTON ===== */
 .home-btn {
-  padding: 14px 32px;
-  font-size: 1.1rem;
+  padding: 15px 36px;
+  font-size: 1.05rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 10px;
   border: none;
   cursor: pointer;
   background: #00d9ff;
   color: #0a0f2c;
   transition: all 0.3s ease;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
+
 .home-btn:hover {
   background: white;
-  color: #0a0f2c;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0px 4px 15px rgba(0, 217, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 217, 255, 0.4);
 }
 
-/* Homespace text */
+/* ===== FOOT TEXT ===== */
 .homespace-text {
-  font-size: 1rem;
-  margin-top: 10px;
-  opacity: 0.95;
-}
-.homespace-link {
-  color: #00d9ff;
-  font-weight: 600;
-  text-decoration: underline;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-.homespace-link:hover {
-  color: white;
-  background-color: #00d9ff;
-  padding: 2px 6px;
-  border-radius: 4px;
-  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.9;
 }
 
-/* Animation */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Responsive */
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
+
   .home-title {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
+    line-height: 1.3;
   }
+
+  .home-subheading {
+    font-size: 1rem;
+  }
+
   .home-subtitle {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
+
   .home-btn {
-    font-size: 1rem;
-    padding: 12px 24px;
+    width: 100%;
+    max-width: 260px;
+    padding: 13px 20px;
+  }
+
+  .homespace-text {
+    font-size: 0.85rem;
   }
 }

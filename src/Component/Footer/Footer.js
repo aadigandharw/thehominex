@@ -54,7 +54,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} <strong> Hominex</strong>. Built ❤️ by <span className="author">ADITYA</span>GANDHARV</p>
+        <p>&copy; {new Date().getFullYear()} <strong> Hominex</strong>. Built  by <span className="author">ADITYA</span>GANDHARV</p>
       </div>
     </footer>
   );
