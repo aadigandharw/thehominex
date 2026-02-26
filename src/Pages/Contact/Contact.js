@@ -80,10 +80,10 @@ const Contact = () => {
         <div className="contact-info">
           <h3>📞 Direct Contact</h3>
           <p>
-            <strong>Founder:</strong> Aditya Gandharv
+            <strong>Founder :</strong> Aditya Gandharv
           </p>
           <p>
-            <strong>Email:</strong> aadigandharw22@gmail.com
+            <strong>Email :</strong> aadigandharw22@gmail.com
           </p>
           <p>
             {/* <strong>Working Hours:</strong> Mon–Sat | 9 AM – 7 PM */}

@@ -9,7 +9,8 @@ const Footer = () => {
       <div className="footer-top">
         <div className="footer-logo">
           <h2> Hominex </h2>
-          <p>Design your dream home with AI</p>
+          {/* <p>Design your dream home with AI</p> */}
+          <p>Indin Next Gen Tech Construction. </p>
 
           {/* 🔥 Brand or App Icons Section */}
           {/* <div className="footer-brand-icons">
@@ -46,7 +47,7 @@ const Footer = () => {
               <a href="#"><FaFacebookF /></a>
               <a href="https://x.com/thehominex"><FaTwitter /></a>
               <a href="https://www.instagram.com/hominex.ig?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><FaInstagram /></a>
-              <a href="https://www.linkedin.com/company/108126959/admin/"><FaLinkedinIn /></a>
+              <a href="https://www.linkedin.com/company/thehominex/"><FaLinkedinIn /></a>
             </div>
           </div>
         </div>
