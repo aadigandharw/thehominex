@@ -41,7 +41,7 @@ const testimonialsData = [
     image: Chandraprakash,
   },
   {
-    name: "Dhanendra Verma",
+    name: "Dhanendra Sahu",
     place: "Madanpur, Khairagarh",
     review_en:
       "Never imagined home designing could be this simple and intuitive. Hats off!",
