@@ -327,7 +327,7 @@ const PaymentRecords = () => {
             {filteredSummary.map((emp) => (
               <TableRow key={emp.id}>
                 <TableCell>
-                  <Avatar src={`${API_BASE_URL}${emp.photo}`} sx={{ mx: "auto" }} />
+                  <Avatar src={emp.photo} sx={{ mx: "auto" }} />
                 </TableCell>
                 <TableCell>{emp.name}</TableCell>
                 <TableCell>{emp.worker_category}</TableCell>
@@ -366,7 +366,7 @@ const PaymentRecords = () => {
           {selectedEmployee && (
             <Box sx={{ textAlign: "center", mt: 2 }}>
               <Avatar
-                src={`${API_BASE_URL}${selectedEmployee.photo}`}
+                src={selectedEmployee.photo}
                 sx={{ width: 80, height: 80, mx: "auto", mb: 2 }}
               />
 

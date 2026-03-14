@@ -194,7 +194,7 @@ const EmployeePaymentRecord = () => {
           <Grid item xs={12} textAlign="center">
             <Avatar
               alt={employeeDetails.name}
-              src={`${API_BASE_URL}${employeeDetails.photo}`}
+              src={employeeDetails.photo}
               sx={{ width: 80, height: 80, mx: "auto", mb: 1 }}
             />
             <Typography variant="h6">{employeeDetails.name}</Typography>

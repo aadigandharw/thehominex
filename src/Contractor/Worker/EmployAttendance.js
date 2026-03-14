@@ -237,8 +237,8 @@ const Attendance = () => {
                   <Avatar
                     src={
                       option.photo
-                        ? `${API_BASE_URL}${option.photo}`
-                        : undefined
+                        
+                        
                     }
                     sx={{ width: 30, height: 30 }}
                   >
@@ -350,7 +350,7 @@ const Attendance = () => {
                     <Stack direction="row" spacing={1} alignItems="center">
                       <Avatar
                         src={
-                          emp.photo ? `${API_BASE_URL}${emp.photo}` : undefined
+                          emp.photo
                         }
                         sx={{ width: 40, height: 40 }}
                       ></Avatar>

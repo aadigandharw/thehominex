@@ -34,6 +34,8 @@ import {
 
 // const API_BASE_URL = "http://127.0.0.1:8000";
 const API_BASE_URL = "https://hominex-be-1.onrender.com";
+// for Cloudnary
+// const CLOUDINARY_BASE ="https://res.cloudinary.com/dtffdjd8ad/";
 
 const WorkerDetails = () => {
   const [workers, setWorkers] = useState([]);
@@ -90,7 +92,7 @@ const WorkerDetails = () => {
       temp = temp.filter(
         (w) =>
           w.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          w.phone.includes(searchTerm)
+          w.phone.includes(searchTerm),
       );
     }
 
@@ -156,57 +158,58 @@ const WorkerDetails = () => {
     setPreviewPhoto("");
   };
 
-const handleSave = async () => {
-  try {
-    const token = localStorage.getItem("hominexAccessToken");
+  const handleSave = async () => {
+    try {
+      const token = localStorage.getItem("hominexAccessToken");
 
-    const requiredFields = [
-      "name",
-      "phone",
-      "address",
-      "city",
-      "state",
-      "pincode",
-      "worker_category",
-      "skills_description",
-      "experience_years",
-      "joining",
-    ];
+      const requiredFields = [
+        "name",
+        "phone",
+        "address",
+        "email",
+        // "city",
+        // "state",
+        // "pincode",
+        "worker_category",
+        // "skills_description",
+        // "experience_years",
+        // "joining",
+      ];
 
-    for (let field of requiredFields) {
-      if (!form[field]) {
-        alert(`${field} is required`);
-        return;
-      }
-    }
-
-    const formData = new FormData();
-    for (const key in form) {
-      if (key === "photo") {
-        if (form.photo instanceof File) {
-          formData.append("photo", form.photo);
+      for (let field of requiredFields) {
+        if (!form[field]) {
+          alert(`${field} is required`);
+          return;
         }
-      } else {
-        formData.append(key, form[key]);
       }
+
+      const formData = new FormData();
+
+      for (const key in form) {
+        if (key === "photo") {
+          if (form.photo instanceof File) {
+            formData.append("photo", form.photo);
+          }
+        } else if (key === "city" || key === "state" || key === "pincode" || key == "email") {
+          formData.append(key, form[key] || "NA");
+        } else {
+          formData.append(key, form[key]);
+        }
+      }
+
+      if (editWorkerId) await updateWorker(editWorkerId, formData, token);
+      else await createWorker(formData, token);
+
+      fetchWorkers();
+      handleClose();
+    } catch (error) {
+      console.log("FULL ERROR:", error);
+      console.log("ERROR RESPONSE:", error?.response);
+      console.log("ERROR DATA:", error?.response?.data);
+
+      alert(JSON.stringify(error?.response?.data || error));
     }
-
-    if (editWorkerId)
-      await updateWorker(editWorkerId, formData, token);
-    else
-      await createWorker(formData, token);
-
-    fetchWorkers();
-    handleClose();
-
-  } catch (error) {
-    console.log("FULL ERROR:", error);
-    console.log("ERROR RESPONSE:", error?.response);
-    console.log("ERROR DATA:", error?.response?.data);
-
-    alert(JSON.stringify(error?.response?.data || error));
-  }
-};
+  };
 
   const handleDelete = async (id) => {
     const token = localStorage.getItem("hominexAccessToken");
@@ -318,36 +321,20 @@ const handleSave = async () => {
               <TableCell>
                 <b>Mobile</b>
               </TableCell>
-              <TableCell>
-                <b>Email</b>
-              </TableCell>
-              <TableCell>
-                <b>Aadhaar</b>
-              </TableCell>
+
               <TableCell>
                 <b>Address</b>
-              </TableCell>
-              <TableCell>
-                <b>City</b>
-              </TableCell>
-              <TableCell>
-                <b>State</b>
-              </TableCell>
-              <TableCell>
-                <b>Pincode</b>
               </TableCell>
               <TableCell>
                 <b>Category</b>
               </TableCell>
               <TableCell>
-                <b>Skills</b>
-              </TableCell>
-              <TableCell>
-                <b>Experience (yrs)</b>
+                <b>Cost/Day</b>
               </TableCell>
               <TableCell>
                 <b>Available</b>
               </TableCell>
+
               <TableCell>
                 <b>Joining</b>
               </TableCell>
@@ -377,8 +364,9 @@ const handleSave = async () => {
                 <TableCell>
                   {worker.photo ? (
                     <img
-                      src={`${API_BASE_URL}${worker.photo}`}
-                      alt={worker.name}
+                      // src={`${API_BASE_URL}${worker.photo}`}
+                      src={worker.photo}
+                      alt="DP"
                       style={{
                         width: 35,
                         height: 35,
@@ -394,14 +382,15 @@ const handleSave = async () => {
                 <TableCell>{worker.name}</TableCell>
                 <TableCell>{worker.employee_id}</TableCell>
                 <TableCell>{worker.phone}</TableCell>
-                <TableCell>{worker.email || "-"}</TableCell>
-                <TableCell>{worker.aadhaar || "-"}</TableCell>
+                {/* <TableCell>{worker.email || "-"}</TableCell> */}
+                {/* <TableCell>{worker.aadhaar || "-"}</TableCell> */}
                 <TableCell>{worker.address}</TableCell>
-                <TableCell>{worker.city}</TableCell>
-                <TableCell>{worker.state}</TableCell>
-                <TableCell>{worker.pincode}</TableCell>
+                {/* <TableCell>{worker.city}</TableCell> */}
+                {/* <TableCell>{worker.state}</TableCell> */}
+                {/* <TableCell>{worker.pincode}</TableCell> */}
                 <TableCell>{worker.worker_category}</TableCell>
-                <TableCell>{worker.skills_description}</TableCell>
+                {/* <TableCell>{worker.skills_description}</TableCell> */}
+                {/* This Is For Worker One Day Cost == According To Thier Salary */}
                 <TableCell>{worker.experience_years}</TableCell>
                 <TableCell>
                   {worker.availability_status ? "Yes" : "No"}
@@ -481,7 +470,6 @@ const handleSave = async () => {
               onChange={handleChange}
             />
 
-
             <TextField
               label="Mobile Number"
               name="phone"
@@ -491,21 +479,22 @@ const handleSave = async () => {
               onChange={handleChange}
             />
             <TextField
-              label="Email (optional)"
+              label="Email"
+              placeholder = "example@gmai.com"
               name="email"
               fullWidth
               variant="outlined"
               value={form.email}
               onChange={handleChange}
             />
-            <TextField
+            {/* <TextField
               label="Aadhaar (optional)"
               name="aadhaar"
               fullWidth
               variant="outlined"
               value={form.aadhaar}
               onChange={handleChange}
-            />
+            /> */}
             <TextField
               label="Address / Gaon"
               name="address"
@@ -514,7 +503,7 @@ const handleSave = async () => {
               value={form.address}
               onChange={handleChange}
             />
-            <TextField
+            {/* <TextField
               label="City"
               name="city"
               fullWidth
@@ -537,7 +526,7 @@ const handleSave = async () => {
               variant="outlined"
               value={form.pincode}
               onChange={handleChange}
-            />
+            /> */}
             <TextField
               select
               label="Worker Category"
@@ -549,16 +538,16 @@ const handleSave = async () => {
               <MenuItem value="Labour">Labour</MenuItem>
               <MenuItem value="Mistri">Mistri</MenuItem>
             </TextField>
-            <TextField
+            {/* <TextField
               label="Skills Description"
               name="skills_description"
               fullWidth
               variant="outlined"
               value={form.skills_description}
               onChange={handleChange}
-            />
+            /> */}
             <TextField
-              label="Experience (Years)"
+              label="Cost/Day"
               name="experience_years"
               type="number"
               fullWidth
@@ -602,7 +591,8 @@ const handleSave = async () => {
               />
             ) : form.photo ? (
               <img
-                src={`${API_BASE_URL}${form.photo}`}
+                // src={`${API_BASE_URL}${form.photo}`}
+                src={form.photo}
                 alt="Preview"
                 style={{
                   width: 100,
@@ -649,7 +639,8 @@ const handleSave = async () => {
           <Stack spacing={2}>
             {viewWorker?.photo && (
               <img
-                src={`${API_BASE_URL}${viewWorker.photo}`}
+                // src={`${API_BASE_URL}${viewWorker.photo}`}
+                src={viewWorker.photo}
                 alt="Profile"
                 style={{
                   width: 100,
@@ -684,50 +675,51 @@ const handleSave = async () => {
               fullWidth
               InputProps={{ readOnly: true }}
             />
-            <TextField
+            {/* <TextField
               label="Aadhaar"
               value={viewWorker?.aadhaar}
               fullWidth
               InputProps={{ readOnly: true }}
-            />
+            /> */}
             <TextField
               label="Address"
               value={viewWorker?.address}
               fullWidth
               InputProps={{ readOnly: true }}
             />
-            <TextField
+            {/* <TextField
               label="City"
               value={viewWorker?.city}
               fullWidth
               InputProps={{ readOnly: true }}
-            />
-            <TextField
+            /> */}
+            {/* <TextField
               label="State"
               value={viewWorker?.state}
               fullWidth
               InputProps={{ readOnly: true }}
-            />
-            <TextField
+            /> */}
+            {/* <TextField
               label="Pincode"
               value={viewWorker?.pincode}
               fullWidth
               InputProps={{ readOnly: true }}
-            />
+            /> */}
             <TextField
               label="Category"
               value={viewWorker?.worker_category}
               fullWidth
               InputProps={{ readOnly: true }}
             />
-            <TextField
+            {/* <TextField
               label="Skills"
               value={viewWorker?.skills_description}
               fullWidth
               InputProps={{ readOnly: true }}
-            />
+            /> */}
+            {/* Cost/Day == Experience */}
             <TextField
-              label="Experience (yrs)"
+              label="Cost/Day"
               value={viewWorker?.experience_years}
               fullWidth
               InputProps={{ readOnly: true }}

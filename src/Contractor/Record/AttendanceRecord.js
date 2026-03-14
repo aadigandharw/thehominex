@@ -352,7 +352,7 @@ const AttendanceRecord = () => {
                 <TableRow key={emp.employee_id}>
                   <TableCell>
                     <Avatar
-                      src={`${API_BASE_URL}${emp.photo}`}
+                      src={emp.photo}
                       sx={{ mx: "auto" }}
                     />
                   </TableCell>
@@ -405,7 +405,7 @@ const AttendanceRecord = () => {
                 <Grid item xs={12} textAlign="center">
                   <Avatar
                     alt={selectedEmployee.name}
-                    src={`${API_BASE_URL}${selectedEmployee.photo}`}
+                    src={selectedEmployee.photo}
                     sx={{ width: 80, height: 80, mx: "auto", mb: 1 }}
                   />
                   <Typography variant="h6">{selectedEmployee.name}</Typography>

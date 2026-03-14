@@ -264,7 +264,7 @@ const EmployeePayment = () => {
                   <TableCell>
                     <Avatar
                       alt={emp.name}
-                      src={`${API_BASE_URL}${emp.photo}`}
+                      src={emp.photo}
                       sx={{ width: 45, height: 45, mx: "auto" }}
                     />
                   </TableCell>
