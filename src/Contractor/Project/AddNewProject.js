@@ -181,7 +181,7 @@ const AddNewProject = ({ onSaved }) => {
               >
                 <Avatar
                   src={
-                    option.photo ? `${API_BASE_URL}${option.photo}` : undefined
+                    option.photo
                   }
                   alt={option.name}
                   sx={{ width: 36, height: 36 }}
@@ -209,8 +209,6 @@ const AddNewProject = ({ onSaved }) => {
                     <Avatar
                       src={
                         option.photo
-                          ? `${API_BASE_URL}${option.photo}`
-                          : undefined
                       }
                       alt={option.name}
                       sx={{ width: 24, height: 24 }}
@@ -271,7 +269,7 @@ const AddNewProject = ({ onSaved }) => {
                   key={w.id}
                   avatar={
                     <Avatar
-                      src={w.photo ? `${API_BASE_URL}${w.photo}` : undefined}
+                      src={w.photo}
                     >
                       {w.name ? w.name.charAt(0).toUpperCase() : ""}
                     </Avatar>

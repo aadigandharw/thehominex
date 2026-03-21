@@ -275,7 +275,7 @@ const TrackProjectProgress = () => {
                     }}
                     avatar={
                       <Avatar
-                        src={w.photo ? `${API_BASE_URL}${w.photo}` : undefined}
+                        src={w.photo }
                       >
                         {w.name ? w.name.charAt(0) : ""}
                       </Avatar>
@@ -303,7 +303,7 @@ const TrackProjectProgress = () => {
                     }}
                     avatar={
                       <Avatar
-                        src={w.photo ? `${API_BASE_URL}${w.photo}` : undefined}
+                        src={w.photo }
                       >
                         {w.name ? w.name.charAt(0) : ""}
                       </Avatar>
@@ -331,8 +331,6 @@ const TrackProjectProgress = () => {
               <Avatar
                 src={
                   selectedWorker.photo
-                    ? `${API_BASE_URL}${selectedWorker.photo}`
-                    : undefined
                 }
                 sx={{ width: 100, height: 100, boxShadow: 2 }}
               >
@@ -418,8 +416,6 @@ const TrackProjectProgress = () => {
                   <Avatar
                     src={
                       option.photo
-                        ? `${API_BASE_URL}${option.photo}`
-                        : undefined
                     }
                   />
                   {option.name}
@@ -435,8 +431,6 @@ const TrackProjectProgress = () => {
                       <Avatar
                         src={
                           option.photo
-                            ? `${API_BASE_URL}${option.photo}`
-                            : undefined
                         }
                       />
                     }

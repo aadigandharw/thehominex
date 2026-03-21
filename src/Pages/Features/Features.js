@@ -1,5 +1,7 @@
 import React from "react";
 import "./Features.css";
+import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 
 const contractorFeatures = [
   {
@@ -106,12 +108,35 @@ const labourFeatures = [
 const Features = () => {
   return (
     <div className="features-section">
+
+      {/* 🔥 SEO START */}
+      <Helmet>
+        <title>Hominex Features | Contractor Management Tools</title>
+        <meta
+          name="description"
+          content="Explore Hominex features including labour management, attendance tracking, wage calculation, project monitoring and digital construction tools."
+        />
+        <meta
+          name="keywords"
+          content="contractor features, labour management system, attendance tracking app, construction software india, hominex features"
+        />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Hominex Features" />
+        <meta
+          property="og:description"
+          content="Powerful contractor tools for managing labour, payments and projects."
+        />
+        <meta property="og:url" content="https://thehominex.com/features" />
+      </Helmet>
+      {/* 🔥 SEO END */}
+
       <div className="features-container">
 
         {/* Contractor Section */}
-        <h2 className="features-title">For Contractors</h2>
+        <h1 className="features-title">Features for Contractors</h1>
         <p className="features-subtitle">
-          Powerful tools to manage projects, labour, and site operations efficiently.
+          Powerful tools to manage projects, labour, attendance, and payments digitally.
         </p>
 
         <div className="features-grid">
@@ -120,16 +145,18 @@ const Features = () => {
               <div className="feature-icon">
                 <i className={feature.icon}></i>
               </div>
-              <h3 className="feature-title">{feature.title}</h3>
+              <h2 className="feature-title">{feature.title}</h2>
               <p className="feature-description">{feature.description}</p>
             </div>
           ))}
         </div>
 
         {/* Labour Section */}
-        <h2 className="features-title labour-title">For Labour & Mistri</h2>
+        <h1 className="features-title labour-title">
+          Features for Labour & Mistri
+        </h1>
         <p className="features-subtitle">
-          Digital access to attendance and payment records with full transparency.
+          Digital access to attendance, wages and payment records with full transparency.
         </p>
 
         <div className="features-grid">
@@ -138,10 +165,26 @@ const Features = () => {
               <div className="feature-icon">
                 <i className={feature.icon}></i>
               </div>
-              <h3 className="feature-title">{feature.title}</h3>
+              <h2 className="feature-title">{feature.title}</h2>
               <p className="feature-description">{feature.description}</p>
             </div>
           ))}
+        </div>
+
+        {/* 🔥 INTERNAL LINKS BOOST */}
+        <div style={{ marginTop: "30px", textAlign: "center" }}>
+          <Link to="/about" style={{ marginRight: "15px" }}>
+            About Hominex
+          </Link>
+          <Link to="/contact">
+            Contact Us
+          </Link>
+        </div>
+
+        {/* 🔥 Hidden SEO content */}
+        <div style={{ display: "none" }}>
+          Hominex contractor management features include labour attendance tracking,
+          wage calculation, project management, digital records, construction software India.
         </div>
 
       </div>

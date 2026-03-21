@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Contact.css";
+import { Helmet } from "react-helmet";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -64,9 +65,32 @@ const Contact = () => {
 
   return (
     <div className="contact">
-      <h2>
+
+      {/* 🔥 SEO START */}
+      <Helmet>
+        <title>Contact Hominex | Contractor Support India</title>
+        <meta
+          name="description"
+          content="Contact Hominex to manage your construction projects, labour attendance and payments digitally. Get support directly from the founder."
+        />
+        <meta
+          name="keywords"
+          content="contact hominex, contractor app india contact, construction software support, labour management contact"
+        />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Contact Hominex" />
+        <meta
+          property="og:description"
+          content="Get in touch with Hominex for contractor management solutions."
+        />
+        <meta property="og:url" content="https://thehominex.com/contact" />
+      </Helmet>
+      {/* 🔥 SEO END */}
+
+      <h1>
         Work With <span>Hominex</span>
-      </h2>
+      </h1>
 
       <p>
         Are you a <strong>Contractor or Site Manager</strong> looking to manage
@@ -75,18 +99,22 @@ const Contact = () => {
         I’m building Hominex specifically for professionals like you.
       </p>
 
+      {/* 🔥 SEO Structured Content (hidden for Google) */}
+      <div style={{ display: "none" }}>
+        Hominex contact page for contractor management software in India.
+        Contact founder Aditya Gandharv for labour attendance tracking, wage
+        management and construction project solutions.
+      </div>
+
       <div className="contact-content">
-        {/* LEFT SIDE - DIRECT CONTACT INFO */}
+        {/* LEFT SIDE */}
         <div className="contact-info">
-          <h3>📞 Direct Contact</h3>
+          <h2>📞 Direct Contact</h2>
           <p>
             <strong>Founder :</strong> Aditya Gandharv
           </p>
           <p>
             <strong>Email :</strong> aadigandharw22@gmail.com
-          </p>
-          <p>
-            {/* <strong>Working Hours:</strong> Mon–Sat | 9 AM – 7 PM */}
           </p>
 
           <a
@@ -109,7 +137,7 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* RIGHT SIDE - FORM */}
+        {/* RIGHT SIDE FORM */}
         <form className="contact-form" onSubmit={handleSubmit}>
           <input
             type="text"
