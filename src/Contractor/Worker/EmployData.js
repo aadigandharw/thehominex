@@ -234,7 +234,8 @@ const WorkerDetails = () => {
   };
   const handleCloseView = () => setViewOpen(false);
   const handleViewImage = (url) => {
-    setImageUrl(`${API_BASE_URL}${url}`);
+    //setImageUrl(`${API_BASE_URL}${url}`);
+    setImageUrl(url);
     setImageDialogOpen(true);
   };
   const handleCloseImageDialog = () => {
