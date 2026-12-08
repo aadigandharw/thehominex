@@ -1,70 +1,154 @@
-# Getting Started with Create React App
+# Hominex
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### Smart Digital Site Register for Modern Construction Teams
+
+Hominex is a construction management platform designed to simplify day-to-day site operations. It helps contractors manage labour attendance, wage records, and construction-site activities through a centralized digital system.
+
+Our goal is to make construction-site management more organized, transparent, and accessible through technology.
+
+## Overview
+
+Construction projects often rely on manual registers, spreadsheets, and disconnected communication. Hominex aims to digitize these workflows and help contractors maintain better control over their operations.
+
+### Key Features
+
+- **Contractor Management** – Manage contractor information and site operations.
+- **Labour Management** – Maintain labour records and workforce information.
+- **Attendance Management** – Track daily labour attendance.
+- **Wage Management** – Organize labour wage records and calculations.
+- **Role-Based Access** – Separate access for contractors, labourers, and supervisors.
+- **Digital Site Records** – Keep important construction-site information organized.
+- **Centralized Dashboard** – Access operational information from one place.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Django | Backend and API development |
+| PostgreSQL | Database |
+| JavaScript | Application logic |
+| CSS | User interface styling |
+
+## Project Structure
+
+```text
+hominex/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── context/
+│   ├── services/
+│   ├── assets/
+│   └── App.js
+├── package.json
+└── README.md
+```
+
+*Note: The structure above is illustrative. Actual folders may differ.*
+
+## Getting Started
+
+Follow these instructions to set up the frontend locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/aadigandharw/thehominex.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd thehominex
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Configure the required environment variables according to your local development setup.
+
+5. Start the development server:
+
+```bash
+npm start
+```
+
+The application will run at:
+
+```text
+http://localhost:3000
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the application in development mode.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the test suite.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Creates an optimized production build in the `build` directory.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Production Build
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To generate a production-ready build:
 
-### `npm run eject`
+```bash
+npm run build
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The generated build can be deployed to a compatible static hosting platform.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project Vision
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Hominex aims to make construction management simpler by bringing workforce management, attendance tracking, and site operations into one digital platform.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+We are continuously working to improve the platform and explore new ways to make construction workflows more efficient.
 
-## Learn More
+## Contributing
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Contributions, suggestions, and feedback are welcome.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+If you would like to contribute:
 
-### Code Splitting
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Submit a pull request with a clear description.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Please open an issue before making major changes.
 
-### Analyzing the Bundle Size
+## Project Status
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Hominex is under active development.
 
-### Making a Progressive Web App
+Features and implementation details may evolve as the platform grows.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Contact
 
-### Advanced Configuration
+**Project:** Hominex  
+**Website:** https://thehominex.com  
+**GitHub:** https://github.com/aadigandharw
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Built with ❤️ for the construction industry.**
